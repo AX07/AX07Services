@@ -7,6 +7,7 @@ const EXAMPLE = { name: 'Miguel Reis Digital Dentistry', url: 'https://digital-d
 import { DEFAULT_WHATSAPP_MESSAGE, processSteps, whatsappLink } from '../lib/content';
 import { railPulse } from '../lib/rail';
 import { StepBar } from '../components/StepBar';
+import { EASE_OUT } from '../lib/tokens';
 import { useMinWidth } from '../lib/motion';
 
 // Share of the pinned stretch before the first step lights (the whole section is seen first) and after the last
@@ -14,17 +15,31 @@ const HOLD = 0.12;
 const TAIL = 0.1;
 
 /**
- * A step card in the phone stack: the one on screen lifts away and fades out, then the next rises into its place, so
- * two cards' words never sit on top of each other, and the stack never rests halfway. Off (wide screens), a plain box.
+ * A step card's way in. Phones (`stacked`): one card at a time; the one on screen lifts away and fades out, then the
+ * next rises into its place, so two cards' words never sit on top of each other and the stack never rests halfway.
+ * Wide screens: it rises in when its step is reached and stays, and leaves again on the way back up.
  */
-function Slide({ at, pos, on, children }: { at: number; pos: MotionValue<number>; on: boolean; children: ReactNode }) {
+function Slide({ at, pos, stacked, reached, children }: { at: number; pos: MotionValue<number>; stacked: boolean; reached: boolean; children: ReactNode }) {
   const d = useTransform(pos, (v) => at - v);
   const opacity = useTransform(d, (v) => Math.max(0, 1 - Math.abs(v) * 2));
   const y = useTransform(d, (v) => `${Math.max(-1, Math.min(1, v)) * (v > 0 ? 56 : 28)}%`);
   const scale = useTransform(d, (v) => 1 - Math.min(1, Math.abs(v)) * 0.08);
   const visibility = useTransform(opacity, (o) => (o > 0.01 ? 'visible' : 'hidden'));
-  // Off must reset the values, not drop them: the first render assumes a phone, and motion keeps what it last wrote
-  return <motion.div style={on ? { y, scale, opacity, visibility } : { y: 0, scale: 1, opacity: 1, visibility: 'visible' }}>{children}</motion.div>;
+  // Two keyed boxes: the first render assumes a phone, and motion would keep the phone's styles on a reused one
+  return stacked ? (
+    <motion.div key="stacked" style={{ y, scale, opacity, visibility }}>
+      {children}
+    </motion.div>
+  ) : (
+    <motion.div
+      key="wide"
+      initial={false}
+      animate={reached ? { opacity: 1, y: 0, visibility: 'visible' } : { opacity: 0, y: 48, transitionEnd: { visibility: 'hidden' } }}
+      transition={{ duration: 0.6, ease: EASE_OUT }}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 /**
@@ -103,7 +118,7 @@ export function Process() {
                   >
                                         <span className={`relative h-1.5 w-1.5 rounded-full ${isActive || done ? 'bg-white' : 'bg-accent'}`} />
                   </span>
-                  <Slide at={i} pos={pos} on={phone}>
+                  <Slide at={i} pos={pos} stacked={phone} reached={i <= active}>
                   <div
                     ref={(el) => {
                       cards.current[i] = el;
