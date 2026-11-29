@@ -15,12 +15,13 @@ export function getTheme(): Theme {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
-function apply(theme: Theme) {
+function apply(theme: Theme, remember: boolean) {
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.style.colorScheme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0a0c' : '#f3f4f6');
   scene.dark = theme === 'dark';
+  if (!remember) return listeners.forEach((fn) => fn());
   try {
     localStorage.setItem(KEY, theme);
   } catch {
@@ -45,11 +46,14 @@ export function useTheme() {
  * page blurs and sinks back. Falls back to an instant swap without View Transitions or when the
  * visitor prefers reduced motion.
  */
+/** Swap at once, without remembering it: for the site showing itself off. */
+export const setTheme = (theme: Theme) => flushSync(() => apply(theme, false));
+
 export function toggleTheme(origin?: { x: number; y: number }) {
   const next: Theme = getTheme() === 'dark' ? 'light' : 'dark';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!document.startViewTransition || reduce) {
-    apply(next);
+    apply(next, true);
     return;
   }
 
@@ -60,7 +64,7 @@ export function toggleTheme(origin?: { x: number; y: number }) {
   root.classList.add('theme-switching');
 
   // Everything (including React-rendered icons) must be in its new state when the snapshot is taken
-  const transition = document.startViewTransition(() => flushSync(() => apply(next)));
+  const transition = document.startViewTransition(() => flushSync(() => apply(next, true)));
   transition.ready.then(() => {
     const ease = 'cubic-bezier(0.76, 0, 0.24, 1)';
     root.animate(

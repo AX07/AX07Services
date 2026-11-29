@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { motion, useScroll } from 'motion/react';
 import { ReelVideo } from '../components/ReelVideo';
@@ -24,7 +25,7 @@ const TILES: { id: string; tier: keyof typeof TIER; desk: string }[] = [
 function tile(id: string) {
   // The real estate showcase is a static page, not a project: a plain link
   if (id === 'realestate') {
-    return { shot: undefined, kind: 'Concept templates · Real estate', title: 'Real estate showcase', stat: 'Three openings and moving listing videos', link: { href: '/realestate' } };
+    return { shot: undefined, kind: t('Concept templates · Real estate'), title: t('Real estate showcase'), stat: t('Three openings and moving listing videos'), link: { href: '/realestate' } };
   }
   const p = projects.find((x) => x.id === id)!;
   return { shot: p.shot, kind: `${p.kind} · ${p.place}`, title: p.title, stat: `${p.stat} ${p.statLabel}`, link: linkProps(workPath(id)) };

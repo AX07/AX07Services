@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue } from 'motion/react';
 import { EASE_OUT } from '../components/Reveal';
@@ -78,7 +79,7 @@ export function DemoPage({ slug }: { slug: string }) {
     const found = getClientBySlug(slug);
     const name = found?.name ?? slug.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
     // /demo/<name>/admin#x mirrors <their site>/admin#x: the path after the name and the #token carry over to the site
-    const rest = window.location.pathname.replace(/^\/(?:ie|pt)?\/?demo\/[^/]+/, '').replace(/\/$/, '') + window.location.hash;
+    const rest = window.location.pathname.replace(/^(?:\/(?:ie|es|pt))?\/demo\/[^/]+/, '').replace(/\/$/, '') + window.location.hash;
     const url = override ? ensureAbsoluteUrl(override) : ensureAbsoluteUrl(found?.stagingUrl || `https://${slug}.vercel.app`).replace(/\/$/, '') + (rest || '/');
     const phone = (found?.whatsappNumber || '+353894419127').replace(/[^0-9]/g, '');
     return { name, url, phone };
@@ -86,9 +87,9 @@ export function DemoPage({ slug }: { slug: string }) {
 
   const host = client.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const approve = project
-    ? whatsappLink(`Hi ax07, I saw the ${project.title} site in your portfolio and would like something like it for my business.`)
+    ? whatsappLink(t('Hi ax07, I saw the {title} site in your portfolio and would like something like it for my business.', { title: project.title }))
     : `https://wa.me/${client.phone}?text=${encodeURIComponent(
-        `Hi Alex, I've reviewed the preview for ${client.name} at ax07.dev/demo/${slug} and I'd like to talk about launching it.`,
+        t('Hi Alex, I’ve reviewed the preview for {name} at ax07.dev/demo/{slug} and I’d like to talk about launching it.', { name: client.name, slug }),
       )}`;
   // Portfolio visitors came from our own pages: back returns them to where they were
   const back = project ? linkProps(workReturnPath()) : linkProps('/');
@@ -120,7 +121,7 @@ export function DemoPage({ slug }: { slug: string }) {
 
       <iframe
         src={client.url}
-        title={`${client.name} preview`}
+        title={t('{name} preview', { name: client.name })}
         onLoad={() => setLoaded(true)}
         className={`absolute inset-0 h-full w-full border-0 ${dragging ? 'pointer-events-none' : ''}`}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -204,7 +205,7 @@ export function DemoPage({ slug }: { slug: string }) {
                 window.addEventListener('pointerup', () => setDragging(false), { once: true });
               }}
               onTap={() => show(undefined, true)}
-              aria-label={`Show the preview options for ${client.name}`}
+              aria-label={t('Show the preview options for {name}', { name: client.name })}
               style={{ x: bubbleX, y: bubbleY }}
               initial={{ opacity: 0, scale: 0.4 }}
               animate={{ opacity: 1, scale: 1, transition: { ...SPRING, delay: 0.15 } }}

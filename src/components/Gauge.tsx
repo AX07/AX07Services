@@ -1,3 +1,4 @@
+import { LOCALE } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { animate, useInView, useReducedMotion } from 'motion/react';
 import { scoreTone } from '../lib/pagespeed';
@@ -93,7 +94,7 @@ export function CountTo({
 
   return (
     <span ref={ref} className={`tabular-nums ${className ?? ''}`}>
-      {value.toLocaleString('en-IE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+      {value.toLocaleString(LOCALE, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
     </span>
   );
 }

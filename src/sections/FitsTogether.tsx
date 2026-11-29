@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
-import { useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
+import { useRef, useState, type ReactNode } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, type MotionValue } from 'motion/react';
+import { useRange } from '../lib/motion';
 import { Eyebrow, Headline, Reveal } from '../components/Reveal';
 import { TECH } from '../data/tech';
 import { LogoStrip } from '../components/LogoStrip';
@@ -16,7 +17,7 @@ const PARTS = [
   { title: 'Website', body: 'Fast on every phone', icon: 'M3 5h18v11H3zM8 20h8M12 16v4' },
   { title: 'Booking', body: 'One tap to WhatsApp or a short form', icon: 'M4 5h16v11H9l-5 4z' },
   { title: 'Booking inbox', body: 'Every request in one place for your team', icon: 'M3 13l3-8h12l3 8v6H3zM3 13h5l1 2h6l1-2h5' },
-  { title: 'Client page', body: 'Forms and appointment details for each client', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
+  { title: 'User dashboard', body: 'Forms and appointment details for each client', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
 ] as const;
 
 // Where each card's line starts on the 1000-wide drawing, and the shared bus it bends into
@@ -26,6 +27,18 @@ const STEPS = PARTS.length + 1; // each piece, then everything connected
 // Share of the pinned stretch before the first piece lights (the whole section is seen first) and after the last
 const HOLD = 0.1;
 const TAIL = 0.1;
+
+/** Invisible until the particles have drawn it (step `at` of the pinned scroll), then it stays. */
+function Formed({ progress, at, still, className, children }: { progress: MotionValue<number>; at: number; still: boolean; className?: string; children: ReactNode }) {
+  const from = HOLD + ((at + 0.55) / STEPS) * (1 - HOLD - TAIL);
+  const to = HOLD + ((at + 0.85) / STEPS) * (1 - HOLD - TAIL);
+  const opacity = useRange(progress, [from, to], [0, 1]);
+  return (
+    <motion.div style={still ? undefined : { opacity }} className={className}>
+      {children}
+    </motion.div>
+  );
+}
 
 export function FitsTogether() {
   const ref = useRef<HTMLElement>(null);
@@ -56,7 +69,7 @@ export function FitsTogether() {
           />
           <Reveal delay={0.1}>
             <p className="max-w-md text-body text-muted max-sm:hidden lg:[@media(max-height:900px)]:text-body-sm">
-              Not a website with tools bolted on. Your site, your bookings, your inbox and each client’s own page work as one, so
+              Not a website with tools bolted on. Your site, your bookings, your inbox and each client’s user dashboard work as one, so
               nobody falls through the gaps.
             </p>
           </Reveal>
@@ -69,13 +82,13 @@ export function FitsTogether() {
             {PARTS.map((p, i) => {
               const active = step === i;
               return (
+                <Formed key={p.title} progress={scrollYProgress} at={i} still={!!reduce} className="grid">
                 <div
-                  key={p.title}
-                  // The particle field outlines the lit piece (see updateScene in lib/smooth-scroll.ts)
-                  data-scene-target={active ? `fit-${i}` : undefined}
-                  data-scene-tint={active ? '1' : undefined}
-                  className={`card relative flex min-h-[9.5rem] max-sm:min-h-[7.5rem] lg:[@media(max-height:900px)]:min-h-[7rem] flex-col justify-between overflow-hidden p-4 transition-[transform,box-shadow] duration-500 ease-out sm:p-5 ${
-                    active ? '-translate-y-1 shadow-[0_0_0_1px_var(--color-accent-bright),0_18px_40px_-18px_var(--color-accent-bright)]' : ''
+                  // The particles draw this card (see updateScene in lib/smooth-scroll.ts)
+                  id={`fit-card-${i}`}
+                  data-dot="box"
+                  className={`card relative flex min-h-[9.5rem] max-sm:min-h-[7.5rem] lg:[@media(max-height:900px)]:min-h-[7rem] flex-col justify-between overflow-hidden p-4 transition-shadow duration-500 ease-out sm:p-5 ${
+                    active ? 'shadow-[0_0_0_1px_var(--color-accent-bright),0_18px_40px_-18px_var(--color-accent-bright)]' : ''
                   }`}
                 >
                   {/* A soft sheen sweeps across the card while it's its turn */}
@@ -86,7 +99,7 @@ export function FitsTogether() {
                     }`}
                   />
                   <div className="flex items-start justify-between">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 fill-none stroke-fg/70" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                    <svg data-dot="fill" viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 fill-none stroke-fg/70" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
                       <path d={p.icon} />
                     </svg>
                     <span
@@ -101,15 +114,17 @@ export function FitsTogether() {
                     </span>
                   </div>
                   <div className="mt-6 lg:[@media(max-height:900px)]:mt-3">
-                    <h3 className="display text-[17px] leading-tight sm:text-[19px]">{p.title}</h3>
-                    <p className="mt-1 text-[13px] leading-snug text-muted">{p.body}</p>
+                    <h3 data-dot="text" className="display w-fit text-[17px] leading-tight sm:text-[19px]">{p.title}</h3>
+                    <p data-dot="text" className="mt-1 text-[13px] leading-snug text-muted">{p.body}</p>
                   </div>
                 </div>
+                </Formed>
               );
             })}
           </div>
 
           {/* The lines into the business: drawn on wide screens; phones get one straight line */}
+          <Formed progress={scrollYProgress} at={STEPS - 1} still={!!reduce}>
           <svg viewBox="0 0 1000 160" aria-hidden="true" className="hidden h-auto w-full overflow-visible lg:block lg:[@media(max-height:900px)]:h-[84px]" preserveAspectRatio="none" fill="none">
             {X.map((x) => (
               <path key={x} d={path(x)} stroke="var(--color-line-strong)" strokeWidth={1.5} />
@@ -131,24 +146,25 @@ export function FitsTogether() {
             <rect x={491} y={101} width={18} height={18} rx={5} className="fill-surface" stroke={allOn ? 'var(--color-accent-bright)' : 'var(--color-line-strong)'} strokeWidth={1.5} />
           </svg>
           <div aria-hidden="true" className="mx-auto h-10 w-px bg-line-strong lg:hidden" />
+          </Formed>
 
           {/* Your business */}
-          <div className="flex justify-center">
+          <Formed progress={scrollYProgress} at={STEPS - 1} still={!!reduce} className="flex justify-center">
             <div
-              data-scene-target={allOn ? 'fit-business' : undefined}
-              data-scene-tint={allOn ? '1' : undefined}
+              id={`fit-card-${STEPS - 1}`}
+              data-dot="box"
               className={`card inline-flex items-center gap-3 !rounded-full px-5 py-3 transition-shadow duration-500 sm:px-6 sm:py-3.5 ${
                 allOn ? 'shadow-[0_0_0_1px_var(--color-accent-bright),0_0_40px_-6px_var(--color-accent-bright)]' : ''
               }`}
             >
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-accent-bright text-on-accent">
+              <span data-dot="fill" className="grid h-8 w-8 place-items-center rounded-full bg-accent-bright text-on-accent">
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-none stroke-current" strokeWidth={3} strokeLinecap="round">
                   <path d="M12 5v14M5 12h14" />
                 </svg>
               </span>
-              <span className="display text-[18px] sm:text-[20px]">Your business</span>
+              <span data-dot="text" className="display text-[18px] sm:text-[20px]">Your business</span>
             </div>
-          </div>
+          </Formed>
         </Reveal>
         </div>
 

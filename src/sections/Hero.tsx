@@ -1,25 +1,32 @@
 import { useRef } from 'react';
 import { useRange } from '../lib/motion';
-import { motion, useScroll } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { DashboardCard } from '../components/DashboardCard';
+import { LANG } from '../i18n';
+import { useTheme } from '../lib/theme';
 import { Headline } from '../components/Reveal';
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../lib/content';
 
 /**
- * Pinned hero. Beat 1: the promise in one line, one button, and the particle logo large (the page's one big moment). Beat 2: the logo turns on the left while the problem lands on the right.
- * The particles then scatter into the field behind the next chapter.
+ * Pinned hero. Beat 1: the promise in one line, one button, and the particle logo large (the page's one big moment). Beat 2: the logo's
+ * particles rebuild as a client dashboard on the left while the problem lands on the right. The particles then scatter into the field behind the next chapter.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const theme = useTheme();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   const introOpacity = useRange(scrollYProgress, [0, 0.2], [1, 0]);
   const introY = useRange(scrollYProgress, [0, 0.2], [0, -48]);
   const lineOpacity = useRange(scrollYProgress, [0.24, 0.34, 0.76, 0.86], [0, 1, 1, 0]);
   const lineY = useRange(scrollYProgress, [0.24, 0.34, 0.76, 0.86], [24, 0, 0, -24]);
+  // The card takes over from the particles once they have drawn it
+  const cardOpacity = useRange(scrollYProgress, [0.47, 0.56, 0.76, 0.82], [0, 1, 1, 0]);
+  const cardVisibility = useTransform(cardOpacity, (o) => (o > 0.05 ? 'visible' : 'hidden'));
   const cueOpacity = useRange(scrollYProgress, [0, 0.06], [1, 0]);
 
   return (
-    <section ref={ref} id="hero" className="relative h-[210vh]">
+    <section ref={ref} id="hero" className="relative h-[250vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Soft scrim so type stays crisp over the particles */}
         <div
@@ -53,14 +60,20 @@ export function Hero() {
           </a>
         </motion.div>
 
-        {/* Beat 2: the logo glides into the left half (above on phones) while the problem lands beside it */}
+        {/* Beat 2: the logo becomes a dashboard in the left half (above on phones) while the problem lands beside it */}
         <div className="pointer-events-none absolute inset-0 z-10 mx-auto grid max-w-6xl grid-rows-[auto_1fr] gutter pt-[12svh] lg:grid-cols-2 lg:grid-rows-1 lg:items-center lg:gap-12 lg:pt-0">
-          <div id="hero-beat-slot" aria-hidden="true" className="h-[30svh] lg:h-[56svh]" />
+          <div id="hero-beat-slot" className="flex h-[40svh] items-center justify-center lg:h-[56svh]">
+            <motion.div style={{ opacity: cardOpacity, visibility: cardVisibility }} className="flex w-full justify-center">
+              <DashboardCard id="hero-dash" lang={LANG} theme={theme} />
+            </motion.div>
+          </div>
           <motion.div style={{ opacity: lineOpacity, y: lineY }} className="mt-6 text-center lg:mt-0 lg:text-left">
-            <h2 className="display text-balance text-display-2">A contact form loses clients.</h2>
-            <p className="mx-auto mt-5 max-w-[34rem] text-pretty text-lead text-muted lg:mx-0">
-              Long forms, phones that ring out, and requests lost in an inbox. We build the site and the system behind it: every
-              booking request lands in one place for your team, and each client gets their own page.
+            <h2 className="display text-balance text-display-2">
+              A website isn’t enough. Give clients their own{' '}
+              <span className="accent-serif text-accent">user dashboard.</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-[34rem] text-pretty text-lead text-muted lg:mx-0 [@media(max-height:760px)]:max-lg:mt-3 [@media(max-height:760px)]:max-lg:text-body-sm">
+              Most local businesses stop at a static site and manual messages. We build the site, the booking flow and a user dashboard for each client, so they can rebook in one place while your team sees every request in one inbox.
             </p>
           </motion.div>
         </div>

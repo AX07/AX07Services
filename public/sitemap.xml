@@ -1,21 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.ax07.dev/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt" />
   </url>
   <url>
     <loc>https://www.ax07.dev/work</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/work" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/work" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/work" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/work</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/work" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/work" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/work" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/work</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/work" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/work" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/work" />
   </url>
   <url>
     <loc>https://www.ax07.dev/about</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/about" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/about" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/about</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/about" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/about" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/about</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/about" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/about" />
   </url>
 </urlset>

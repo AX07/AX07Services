@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
@@ -47,7 +48,7 @@ export function ReelVideo({ id, shot, title, className = '' }: { id: string; sho
       loop
       playsInline
       preload="metadata"
-      aria-label={`${title} website, scrolling`}
+      aria-label={t('{title} website, scrolling', { title })}
       className={`h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] ${className}`}
     />
   );

@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT, Eyebrow, Headline, Reveal } from '../components/Reveal';
@@ -87,10 +88,10 @@ export function WorkPage() {
                 {/* A static page in public/realestate, so a plain link, not the in-app router */}
                 <WorkTile
                   href="/realestate"
-                  kind="Concept templates · Real estate"
-                  title="Real estate showcase portfolio"
-                  stat="Three openings and moving listing videos"
-                  art={<ReelVideo id="realestate" title="Real estate showcase portfolio" className="absolute inset-0" />}
+                  kind={t('Concept templates · Real estate')}
+                  title={t('Real estate showcase portfolio')}
+                  stat={t('Three openings and moving listing videos')}
+                  art={<ReelVideo id="realestate" title={t('Real estate showcase portfolio')} className="absolute inset-0" />}
                   className="h-full"
                 />
               </motion.div>

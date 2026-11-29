@@ -16,6 +16,21 @@ export const scene = {
   beatX: 0,
   beatY: 0,
   beatScale: 1,
+  /** Hero beat 2: 0 → 1 as the logo's particles rebuild as the dashboard, then 0 → 1 as the real card
+   *  takes over; its world-space centre and half-size; and its shapes in -1..1 card units */
+  dash: 0,
+  dashSolid: 0,
+  dashX: 0,
+  dashY: 0,
+  dashHalfW: 1,
+  dashHalfH: 1,
+  /** Which element is being drawn, and the share of particles used (small cards need fewer) */
+  dashId: '',
+  dashShare: 1,
+  dashShapes: [] as { kind: string; x: number; y: number; w: number; h: number; rx: number; ry: number }[],
+  /** Extra turn of the logo (radians), played as the "your way" section pins */
+  spin: 0,
+  ctaX: 0,
   /** World-space centre and scale of the logo slot in the final CTA (it tracks the layout) */
   ctaY: 0,
   ctaScale: 1,

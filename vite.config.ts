@@ -3,7 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { PAGES, SITE_URL } from './src/lib/seo';
+import { HTML_LANG, metaFor, PAGES, pageUrl, SITE_URL } from './src/lib/seo';
+import { LANGS } from './src/i18n';
 import demoPreviews from './src/data/demo-previews.json';
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -24,19 +25,25 @@ function pageHtml(): Plugin {
       const preloads = fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
       const base = readFileSync(resolve(outDir, 'index.html'), 'utf8').replace('</title>', `</title>\n    ${preloads}`);
       writeFileSync(resolve(outDir, 'index.html'), base);
-      for (const [path, meta] of Object.entries(PAGES)) {
-        if (path === '/') continue;
-        const url = SITE_URL + path;
-        const html = base
-          // No 3D on the inner pages: skip the model download
-          .replace(/\s*<link rel="preload" href="\/logo-points\.bin"[^>]*>/, '')
+      // Every public page in every language, each pointing search engines at its translations
+      for (const [path, lang] of Object.keys(PAGES).flatMap((p) => LANGS.map((l) => [p, l] as const))) {
+        const meta = metaFor(path, lang);
+        const url = pageUrl(path, lang);
+        const alternates = [...LANGS.map((l) => [HTML_LANG[l], pageUrl(path, l)]), ['x-default', pageUrl(path, 'en')]]
+          .map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${href}" />`)
+          .join('\n    ');
+        // No 3D on the inner pages: skip the model download
+        const html = (path === '/' ? base : base.replace(/\s*<link rel="preload" href="\/logo-points\.bin"[^>]*>/, ''))
+          .replace('<html lang="en-IE">', `<html lang="${HTML_LANG[lang]}">`)
+          .replace('</title>', `</title>\n    ${alternates}`)
+          .replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/, `$1${{ en: 'en_IE', es: 'es_ES', pt: 'pt_PT' }[lang]}$2`)
           .replace(/<title>[^<]*<\/title>/, `<title>${escape(meta.title)}</title>`)
           .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${escape(meta.description)}$2`)
           .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${escape(meta.title)}$2`)
           .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${escape(meta.description)}$2`)
           .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${url}$2`)
           .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`);
-        const file = resolve(outDir, `.${path}/index.html`);
+        const file = resolve(outDir, `.${new URL(url).pathname.replace(/\/$/, '')}/index.html`);
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, html);
       }
@@ -75,7 +82,9 @@ function pageHtml(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), pageHtml()],
+  // Our JSX runtime translates text as it renders (src/i18n)
+  plugins: [react({ jsxImportSource: '@i18n' }), tailwindcss(), pageHtml()],
+  resolve: { alias: { '@i18n': resolve(__dirname, 'src/i18n') } },
   build: {
     target: 'es2022',
     rollupOptions: {

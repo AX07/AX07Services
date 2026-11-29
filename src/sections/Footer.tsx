@@ -212,12 +212,13 @@ const POLICIES: Record<Policy, { label: string; title: string; body: ReactNode }
           approve it, you owe nothing and we delete it.
         </p>
         <p>
-          <strong>One-time build.</strong> €1,270 for the build, plus €47 per month for hosting, security and monitoring, cancellable at any time.
-          You own the code and design once the build is paid, and you can host it yourself if you prefer.
+          <strong>One-time build.</strong> €740 once, including the first year of hosting, sign-in, database and certificates. From the second year, hosting, security and monitoring are €47 per month, cancellable at any time. You own the code and design once the build is paid, and you can host it yourself if you prefer.
         </p>
         <p>
-          <strong>Partnership.</strong> €174 per month with €0 upfront, including hosting, updates and ongoing improvements. After 12 months of
-          payments the code is yours. You can cancel at any time before then; the site comes down and the build is not handed over.
+          <strong>Partnership.</strong> €67 per month with €0 upfront for the first year, including hosting, updates and ongoing improvements. After 12 months of payments the code is yours, and it is €47 per month for hosting, security and monitoring, or you can host it yourself. You can cancel at any time before then; the site comes down and the build is not handed over.
+        </p>
+        <p>
+          <strong>Launch prices.</strong> The prices above apply until February 2027.
         </p>
         <p>
           <strong>Your domain.</strong> Your domain name always belongs to you, on either plan.
@@ -262,7 +263,7 @@ function PolicyDialog({ policy, onClose }: { policy: Policy | null; onClose: () 
           >
             <div className="flex items-start justify-between gap-6">
               <div>
-                <span className="eyebrow">Last updated October 2026</span>
+                <span className="eyebrow">Last updated November 2026</span>
                 <h3 id="policy-title" className="display mt-2 text-title-lg">
                   {POLICIES[policy].title}
                 </h3>

@@ -1,10 +1,10 @@
+import { t } from '../i18n';
 export const WHATSAPP_NUMBER = '353894419127';
 
 export const whatsappLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t(message))}`;
 
-export const DEFAULT_WHATSAPP_MESSAGE =
-  "Hi ax07, I'd like my free 48-hour website preview. My business is: ";
+export const DEFAULT_WHATSAPP_MESSAGE = "Hi ax07, I'd like my free 48-hour website preview. My business is: ";
 
 export const processSteps = [
   {
@@ -52,7 +52,7 @@ export function workReturnPath() {
 
 export type ProjectCategory = 'clinics' | 'tours' | 'hospitality' | 'in-house';
 
-export const projects: readonly {
+const PROJECTS: readonly {
   id: string;
   category: ProjectCategory;
   description: string;
@@ -203,31 +203,45 @@ export const projects: readonly {
   },
 ];
 
+// Translated here because tiles join these into longer strings
+// Getters, so each read is in the current language
+export const projects = PROJECTS.map((p) => ({
+  ...p,
+  get title() { return t(p.title); },
+  get kind() { return t(p.kind); },
+  get place() { return t(p.place); },
+  get stat() { return t(p.stat); },
+  get statLabel() { return t(p.statLabel); },
+}));
+
 export const plans = [
   {
     id: 'own',
     name: 'Own it outright',
-    price: '€1,270',
+    price: '€740',
+    was: '€1,270',
     cadence: 'one-time build',
-    extra: '+ €47/month hosting, security & monitoring. Or take the code and host it yourself.',
+    extra: 'First year of hosting, sign-in, database and certificates included. Then €47/month, or take the code and host it yourself.',
     pitch: 'For businesses that want the code in their hands from day one.',
     features: [
       'Custom design and build, from a blank page',
       'Sub-second mobile performance guarantee',
-      'Booking inbox for your team and a page for every client',
+      'Booking inbox for your team and a user dashboard for every client',
       'Cookie-free, GDPR-compliant analytics',
+      'One year of hosting, sign-in, database and SSL certificates',
       'Full code handover: host it anywhere you like',
     ],
     cta: 'Choose one-time',
-    message: "Hi ax07, I'm interested in the one-time build (€1,270 + €47/mo).",
+    message: "Hi ax07, I'm interested in the one-time build (€740).",
     featured: false,
   },
   {
     id: 'partner',
     name: 'Partnership',
-    price: '€0',
-    cadence: 'upfront',
-    extra: '+ €174/month for 12 months, then the code is yours. Cancel any time.',
+    price: '€67',
+    was: '€174',
+    cadence: 'a month',
+    extra: '€0 upfront. After a year, €47/month, or take the code and host it yourself. Cancel any time.',
     pitch: 'Everything included, nothing to pay before launch. We host it, run it and keep improving it.',
     features: [
       'Everything in the one-time build',
@@ -238,7 +252,7 @@ export const plans = [
       'Own the code after 12 months (cancel earlier and we keep hosting it)',
     ],
     cta: 'Start with €0 upfront',
-    message: "Hi ax07, I'd like to start the €174/month partnership with €0 upfront.",
+    message: "Hi ax07, I'd like to start the €67/month partnership with €0 upfront.",
     featured: true,
   },
 ] as const;
@@ -260,18 +274,18 @@ export const faqs: readonly Faq[] = [
     a: 'Yes, 100%. Your custom domain is yours from day one, and the website code and design assets are yours under both plans. Here is how ownership works under each option:',
     parts: [
       {
-        lead: 'One-time build (€1,270 + €47/mo):',
-        text: 'You pay the €1,270 build fee and own full rights to the site code immediately. Keep our €47/mo management plan and we continue handling hosting, security and monitoring, or take the full source code and host it on your own servers. No hidden transfer fees or penalties.',
+        lead: 'One-time build (€740):',
+        text: 'You pay €740 once and own full rights to the site code immediately. Your first year of hosting, sign-in, database and certificates is included. After that, keep our €47/mo management plan, or take the full source code and host it on your own servers. No hidden transfer fees or penalties.',
       },
       {
-        lead: 'Monthly Partnership (€174/mo):',
+        lead: 'Monthly Partnership (€67/mo):',
         text: 'Zero upfront and all-inclusive: the full cost is spread into manageable monthly payments over 12 months. During that time we fully host, update and manage the site for you. Once your 12-month partnership is fulfilled, full code ownership transfers to you, and you can move to our light maintenance plan (€47/mo) or export your site files to host them yourself.',
       },
     ],
   },
   {
     q: 'What do the monthly plans include?',
-    a: 'The one-time build’s maintenance plan (€47/mo) covers high-speed Vercel global edge hosting, automatic SSL certificates and 24/7 uptime monitoring. The Monthly Partnership (€174/mo, €0 upfront) includes all of that plus unlimited monthly content updates, quarterly conversion audits and direct priority access to your developer.',
+    a: 'The one-time build includes its first year of high-speed Vercel global edge hosting, sign-in, database, automatic SSL certificates and 24/7 uptime monitoring; from year two that is €47/mo. The Monthly Partnership (€67/mo, €0 upfront) includes all of that plus unlimited monthly content updates, quarterly conversion audits and direct priority access to your developer.',
   },
   {
     q: 'I don’t have photos or copy. Is that a problem?',
@@ -279,7 +293,7 @@ export const faqs: readonly Faq[] = [
   },
   {
     q: 'How do bookings and enquiries work?',
-    a: 'A tap on your site opens WhatsApp (or a short form) with the service already chosen. Every request lands in one booking inbox for your team, and each client gets their own page with their forms and appointment details.',
+    a: 'A tap on your site opens WhatsApp (or a short form) with the service already chosen. Every request lands in one booking inbox for your team, and each client gets their own user dashboard with their forms and appointment details.',
   },
   {
     q: 'Can I change things after launch?',

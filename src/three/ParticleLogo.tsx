@@ -51,7 +51,12 @@ const vertexShader = /* glsl */ `
   uniform float uKick;
   uniform float uBurst;
   uniform float uSwitch;
+  uniform float uDash;
+  uniform float uDashShare;
+  uniform vec2 uDashCenter;
+  uniform vec2 uDashHalf;
 
+  attribute vec2 aDash;
   attribute vec3 aScatter;
   attribute float aSeed;
   attribute vec3 aFrame;
@@ -85,6 +90,7 @@ const vertexShader = /* glsl */ `
   varying float vSeed;
   varying float vFade;
   varying float vForm;
+  varying float vDash;
 
   void main() {
     vec3 target = position;
@@ -157,9 +163,16 @@ const vertexShader = /* glsl */ `
     world.xy += normalize(away + 1e-5) * near * 0.32;
     force = max(force, near);
 
+    // Hero beat 2: the logo comes apart and the same pieces rebuild it as a dashboard, each in its own time
+    float g = clamp(uDash * 1.6 - aSeed * 0.6, 0.0, 1.0);
+    g = g * g * (3.0 - 2.0 * g) * step(aFrame.z, uDashShare);
+    vec3 dash = vec3(uDashCenter + aDash * uDashHalf, 0.0) + aScatter * sin(g * 3.14159) * 0.22;
+    world.xyz = mix(world.xyz, dash, g);
+    vDash = g;
+
     vec4 mv = viewMatrix * world;
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = uSize * uPixelRatio * (0.55 + aSeed * 0.9) / -mv.z * mix(1.0, 0.7, f);
+    gl_PointSize = uSize * uPixelRatio * (0.55 + aSeed * 0.9) / -mv.z * mix(1.0, 0.7, max(f, g));
 
     vGlow = force;
     vSeed = aSeed;
@@ -180,6 +193,8 @@ const fragmentShader = /* glsl */ `
   uniform float uTint;
   uniform float uKick;
   uniform vec3 uKickColor;
+  uniform float uDashSolid;
+  varying float vDash;
 
   varying float vGlow;
   varying float vSeed;
@@ -202,9 +217,52 @@ const fragmentShader = /* glsl */ `
     float spark = uSpark * step(0.55, vSeed) * (1.0 - step(0.93, vSeed));
     color = mix(color, vec3(1.0), spark);
     float shade = mix(0.55 + vSeed * 0.45, 1.0, spark);
-    gl_FragColor = vec4(color, min(1.0, alpha * (1.0 + spark * 0.5)) * uOpacity * vFade * presence * shade);
+    gl_FragColor = vec4(color, min(1.0, alpha * (1.0 + spark * 0.5)) * uOpacity * mix(vFade * presence, 1.0, vDash) * shade * (1.0 - uDashSolid * vDash));
   }
 `;
+
+/** A random point on a rounded rectangle's edge, centred on 0, spread evenly along its length. */
+function onOutline({ w, h, rx, ry }: { w: number; h: number; rx: number; ry: number }) {
+  const sx = Math.max(0, w - 2 * rx);
+  const sy = Math.max(0, h - 2 * ry);
+  const arcs = Math.PI * (rx + ry); // the four quarter turns together
+  const t = Math.random() * (2 * sx + 2 * sy + arcs);
+  const side = Math.random() < 0.5 ? -1 : 1;
+  if (t < 2 * sx) return [(Math.random() - 0.5) * sx, (side * h) / 2];
+  if (t < 2 * sx + 2 * sy) return [(side * w) / 2, (Math.random() - 0.5) * sy];
+  const angle = (Math.random() * Math.PI) / 2;
+  const other = Math.random() < 0.5 ? -1 : 1;
+  return [side * (sx / 2 + rx * Math.cos(angle)), other * (sy / 2 + ry * Math.sin(angle))];
+}
+
+/** Spread the particles over the dashboard: along outlines, across solid blocks and lines of text, by size. */
+function layOut(shapes: typeof store.dashShapes, out: Float32Array) {
+  if (!shapes.length) return;
+  const weight = shapes.map((s) => (s.kind === 'box' ? s.w + s.h : s.kind === 'fill' ? s.w + s.h + s.w * s.h * 8 : s.w * 1.4));
+  const total = weight.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < out.length; i += 2) {
+    let pick = Math.random() * total;
+    let n = 0;
+    while (n < shapes.length - 1 && pick > weight[n]) pick -= weight[n++];
+    const s = shapes[n];
+    let x = 0;
+    let y = 0;
+    if (s.kind === 'box') [x, y] = onOutline(s);
+    else {
+      // Inside the shape: a point that falls outside a rounded corner is drawn again
+      for (let tries = 0; tries < 8; tries++) {
+        x = (Math.random() - 0.5) * s.w;
+        y = (Math.random() - 0.5) * s.h;
+        const dx = (Math.abs(x) - (s.w / 2 - s.rx)) / (s.rx || 1);
+        const dy = (Math.abs(y) - (s.h / 2 - s.ry)) / (s.ry || 1);
+        if (s.kind === 'text' || dx <= 0 || dy <= 0 || dx * dx + dy * dy <= 1) break;
+      }
+      if (s.kind === 'text') y *= 0.45;
+    }
+    out[i] = s.x + x;
+    out[i + 1] = s.y + y;
+  }
+}
 
 interface Props {
   count: number;
@@ -224,6 +282,8 @@ export function ParticleLogo({ count }: Props) {
   const glide = useRef({ target: '', from: [0, 0, 1, 1, 0.1], t: 1 });
   const kick = useRef(0);
   const lastTap = useRef(0);
+  const dashShapes = useRef<typeof store.dashShapes | null>(null);
+  const dashId = useRef('');
   const announced = useRef(false);
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
   const reduceMotion = useMemo(
@@ -255,6 +315,7 @@ export function ParticleLogo({ count }: Props) {
     const frame = new Float32Array(total * 3);
     for (let i = 0; i < frame.length; i++) frame[i] = Math.random();
     geo.setAttribute('aFrame', new THREE.BufferAttribute(frame, 3));
+    geo.setAttribute('aDash', new THREE.BufferAttribute(new Float32Array(total * 2), 2));
     geo.computeBoundingSphere();
     return geo;
   }, [baked, count]);
@@ -287,6 +348,11 @@ export function ParticleLogo({ count }: Props) {
           uLine: { value: 0 },
           uKick: { value: 0 },
           uBurst: { value: 0 },
+          uDash: { value: 0 },
+          uDashShare: { value: 1 },
+          uDashSolid: { value: 0 },
+          uDashCenter: { value: new THREE.Vector2() },
+          uDashHalf: { value: new THREE.Vector2(1, 1) },
           uSwitch: { value: 0 },
           uKickColor: { value: new THREE.Color('#10b981') },
           uAmbient: { value: 1 },
@@ -400,6 +466,24 @@ export function ParticleLogo({ count }: Props) {
     u.uTrace.value += (store.trace - u.uTrace.value) * k;
     u.uAmbient.value += (store.ambient - u.uAmbient.value) * k;
     u.uBurst.value += (store.burst - u.uBurst.value) * k;
+    // The dashboard's shapes are measured from the page; lay the particles on them when they change
+    if (store.dashShapes !== dashShapes.current) {
+      dashShapes.current = store.dashShapes;
+      const attr = geometry.getAttribute('aDash') as THREE.BufferAttribute;
+      layOut(store.dashShapes, attr.array as Float32Array);
+      attr.needsUpdate = true;
+    }
+    // A new shape starts from the scattered field, not by sliding over from the last one
+    if (store.dashId !== dashId.current) {
+      dashId.current = store.dashId;
+      u.uDash.value = 0;
+      u.uDashSolid.value = 0;
+    }
+    u.uDashShare.value = store.dashShare;
+    u.uDash.value += (store.dash - u.uDash.value) * k;
+    u.uDashSolid.value += (store.dashSolid - u.uDashSolid.value) * k;
+    (u.uDashCenter.value as THREE.Vector2).set(store.dashX, store.dashY);
+    (u.uDashHalf.value as THREE.Vector2).set(store.dashHalfW, store.dashHalfH);
     kick.current *= Math.pow(0.04, delta);
     u.uKick.value = reduceMotion ? 0 : kick.current;
     const vel = Math.min(1, Math.abs(store.velocity) / 40);
@@ -428,7 +512,7 @@ export function ParticleLogo({ count }: Props) {
     }
     const targetScale = heroScale + (store.ctaScale - heroScale) * c;
     const targetY = heroY + (store.ctaY - heroY) * c;
-    const targetX = heroX * (1 - c);
+    const targetX = heroX + (store.ctaX - heroX) * c;
     // Once settled in the CTA slot, lock to it exactly so the logo scrolls in step with the copy
     const follow = c >= 0.999 ? 1 : k;
     group.scale.setScalar(group.scale.x + (targetScale - group.scale.x) * follow);
@@ -441,7 +525,7 @@ export function ParticleLogo({ count }: Props) {
     tilt.current.y += (pointerTiltY - tilt.current.y) * k * 0.6;
     const idleSway = reduceMotion ? 0 : Math.sin(t * 0.25) * 0.12;
     group.rotation.x = -tilt.current.x;
-    group.rotation.y = h * Math.PI * 2 + tilt.current.y + idleSway;
+    group.rotation.y = h * Math.PI * 2 + store.spin + tilt.current.y + idleSway;
 
     // Cursor → local space of the points, so the push lands exactly under the pointer
     if (store.pointerActive) {

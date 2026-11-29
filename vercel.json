@@ -11,12 +11,13 @@
   ],
   "rewrites": [
     { "source": "/c/:slug", "destination": "https://ax07-clients.vercel.app/c/:slug" },
+    { "source": "/(es|pt)/c/:slug", "destination": "https://ax07-clients.vercel.app/c/:slug" },
     { "source": "/c-app/:path*", "destination": "https://ax07-clients.vercel.app/c-app/:path*" },
     { "source": "/demo/:path*", "destination": "/" },
     { "source": "/admin", "destination": "/" },
-    { "source": "/(ie|pt)", "destination": "/" },
-    { "source": "/(ie|pt)/(work|about)", "destination": "/$2" },
-    { "source": "/(ie|pt)/(demo/.*|admin)", "destination": "/" }
+    { "source": "/ie", "destination": "/" },
+    { "source": "/ie/(work|about)", "destination": "/$1" },
+    { "source": "/(ie|es|pt)/(demo/.*|admin)", "destination": "/" }
   ],
   "headers": [
     {

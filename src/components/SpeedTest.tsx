@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT } from './Reveal';
@@ -111,8 +112,8 @@ export function SpeedTest({ demo = 'off' }: { demo?: 'off' | 'type' | 'run' | 'r
       }
       setState({ kind: 'done', result });
       // Story beat: the field flashes their score's traffic-light colour, then ours answers in green
-      railPulse({ tone: result.score >= 90 ? 'accent' : result.score >= 50 ? 'warn' : 'danger', size: 'lg', label: `Your site · ${result.score}` });
-      window.setTimeout(() => railPulse({ tone: 'accent', size: 'lg', label: `ax07 build · ${OUR_SCORE}` }), 1400);
+      railPulse({ tone: result.score >= 90 ? 'accent' : result.score >= 50 ? 'warn' : 'danger', size: 'lg', label: t('Your site · {n}', { n: result.score }) });
+      window.setTimeout(() => railPulse({ tone: 'accent', size: 'lg', label: t('ax07 build · {n}', { n: OUR_SCORE }) }), 1400);
     } catch (err) {
       if (controller.signal.aborted) return;
       setState({ kind: 'error', message: err instanceof Error ? err.message : 'Something went wrong. Please try again.' });
@@ -282,13 +283,13 @@ export function SpeedTest({ demo = 'off' }: { demo?: 'off' | 'type' | 'run' | 'r
               </dl>
               <a
                 href={whatsappLink(
-                  `Hi ax07, I just tested ${host} on your site and scored ${result.score}/100. I'd like my free 48h preview built to your 98/100 standard.`,
+                  t('Hi ax07, I just tested {host} on your site and scored {n}/100. I’d like my free 48h preview built to your 98/100 standard.', { host, n: result.score }),
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary mt-5 w-full"
               >
-                {result.score >= 90 ? 'Fast already. Let’s make it unforgettable' : `Fix my ${result.score}/100, free preview`}
+                {result.score >= 90 ? 'Fast already. Let’s make it unforgettable' : t('Fix my {n}/100, free preview', { n: result.score })}
               </a>
             </motion.div>
           )}

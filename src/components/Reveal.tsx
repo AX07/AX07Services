@@ -1,7 +1,8 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useRef, type ReactNode } from 'react';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 
 import { EASE_OUT } from '../lib/tokens';
+import { LANG, t } from '../i18n';
 
 // Re-exported so existing imports keep working; the source of truth is lib/tokens.ts
 export { EASE_OUT };
@@ -98,6 +99,10 @@ interface HeadlineProps {
 /** Masked headline: every word rises from behind its own clip line. */
 export function Headline({ text, as = 'h2', className, delay = 0, trigger = 'view' }: HeadlineProps) {
   const reduce = useReducedMotion();
+  // The rise plays when a headline first appears; after a language switch the new words are simply there
+  const first = useRef(LANG);
+  const switched = useRef(false);
+  switched.current ||= LANG !== first.current;
   const segments = typeof text === 'string' ? [{ text }] : text;
   const MotionTag = motion[as];
   const play = trigger === 'mount' ? { animate: 'visible' } : { whileInView: 'visible', viewport: VIEWPORT };
@@ -108,10 +113,10 @@ export function Headline({ text, as = 'h2', className, delay = 0, trigger = 'vie
   if (trigger === 'mount') {
     const Tag = as;
     return (
-      <Tag className={className}>
+      <Tag key={LANG} className={className}>
         {segments.map((seg, s) => (
           <span key={s} className={seg.className}>
-            {seg.text
+            {t(seg.text)
               .split(' ')
               .filter(Boolean)
               .map((word) => {
@@ -121,7 +126,7 @@ export function Headline({ text, as = 'h2', className, delay = 0, trigger = 'vie
                     <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
                       <span
                         className="inline-block animate-[word-rise_1s_var(--ease-out)_both]"
-                        style={{ animationDelay: `${delay + key * 0.05}s` }}
+                        style={switched.current ? { animation: 'none' } : { animationDelay: `${delay + key * 0.05}s` }}
                       >
                         {word}
                       </span>
@@ -136,10 +141,10 @@ export function Headline({ text, as = 'h2', className, delay = 0, trigger = 'vie
   }
 
   return (
-    <MotionTag className={className} initial="hidden" {...play} variants={group(0.05, delay)}>
+    <MotionTag key={LANG} className={className} initial={switched.current ? false : 'hidden'} {...play} variants={group(0.05, delay)}>
       {segments.map((seg, s) => (
         <span key={s} className={seg.className}>
-          {seg.text
+          {t(seg.text)
             .split(' ')
             .filter(Boolean)
             .map((word) => {

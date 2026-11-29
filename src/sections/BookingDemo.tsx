@@ -33,22 +33,24 @@ const OPTIONS = [
   {
     id: 'full',
     name: 'Full build',
-    price: '€1,270',
+    price: '€740',
+    was: '€1,270',
     cadence: 'one-time',
-    extra: '+ €47/month hosting and care',
+    extra: 'First year of hosting and care included',
     pitch: 'Your site and booking system, yours from day one.',
     cta: 'Book on WhatsApp',
-    message: "Hi ax07, I'm interested in the full build (€1,270 + €47/month). Can we talk?",
+    message: "Hi ax07, I'm interested in the full build (€740). Can we talk?",
   },
   {
     id: 'sub',
     name: 'Subscription',
-    price: '€0',
-    cadence: 'upfront',
-    extra: '€174/month for 12 months',
+    price: '€67',
+    was: '€174',
+    cadence: 'a month',
+    extra: '€0 upfront, then €47/month after a year',
     pitch: 'Everything included, and the code is yours after 12 months.',
     cta: 'Book on WhatsApp',
-    message: "Hi ax07, I'd like the subscription: €0 upfront and €174/month. Can we talk?",
+    message: "Hi ax07, I'd like the subscription: €0 upfront and €67/month. Can we talk?",
     featured: true,
   },
   {
@@ -79,11 +81,11 @@ const STEPS = [
   { title: 'They see what you offer', body: 'Clear options and prices, on a site that opens instantly on any phone.' },
   { title: 'One tap opens WhatsApp', body: 'The message is already written for them. All that’s left is pressing send.' },
   { title: 'A real person replies', body: 'You answer from your own phone and book them in. It lands in your booking inbox.' },
-  { title: 'They see it in their client page', body: 'Each client gets their own page with the booking, forms and what happens next.' },
+  { title: 'They see it in their user dashboard', body: 'Each client gets their own user dashboard with the booking, forms and what happens next.' },
 ];
 
 // What every build comes with
-const INCLUDED = ['Website', 'Booking inbox (CRM)', 'Client dashboard', 'Preview in 48h'];
+const INCLUDED = ['Website', 'Booking inbox (CRM)', 'User dashboard', 'Preview in 48h'];
 
 const CTA_MESSAGE = "Hi ax07, I'd like a WhatsApp booking system like the one on your site. Can we talk?";
 
@@ -129,7 +131,7 @@ export function BookingDemo() {
     if (crossedForward(prev, v, AT.tap)) railPulse({ tone: 'accent', size: 'sm', label: 'Subscription chosen' });
     if (crossedForward(prev, v, AT.send)) railPulse({ tone: 'accent', size: 'sm', label: 'Message sent' });
     if (crossedForward(prev, v, AT.reply1)) railPulse({ tone: 'accent', size: 'sm', label: 'A real reply' });
-    if (crossedForward(prev, v, AT.page[0])) railPulse({ tone: 'accent', size: 'lg', label: 'Booked, in their client page' });
+    if (crossedForward(prev, v, AT.page[0])) railPulse({ tone: 'accent', size: 'lg', label: 'Booked, in their user dashboard' });
     lastP.current = v;
   });
 
@@ -281,7 +283,7 @@ export function BookingDemo() {
                     <svg viewBox="0 0 16 16" className="h-3 w-3" aria-hidden="true">
                       <path d="M4.5 7V5.5a3.5 3.5 0 017 0V7M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
                     </svg>
-                    {pageOpen ? 'ax07.dev/client' : waOpen ? 'web.whatsapp.com' : 'ax07.dev'}
+                    {pageOpen ? 'ax07.dev/user' : waOpen ? 'web.whatsapp.com' : 'ax07.dev'}
                   </div>
                   <span className="w-[42px]" />
                 </div>
@@ -462,12 +464,14 @@ function Ax07Site({ m, p, cardRef }: { m: boolean; p: MotionValue<number>; cardR
                 </div>
                 {o.price ? (
                   <div className="mt-4 flex items-baseline gap-1.5">
+                    {'was' in o && <s className="text-[20px] text-subtle">{o.was}</s>}
                     <span className={`display text-[40px] leading-none ${featured ? 'text-accent' : ''}`}>{o.price}</span>
                     <span className="text-[15px] text-muted">{o.cadence}</span>
                   </div>
                 ) : (
                   <span className="mt-4 flex h-10 w-10 items-center justify-center rounded-full bg-raised text-[20px]">💬</span>
                 )}
+                {'was' in o && <p className="mt-1.5 text-[13px] font-semibold text-accent">Launch price until February 2027</p>}
                 {o.extra && <p className="mt-1.5 text-[14px] text-subtle">{o.extra}</p>}
                 <p className={`mt-3 flex-1 text-[15px] leading-snug text-muted ${m ? '' : 'min-h-[2.6em]'}`}>{o.pitch}</p>
                 <motion.div style={featured ? { scale: pressScale } : undefined} className="relative mt-5">
@@ -540,7 +544,7 @@ function WhatsAppScreen({ m, p, stage }: { m: boolean; p: MotionValue<number>; s
 
 const REPLIES = [
   'Hi! Thanks for getting in touch 👋 Great choice: the subscription has nothing to pay upfront.',
-  'You’re booked in. We’ll have your free preview ready within 48 hours. Everything is on your client page:',
+  'You’re booked in. We’ll have your free preview ready within 48 hours. Everything is on your user dashboard:',
 ];
 
 function Chat({ m, p, stage }: { m: boolean; p: MotionValue<number>; stage: number }) {
@@ -597,7 +601,7 @@ function Chat({ m, p, stage }: { m: boolean; p: MotionValue<number>; stage: numb
                 <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" aria-hidden="true">
                   <path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 014 4l-1 1M9 11.5l-1 1a2.8 2.8 0 01-4-4l1-1" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
-                <span className="underline">ax07.dev/client</span>
+                <span className="underline">ax07.dev/user</span>
                 <Pointer p={p} from={AT.link[0]} at={AT.link[1]} touch={m} />
               </span>
               <Time />
@@ -676,7 +680,7 @@ function ClientPage({ m }: { m: boolean }) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <img src="/logo-mark.png" alt="" className={`${m ? 'h-7 w-7' : 'h-8 w-8'} dark:invert`} />
-          <span className="font-display text-[18px] font-semibold">Your client page</span>
+          <span className="font-display text-[18px] font-semibold">Your user dashboard</span>
         </div>
         <span className="h-9 w-9 rounded-full bg-accent-soft" />
       </div>
@@ -685,7 +689,7 @@ function ClientPage({ m }: { m: boolean }) {
         <div className="rounded-[20px] border border-accent/40 bg-accent-soft/40 p-5">
           <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-subtle">Your booking</span>
           <div className="mt-2 font-display text-[26px] font-semibold leading-tight">Subscription</div>
-          <div className="mt-1 text-[15px] text-muted">€0 upfront · €174/month</div>
+          <div className="mt-1 text-[15px] text-muted">€0 upfront · €67/month</div>
           <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent-bright px-3 py-1 text-[13px] font-medium text-white">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
             Preview in 48h
@@ -712,7 +716,7 @@ function ClientPage({ m }: { m: boolean }) {
       </div>
 
       <div className={`grid gap-3 ${m ? 'mt-4 grid-cols-2' : 'mt-6 grid-cols-4'}`}>
-        {['Your website', 'Booking inbox', 'Client forms', 'Messages'].map((x) => (
+        {['Your website', 'Booking inbox', 'User forms', 'Messages'].map((x) => (
           <div key={x} className="rounded-2xl border border-line bg-surface px-4 py-3 text-[14px] font-medium">
             {x}
           </div>

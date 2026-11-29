@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { t } from '../i18n';
 import { Headline, Reveal } from '../components/Reveal';
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../lib/content';
 
@@ -8,7 +9,7 @@ export function FinalCta() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    window.open(whatsappLink(DEFAULT_WHATSAPP_MESSAGE + business.trim()), '_blank', 'noopener,noreferrer');
+    window.open(whatsappLink(t(DEFAULT_WHATSAPP_MESSAGE) + business.trim()), '_blank', 'noopener,noreferrer');
   };
 
   return (

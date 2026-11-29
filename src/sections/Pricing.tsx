@@ -42,9 +42,13 @@ export function Pricing() {
               <p className="relative mt-2 text-body-sm text-muted">{plan.pitch}</p>
 
               <div className="relative mt-8 flex items-baseline gap-2">
+                <span className="sr-only">Was</span>
+                <s className="font-display text-title text-subtle decoration-2">{plan.was}</s>
+                <span className="sr-only">Now</span>
                 <span className={`display text-stat ${plan.featured ? 'text-accent' : ''}`}>{plan.price}</span>
                 <span className="text-[15px] text-muted">{plan.cadence}</span>
               </div>
+              <p className="relative mt-1 text-[13px] font-semibold text-accent">Launch price until February 2027</p>
               <p className="relative mt-1 text-[14px] text-subtle">{plan.extra}</p>
 
               <ul className="relative mt-8 flex-1 space-y-3 border-t border-line pt-8">

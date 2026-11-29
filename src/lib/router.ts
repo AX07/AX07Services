@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { scrollToId } from './smooth-scroll';
+import { localePath } from '../i18n';
 
 /**
  * A tiny pushState router: the site has a handful of pages, so a dependency would weigh more
- * than it saves. Old country-prefixed links (/ie, /ie/work, /pt/about) resolve to the same pages.
+ * than it saves. Paths here have no language prefix (/es, /pt; the old /ie too): linkProps and navigate add it.
  */
-const COUNTRY_PREFIX = /^\/(ie|pt)(?=\/|$)/i;
+const PREFIX = /^\/(ie|es|pt)(?=\/|$)/i;
 
 export function normalisePath(pathname: string) {
-  const path = pathname.replace(COUNTRY_PREFIX, '').replace(/\/+$/, '');
+  const path = pathname.replace(PREFIX, '').replace(/\/+$/, '');
   return path || '/';
 }
 
@@ -24,7 +25,8 @@ export function usePath() {
   return path;
 }
 
-export function navigate(to: string) {
+export function navigate(path: string) {
+  const to = localePath(path);
   if (to === window.location.pathname + window.location.search + window.location.hash) return;
   window.history.pushState({}, '', to);
   window.dispatchEvent(new PopStateEvent('popstate'));
@@ -34,7 +36,7 @@ export function navigate(to: string) {
 /** Props for an <a> that navigates in-app but still works with middle-click and "open in new tab". */
 export function linkProps(to: string) {
   return {
-    href: to,
+    href: localePath(to),
     onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
@@ -47,7 +49,7 @@ export function linkProps(to: string) {
 export function goToSection(id: string) {
   if (normalisePath(window.location.pathname) === '/' && document.getElementById(id)) {
     scrollToId(id);
-    if (window.location.hash) window.history.replaceState({}, '', '/');
+    if (window.location.hash) window.history.replaceState({}, '', localePath('/'));
   } else {
     navigate(`/#${id}`);
   }

@@ -4,6 +4,7 @@ import { Nav } from './components/Nav';
 import { FooterReveal } from './sections/FooterReveal';
 import { HomePage } from './pages/HomePage';
 import { usePath } from './lib/router';
+import { applyLang, langOf, useLang } from './i18n';
 import { applyPageMeta } from './lib/seo';
 import { projects } from './lib/content';
 import demoPreviews from './data/demo-previews.json';
@@ -18,6 +19,13 @@ const DemoPage = lazy(() => import('./pages/DemoPage').then((m) => ({ default: m
 
 export default function App() {
   const path = usePath();
+  const lang = useLang();
+  // Back and forward can land on an address in another language
+  useEffect(() => {
+    const onPop = () => applyLang(langOf(window.location.pathname));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   const demoSlug = path.startsWith('/demo/') ? decodeURIComponent(path.slice(6).split('/')[0]) : null;
   const isPrivate = path === '/admin' || !!demoSlug;
   const notFound = !demoSlug && !['/', '/work', '/about', '/admin'].includes(path);
@@ -41,7 +49,7 @@ export default function App() {
     } else {
       robots?.remove();
     }
-  }, [path, demoSlug, isPrivate, notFound]);
+  }, [path, demoSlug, isPrivate, notFound, lang]);
 
   if (demoSlug) {
     return (

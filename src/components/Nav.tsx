@@ -1,3 +1,5 @@
+import { LangToggle } from './LangToggle';
+import { LANG, localePath } from '../i18n';
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../lib/content';
@@ -28,7 +30,14 @@ const menu = [
   { id: 'pricing', label: 'Pricing' },
 ];
 
+// Spanish and Portuguese labels are longer: the full bar needs a wider screen than English does
+const widths = () =>
+  LANG === 'en'
+    ? { bar: 'max-w-5xl', list: 'lg:flex', button: 'max-lg:hidden', menu: 'lg:hidden' }
+    : { bar: 'max-w-6xl', list: 'xl:flex', button: 'max-xl:hidden', menu: 'xl:hidden' };
+
 export function Nav() {
+  const WIDE = widths();
   const path = usePath();
   const [scrolled, setScrolled] = useState(false);
   const [atTop, setAtTop] = useState(true);
@@ -71,7 +80,7 @@ export function Nav() {
       }`}
     >
       <nav
-        className={`flex w-full max-w-5xl items-center justify-between gap-4 rounded-full border px-2 py-2 pl-4 transition-[background-color,border-color,box-shadow] duration-500 ${
+        className={`flex w-full ${WIDE.bar} items-center justify-between gap-4 rounded-full border px-2 py-2 pl-4 transition-[background-color,border-color,box-shadow] duration-500 ${
           scrolled || open ? 'glass' : 'border-transparent bg-transparent'
         }`}
         aria-label="Main"
@@ -81,7 +90,7 @@ export function Nav() {
           <span className="font-display text-[20px] font-semibold tracking-tight">ax07<span className="text-muted">.dev</span></span>
         </button>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className={`hidden items-center gap-1 whitespace-nowrap ${WIDE.list}`}>
           {links.map((l) => (
             <li key={l.id} className="relative">
               {active === l.id && (
@@ -116,8 +125,9 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <LangToggle />
           <ThemeToggle />
-          <a href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[40px] !px-5 text-sm max-lg:hidden">
+          <a href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className={`btn btn-primary !min-h-[40px] whitespace-nowrap !px-5 text-sm ${WIDE.button}`}>
             Free preview
           </a>
           <button
@@ -126,7 +136,7 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="phone-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full bg-fg text-on-fg lg:hidden"
+            className={`flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full bg-fg text-on-fg ${WIDE.menu}`}
           >
             <span className={`h-[2px] w-4 rounded-full bg-current transition-transform duration-300 ${open ? 'translate-y-[4px] rotate-45' : ''}`} />
             <span className={`h-[2px] w-4 rounded-full bg-current transition-transform duration-300 ${open ? '-translate-y-[4px] -rotate-45' : ''}`} />
@@ -140,14 +150,14 @@ export function Nav() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="glass absolute inset-x-4 top-full mt-2 rounded-[28px] border p-3 lg:hidden"
+          className={`glass absolute inset-x-4 top-full mt-2 rounded-[28px] border p-3 ${WIDE.menu}`}
         >
           <ul>
             {menu.map((m) => (
               <li key={m.label}>
                 {m.path ? (
                   <a
-                    href={m.path}
+                    href={localePath(m.path)}
                     onClick={(e) => {
                       setOpen(false);
                       linkProps(m.path!).onClick(e);

@@ -376,6 +376,24 @@ summary {
     border-color: #fff;
     color: #1d1d1f;
   }
+  /* The same hover and press, played by the showcase's scripted cursor (sections/YourWay.tsx) */
+  .btn.is-hover {
+    transform: scale(1.04);
+  }
+  .btn.is-down {
+    transform: scale(1.06);
+    transition-duration: var(--duration-fast);
+  }
+  .btn-primary:is(.is-hover, .is-down) {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: 0 14px 30px -12px rgb(4 120 87 / 0.55);
+  }
+  .btn-quiet:is(.is-hover, .is-down) {
+    background: var(--color-accent-soft);
+    border-color: rgb(4 120 87 / 0.35);
+    color: var(--color-accent);
+  }
   @media (hover: hover) and (pointer: fine) {
     .btn:hover {
       transform: scale(1.04);

@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
 import { Eyebrow, Headline, Reveal, RevealGroup, RevealItem } from '../components/Reveal';
 
 /** A preview we built from public information only, before the first conversation */
@@ -7,10 +7,25 @@ const EXAMPLE = { name: 'Miguel Reis Digital Dentistry', url: 'https://digital-d
 import { DEFAULT_WHATSAPP_MESSAGE, processSteps, whatsappLink } from '../lib/content';
 import { railPulse } from '../lib/rail';
 import { StepBar } from '../components/StepBar';
+import { useMinWidth } from '../lib/motion';
 
 // Share of the pinned stretch before the first step lights (the whole section is seen first) and after the last
 const HOLD = 0.12;
 const TAIL = 0.1;
+
+/**
+ * A step card in the phone stack: the one on screen lifts away and fades out, then the next rises into its place, so
+ * two cards' words never sit on top of each other, and the stack never rests halfway. Off (wide screens), a plain box.
+ */
+function Slide({ at, pos, on, children }: { at: number; pos: MotionValue<number>; on: boolean; children: ReactNode }) {
+  const d = useTransform(pos, (v) => at - v);
+  const opacity = useTransform(d, (v) => Math.max(0, 1 - Math.abs(v) * 2));
+  const y = useTransform(d, (v) => `${Math.max(-1, Math.min(1, v)) * (v > 0 ? 56 : 28)}%`);
+  const scale = useTransform(d, (v) => 1 - Math.min(1, Math.abs(v)) * 0.08);
+  const visibility = useTransform(opacity, (o) => (o > 0.01 ? 'visible' : 'hidden'));
+  // Off must reset the values, not drop them: the first render assumes a phone, and motion keeps what it last wrote
+  return <motion.div style={on ? { y, scale, opacity, visibility } : { y: 0, scale: 1, opacity: 1, visibility: 'visible' }}>{children}</motion.div>;
+}
 
 /**
  * "Your free preview", pinned like "See it work": the section is taller than the screen and its content stays put
@@ -27,6 +42,11 @@ export function Process() {
   const cards = useRef<(HTMLDivElement | null)[]>([]);
 
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
+  const phone = !useMinWidth(1024);
+  // Which card the phone stack shows: the scroll picks it, a spring plays the swap at its own pace
+  const shown = useMotionValue(Math.max(0, active));
+  useEffect(() => shown.set(Math.max(0, active)), [active, shown]);
+  const pos = useSpring(shown, { stiffness: 90, damping: 20, mass: 0.7 });
   useMotionValueEvent(scrollYProgress, 'change', (p) => {
     if (reduce) return;
     const next = p < HOLD ? -1 : Math.min(n - 1, Math.floor(((p - HOLD) / (1 - HOLD - TAIL)) * n));
@@ -42,7 +62,7 @@ export function Process() {
   const ref = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={section} id="process" className="relative h-[340vh]">
+    <section ref={section} id="process" className="relative h-[340vh] max-lg:h-[400vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center-safe overflow-hidden gutter pb-4 pt-20">
       <div className="relative isolate mx-auto w-full max-w-6xl">
         <Eyebrow index="04" className="mb-3 sm:mb-5">
@@ -74,14 +94,8 @@ export function Process() {
             {processSteps.map((s, i) => {
               const isActive = i === active;
               const done = i < active;
-              // Phones: the cards sit in one stack; the current one in front, the one before peeks out above, the next below
-              const d = i - Math.max(0, active);
-              const stack =
-                d === 0
-                  ? 'max-lg:border-line max-lg:bg-surface max-lg:opacity-100 max-lg:shadow-raised'
-                  : `max-lg:border-line max-lg:bg-surface max-lg:scale-[0.9] ${d < 0 ? 'max-lg:-translate-y-[24%]' : 'max-lg:translate-y-[24%]'} ${Math.abs(d) > 1 ? 'max-lg:opacity-0' : 'max-lg:opacity-50'}`;
               return (
-                <RevealItem key={s.step} className={`relative pl-12 max-lg:[grid-area:1/1] lg:pl-0 lg:pt-14 ${d === 0 ? 'max-lg:z-20' : 'max-lg:z-10'}`}>
+                <RevealItem key={s.step} className="relative pl-12 max-lg:[grid-area:1/1] lg:pl-0 lg:pt-14">
                   <span
                     className={`absolute left-0 top-0 flex h-[23px] w-[23px] items-center justify-center rounded-full border transition-colors duration-500 max-lg:hidden lg:top-0 ${
                       isActive || done ? 'border-accent-bright bg-accent-bright' : 'border-line-strong bg-ink'
@@ -89,15 +103,14 @@ export function Process() {
                   >
                                         <span className={`relative h-1.5 w-1.5 rounded-full ${isActive || done ? 'bg-white' : 'bg-accent'}`} />
                   </span>
+                  <Slide at={i} pos={pos} on={phone}>
                   <div
                     ref={(el) => {
                       cards.current[i] = el;
                     }}
-                    className={`rounded-md border p-5 transition-[background-color,border-color,box-shadow,opacity,transform] duration-500 ease-out sm:p-6 ${
-                      isActive
-                        ? 'border-line bg-surface opacity-100 shadow-raised lg:-translate-y-1'
-                        : 'border-transparent opacity-75'
-                    } ${stack}`}
+                    className={`rounded-md border p-5 sm:p-6 max-lg:border-line max-lg:bg-surface max-lg:shadow-raised lg:transition-[background-color,border-color,box-shadow,opacity,transform] lg:duration-500 lg:ease-out ${
+                      isActive ? 'lg:-translate-y-1 lg:border-line lg:bg-surface lg:opacity-100 lg:shadow-raised' : 'lg:border-transparent lg:opacity-75'
+                    }`}
                   >
                     <div className="flex items-baseline gap-3">
                       <span className="font-display text-[15px] font-semibold text-accent tabular-nums">{s.step}</span>
@@ -116,6 +129,7 @@ export function Process() {
                       ))}
                     </ul>
                   </div>
+                  </Slide>
                 </RevealItem>
               );
             })}

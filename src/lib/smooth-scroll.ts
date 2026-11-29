@@ -22,22 +22,20 @@ export function scrollToId(id: string, immediate = false) {
 }
 
 /** Scroll to an absolute page offset, eased through Lenis when it's running. */
+/** Move with content that has just grown or shrunk above: at once, with no glide. */
+export function jumpBy(dy: number) {
+  if (!lenis) return window.scrollBy(0, dy);
+  const rest = lenis.targetScroll - lenis.animatedScroll;
+  lenis.resize();
+  const here = window.scrollY + dy;
+  lenis.scrollTo(here, { immediate: true, force: true });
+  // Carry on with whatever the visitor's wheel still had to travel
+  if (Math.abs(rest) > 1) lenis.scrollTo(here + rest);
+}
+
 export function scrollToY(y: number) {
   if (lenis) lenis.scrollTo(y, { duration: 1.2 });
   else window.scrollTo({ top: y, behavior: 'smooth' });
-}
-
-/**
- * Re-aims the particle field for ms milliseconds: for anything that changes which element is the field's target
- * (data-scene-target) without the page scrolling, such as a timed spotlight.
- */
-export function reaimParticles(ms = 800) {
-  const until = performance.now() + ms;
-  const aim = () => {
-    updateScene();
-    if (performance.now() < until) requestAnimationFrame(aim);
-  };
-  requestAnimationFrame(aim);
 }
 
 /**
@@ -46,6 +44,8 @@ export function reaimParticles(ms = 800) {
  * the page, gathering around each chapter's target in turn; the logo reassembles for the final
  * call to action.
  */
+let dashSize = '';
+
 function updateScene() {
   const vh = window.innerHeight;
   const hero = document.getElementById('hero');
@@ -74,7 +74,15 @@ function updateScene() {
     ctaProgress = clamp01((vh - r.top) / (vh * 0.85));
   }
 
-  scene.cta = ctaProgress;
+  // "Your way": the logo gathers as the section arrives, turns, becomes the dashboard, then lets go
+  const way = document.getElementById('your-way')?.getBoundingClientRect();
+  const wayP = way ? clamp01(-way.top / Math.max(1, way.height - vh)) : 0;
+  const wayIn = way && ctaProgress === 0 ? clamp01((vh - way.top) / vh) : 0;
+  const wayWeight = wayIn * (1 - smoothstep(0.96, 1, wayP));
+  scene.spin = smoothstep(0, 0.22, wayP) * Math.PI * 2;
+  // How far the logo has been pulled out of the scattered field into a slot
+  const gather = Math.max(ctaProgress, wayWeight);
+  scene.cta = gather;
 
   // The CTA reserves a slot in the page for the logo; map that slot into world space every frame,
   // so the logo scrolls with the layout like an image and never collides with the copy.
@@ -95,15 +103,72 @@ function updateScene() {
     scene.beatScale = (Math.min(beatRect.height, beatRect.width) * worldPerPx * 0.82) / LOGO_WORLD_SIZE;
   }
 
-  const slot = document.getElementById('cta-logo-slot');
+  // Beat 2: the logo turns into the dashboard card sitting in that slot
+  const inWay = wayWeight > 0;
+  // "How it fits together": its pinned scroll in five turns, one per card (same split as FitsTogether.tsx)
+  const fits = document.getElementById('features')?.getBoundingClientRect();
+  const fitsP = fits ? (-fits.top / Math.max(1, fits.height - vh) - 0.1) / 0.8 : -1;
+  const turn = fitsP * 5;
+  const inFits = turn > 0 && turn < 5;
+  const index = Math.floor(turn);
+  // Proof's cards say how far each has been drawn (sections/Proof.tsx); the first unfinished one is next
+  const drawing = Array.from(document.querySelectorAll<HTMLElement>('[data-draw]')).find((el) => {
+    const q = Number(el.dataset.draw);
+    const r = el.getBoundingClientRect();
+    return q > 0 && q < 1 && r.bottom > 0 && r.top < vh;
+  });
+  const card = drawing ?? document.getElementById(inFits ? `fit-card-${index}` : inWay ? 'your-way-dash' : 'hero-dash');
+  const cardRect = card?.getBoundingClientRect();
+  const [p, from, to, solidFrom, solidTo, out, gone] = drawing
+    ? [Number(drawing.dataset.draw), 0.02, 0.55, 0.58, 0.85, 2, 3]
+    : inFits
+    ? [turn - index, 0.02, 0.55, 0.58, 0.85, 2, 3]
+    : inWay
+      ? [wayP, 0.18, 0.35, 0.36, 0.44, 0.95, 1]
+      : [heroProgress, 0.29, 0.45, 0.47, 0.56, 0.76, 0.9];
+  scene.dash = cardRect?.height ? smoothstep(from, to, p) * (1 - smoothstep(out + 0.03, gone, p)) : 0;
+  scene.dashSolid = smoothstep(solidFrom, solidTo, p) * (1 - smoothstep(out, out + 0.06, p));
+  scene.dashShare = drawing ? 0.45 : inFits ? 0.3 : 1;
+  // Names the shape being drawn, so a change of card restarts the particles from the field
+  const name = card?.id || (drawing ? `draw-${Array.from(document.querySelectorAll('[data-draw]')).indexOf(drawing)}` : '');
+  scene.dashId = name;
+  if (card && cardRect && scene.dash > 0) {
+    scene.dashX = (cardRect.left + cardRect.width / 2 - centreX) * worldPerPx;
+    scene.dashY = (centreY - (cardRect.top + cardRect.height / 2)) * worldPerPx;
+    scene.dashHalfW = (cardRect.width / 2) * worldPerPx;
+    scene.dashHalfH = (cardRect.height / 2) * worldPerPx;
+    const size = `${name} ${Math.round(cardRect.width)}x${Math.round(cardRect.height)}`;
+    if (size !== dashSize) {
+      dashSize = size;
+      scene.dashShapes = [card, ...card.querySelectorAll<HTMLElement>('[data-dot], .eyebrow, .display, input, button, p')].flatMap((el) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width) return [];
+        // The corner radius on screen (a pill's huge value stops at half its shorter side)
+        const radius = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
+        return {
+          rx: (radius / cardRect.width) * 2,
+          ry: (radius / cardRect.height) * 2,
+          // Unmarked parts of a card: controls are outlines, writing is lines
+          kind: el.dataset.dot ?? (el === card || el.matches('input, button') ? 'box' : 'text'),
+          x: ((r.left + r.width / 2 - cardRect.left) / cardRect.width) * 2 - 1,
+          y: 1 - ((r.top + r.height / 2 - cardRect.top) / cardRect.height) * 2,
+          w: (r.width / cardRect.width) * 2,
+          h: (r.height / cardRect.height) * 2,
+        };
+      });
+    }
+  }
+
+  const slot = document.getElementById(inWay ? 'your-way-slot' : 'cta-logo-slot');
   if (slot) {
     const r = slot.getBoundingClientRect();
+    scene.ctaX = (r.left + r.width / 2 - centreX) * worldPerPx;
     scene.ctaY = (centreY - (r.top + r.height / 2)) * worldPerPx;
-    scene.ctaScale = (r.height * worldPerPx * 0.92) / LOGO_WORLD_SIZE;
+    scene.ctaScale = (Math.min(r.height, r.width) * worldPerPx * (inWay ? 0.8 : 0.92)) / LOGO_WORLD_SIZE;
   }
   // Holds together while beat 2 is read, then bursts as the copy leaves
   const heroDisperse = clamp01((heroProgress - 0.78) / 0.22);
-  scene.disperse = ctaProgress > 0 ? 1 - ctaProgress : heroDisperse;
+  scene.disperse = gather > 0 ? 1 - gather : heroDisperse;
 
   // From the showcase on, the scattered field is the thread through the page: it gathers around
   // whichever chapter target fills most of the screen (data-scene-target), lets go between them,
@@ -150,7 +215,7 @@ function updateScene() {
   scene.burst = burst < 1 ? burst : 0;
   if (!best || (best as { w: number }).w < 0.5) locked = '';
   const found = best as { el: HTMLElement; r: DOMRect; w: number } | null;
-  scene.form = found ? found.w * (1 - ctaProgress) : 0;
+  scene.form = found ? found.w * (1 - gather) : 0;
   if (found) {
     const { el, r } = found;
     const d = el.dataset;
@@ -183,7 +248,7 @@ function updateScene() {
 
   // Faint as soon as the hero has gone: the first chapter after it (How it fits together) reads over a quiet field
   const heroBottom = hero?.getBoundingClientRect().bottom ?? 0;
-  scene.ambient = Math.max(1 - (1 - AMBIENT) * clamp01((vh - heroBottom) / (vh * 0.5)), ctaProgress);
+  scene.ambient = Math.max(1 - (1 - AMBIENT) * clamp01((vh - heroBottom) / (vh * 0.5)), gather);
 
   setSceneVisibility(1);
   if (layer) layer.style.opacity = '1';

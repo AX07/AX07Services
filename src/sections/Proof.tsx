@@ -1,99 +1,83 @@
-import { motion, useInView, useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
-import { EASE_OUT, Eyebrow, Headline, Reveal, RevealGroup, RevealItem } from '../components/Reveal';
+import { motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { EASE_OUT, Eyebrow, Headline, Reveal } from '../components/Reveal';
 import { CountTo } from '../components/Gauge';
 import { SpeedTest } from '../components/SpeedTest';
-import { reaimParticles } from '../lib/smooth-scroll';
 import { LogoStrip } from '../components/LogoStrip';
 import { FOUND_ON } from '../data/tech';
-import { useMinWidth } from '../lib/motion';
+import { useMedia, useRange } from '../lib/motion';
 
-const SPOT = 'transition-[opacity,transform,box-shadow] duration-500 ease-out';
+/** Wide, tall screens pin the section and give each card its own stretch of scroll; elsewhere each card is drawn as it rises into view. */
+const PIN = '(min-width: 1024px) and (min-height: 760px)';
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
-// Plays once each time the section comes into view (the page never stops here): the speed test types ax07.dev, runs it
-// and shows the score, then empties the box for the visitor; the spotlight and particles then move to first paint,
-// then to 48h + €0, and finally let go of every card. [step, ms after coming into view]
-const TIMELINE = [
-  [0, 500], // type ax07.dev
-  [1, 1700], // run it (the score shows 1.5 s later)
-  [2, 5200], // box back to yourbusiness.com
-  [3, 6400], // first paint
-  [4, 9000], // 48h + €0
-  [5, 11800], // all cards back to normal
-] as const;
-const DEMO = ['type', 'run'] as const;
-const cardOf = (step: number) => (step < 0 || step > 4 ? -1 : step <= 2 ? 0 : step - 2); // which card a step lights
+/** A card that isn't there until the particles have drawn it: `drawn` runs 0 → 1 with the scroll,
+ *  and lib/smooth-scroll.ts reads it from data-draw to aim the particles. */
+function Drawn({ drawn, className, children }: { drawn: MotionValue<number>; className?: string; children: ReactNode }) {
+  const opacity = useRange(drawn, [0.55, 0.85], [0, 1]);
+  const visibility = useTransform(opacity, (o) => (o > 0.05 ? 'visible' : 'hidden'));
+  return (
+    <motion.div style={{ opacity, visibility }} className={className}>
+      {children}
+    </motion.div>
+  );
+}
 
-/** The reveal animates each outer box; the spotlight styles the card inside it (the reveal's inline styles would win). */
 export function Proof() {
   const ref = useRef<HTMLElement>(null);
   const paintRef = useRef<HTMLDivElement>(null);
+  const cards = useRef<(HTMLDivElement | null)[]>([]);
   const reduce = useReducedMotion();
-  const [step, setStep] = useState(-1);
+  const pinned = useMedia(PIN) && !reduce;
+  const speed = useMotionValue(0);
+  const paint = useMotionValue(0);
+  const preview = useMotionValue(0);
+  // The speed test plays its demo and the paint race runs once their cards have been drawn
+  const [ready, setReady] = useState({ speed: false, paint: false });
   const paintSeen = useInView(paintRef, { amount: 0.6 });
-  const wide = useMinWidth(1024);
 
   useEffect(() => {
-    const el = ref.current;
-    if (reduce || !el) return;
-    let timers: number[] = [];
-    const io = new IntersectionObserver(
-      ([e]) => {
-        timers.forEach(window.clearTimeout);
-        timers = [];
-        if (!e.isIntersecting) return setStep(-1);
-        timers = TIMELINE.map(([s, ms]) => window.setTimeout(() => setStep(s), ms));
-      },
-      // A band across the middle of the screen: a share of the section would never be reached on phones, where it is over two screens tall
-      { rootMargin: '-40% 0px -40% 0px' },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      timers.forEach(window.clearTimeout);
-    };
-  }, [reduce]);
-
-  // Phones stack the cards, so the spotlight follows the scroll instead: the card nearest the middle of the screen
-  const [near, setNear] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (wide || reduce || !el) return;
-    const onScroll = () => {
-      const mid = window.innerHeight / 2;
-      let best = 0;
-      let dist = Infinity;
-      el.querySelectorAll('[data-proof-card]').forEach((c, i) => {
-        const r = c.getBoundingClientRect();
-        const d = Math.abs((r.top + r.bottom) / 2 - mid);
-        if (d < dist) [best, dist] = [i, d];
+    const draw = () => {
+      const el = ref.current;
+      if (!el) return;
+      const s = el.getBoundingClientRect();
+      const turn = ((-s.top / Math.max(1, s.height - innerHeight) - 0.06) / 0.8) * 3;
+      [speed, paint, preview].forEach((value, i) => {
+        const card = cards.current[i];
+        if (!card) return;
+        const q = reduce ? 1 : pinned ? clamp(turn - i) : clamp((innerHeight * 0.95 - card.getBoundingClientRect().top) / (innerHeight * 0.6));
+        value.set(q);
+        card.dataset.draw = q.toFixed(3);
       });
-      setNear(best);
+      setReady((r) => {
+        const next = { speed: speed.get() > 0.85, paint: paint.get() > 0.85 };
+        return next.speed === r.speed && next.paint === r.paint ? r : next;
+      });
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [wide, reduce]);
+    draw();
+    window.addEventListener('scroll', draw, { passive: true });
+    window.addEventListener('resize', draw);
+    return () => {
+      window.removeEventListener('scroll', draw);
+      window.removeEventListener('resize', draw);
+    };
+  }, [pinned, reduce, speed, paint, preview]);
 
-  // The spotlight moves without the page scrolling, so tell the particles to follow it
+  const [demo, setDemo] = useState<'off' | 'type' | 'run' | 'ready'>('off');
   useEffect(() => {
-    if (wide) return reaimParticles(900);
-    // Phones: re-measuring every frame while the card lifts is too heavy, so the field is re-aimed once it has settled
-    const t = window.setTimeout(() => reaimParticles(0), 520);
-    return () => window.clearTimeout(t);
-  }, [step, near, wide]);
-
-  const lit = wide ? cardOf(step) : step < 0 ? -1 : near;
-  const look = (i: number) =>
-    lit < 0 ? '' : lit === i ? '-translate-y-1 shadow-[0_0_0_1px_var(--color-accent-bright),0_24px_60px_-28px_var(--color-accent-bright)]' : 'opacity-50';
-  // The particle field outlines the lit card; with none lit (before and after the sequence) it stays on the speed test
-  const target = (i: number, name: string) => ((lit < 0 ? 0 : lit) === i ? name : undefined);
-  const paintOn = reduce ? paintSeen : wide ? step >= 3 : lit === 1;
-  const demo = step < 0 ? 'off' : step < DEMO.length ? DEMO[step] : 'ready';
+    if (reduce || !ready.speed) return setDemo('off');
+    const timers = ([['type', 300], ['run', 1500], ['ready', 5000]] as const).map(([d, ms]) => window.setTimeout(() => setDemo(d), ms));
+    return () => timers.forEach(window.clearTimeout);
+  }, [ready.speed, reduce]);
+  const paintOn = reduce ? paintSeen : ready.paint;
+  const card = (i: number) => (el: HTMLDivElement | null) => {
+    cards.current[i] = el;
+  };
 
   return (
-    <section ref={ref} id="proof" className="relative isolate gutter section-y">
-      <div className="mx-auto max-w-6xl">
+    <section ref={ref} id="proof" className={`relative isolate ${pinned ? 'h-[360vh]' : 'gutter section-y'}`}>
+      <div className={pinned ? 'sticky top-0 flex h-[100svh] flex-col justify-center-safe overflow-hidden gutter pt-20' : ''}>
+      <div className="mx-auto w-full max-w-6xl">
         <Eyebrow index="05" className="mb-5">
           Proof, not promises
         </Eyebrow>
@@ -108,17 +92,17 @@ export function Proof() {
           </Reveal>
         </div>
 
-        <RevealGroup className="mt-14 grid grid-cols-1 gap-4 lg:mt-10 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+        <div className="mt-14 grid grid-cols-1 gap-4 lg:mt-8 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
           {/* Live speed test: the visitor's own site vs ours */}
-          <RevealItem className="lg:col-span-2 lg:row-span-2">
-            <div data-proof-card data-scene-target={target(0, 'proof')} className={`card h-full p-6 ${SPOT} sm:p-8 ${look(0)}`}>
+          <Drawn drawn={speed} className="lg:col-span-2 lg:row-span-2">
+            <div ref={card(0)} className="card h-full p-6 sm:p-8">
               <SpeedTest demo={demo} />
             </div>
-          </RevealItem>
+          </Drawn>
 
           {/* First paint timeline */}
-          <RevealItem>
-            <div data-proof-card data-scene-target={target(1, 'proof-paint')} className={`card flex h-full flex-col justify-between gap-6 p-6 ${SPOT} sm:p-7 ${look(1)}`}>
+          <Drawn drawn={paint}>
+            <div ref={card(1)} className="card flex h-full flex-col justify-between gap-6 p-6 sm:p-7">
               <span className="eyebrow">First paint on 4G</span>
               <div className="display text-stat">
                 <CountTo to={0.4} decimals={1} />
@@ -146,11 +130,11 @@ export function Proof() {
                 </div>
               </div>
             </div>
-          </RevealItem>
+          </Drawn>
 
           {/* 48h + €0 */}
-          <RevealItem>
-            <div data-proof-card data-scene-target={target(2, 'proof-preview')} className={`card grid h-full grid-cols-2 gap-4 p-6 ${SPOT} sm:p-7 ${look(2)}`}>
+          <Drawn drawn={preview}>
+            <div ref={card(2)} className="card grid h-full grid-cols-2 gap-4 p-6 sm:p-7">
               <div className="flex flex-col justify-between gap-4">
                 <span className="eyebrow">To your preview</span>
                 <div className="display text-stat-sm">
@@ -163,11 +147,12 @@ export function Proof() {
                 <div className="display text-stat-sm">€0</div>
               </div>
             </div>
-          </RevealItem>
-        </RevealGroup>
+          </Drawn>
+        </div>
 
         {/* Where that speed and structure pays off: the search and AI answer engines the site is built to be read by */}
-        <LogoStrip label="SEO-optimised and fast, ready to be found on" items={FOUND_ON} className="mt-12" />
+        <LogoStrip label="SEO-optimised and fast, ready to be found on" items={FOUND_ON} className={pinned ? 'mt-6' : 'mt-12'} />
+      </div>
       </div>
     </section>
   );
