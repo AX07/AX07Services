@@ -17,25 +17,30 @@ const FILTERS: { id: 'all' | ProjectCategory; label: string }[] = [
   { id: 'in-house', label: 'In-house' },
 ];
 
-// Phone order and size: the strongest looking builds big, the next three medium, the rest small
+// Phone order and size: real sites first (the strongest big, then pairs), concepts and showcases after them
 const PHONE_LAYOUT: Record<string, [number, keyof typeof TIER]> = {
   'digital-dentistry': [1, 'big'],
   flyfoil: [2, 'mid'],
   'la-kafeteria': [3, 'mid'],
-  templates: [4, 'big'],
-  realestate: [5, 'big'],
-  'la-pantera-rosa': [6, 'mid'],
-  altura: [7, 'small'],
-  albania: [8, 'small'],
-  'vice-city': [9, 'big'],
-  cryptoax07: [10, 'small'],
-  cipla: [11, 'small'],
+  'la-pantera-rosa': [4, 'mid'],
+  cryptoax07: [5, 'mid'],
+  altura: [6, 'small'],
+  albania: [7, 'small'],
+  templates: [8, 'big'],
+  realestate: [9, 'big'],
+  'vice-city': [10, 'big'],
+  cipla: [11, 'big'],
 };
+
+// In-house concept builds: shown with the template showcases, under the real work
+const CONCEPTS = ['vice-city', 'cipla'];
 
 /** The full portfolio: every build playing in a bento grid; a tile opens its demo page. */
 export function WorkPage() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all');
   const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
+  const real = shown.filter((p) => !CONCEPTS.includes(p.id));
+  const concepts = shown.filter((p) => CONCEPTS.includes(p.id));
 
   // The mixed sizes only tile cleanly with every project shown; a filtered list is all big on phones
   const placed = (id: string, desk: string) => {
@@ -45,6 +50,28 @@ export function WorkPage() {
       className: `[order:var(--m)] md:order-none ${TIER[filter === 'all' ? tier : 'big']} ${desk}`,
     };
   };
+
+  const projectTile = (p: (typeof projects)[number], i: number, span: string) => (
+    <motion.div
+      key={p.id}
+      onClickCapture={() => rememberWorkReturn('/work')}
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.5, ease: EASE_OUT, delay: i * 0.04 }}
+      {...placed(p.id, `${span} md:row-span-1`)}
+    >
+      <WorkTile
+        {...linkProps(workPath(p.id))}
+        kind={`${p.kind} · ${p.place}`}
+        title={p.title}
+        stat={`${p.stat} ${p.statLabel}`}
+        art={<ReelVideo id={p.id} shot={p.shot} title={p.title} className="absolute inset-0" />}
+        className="h-full"
+      />
+    </motion.div>
+  );
 
   return (
     <main className="relative isolate z-10 px-5 pb-28 pt-32 sm:px-6 sm:pt-40">
@@ -81,9 +108,15 @@ export function WorkPage() {
           ))}
         </Reveal>
 
-        {/* Bento of media tiles: the newest showcase across the top, then wide + narrow + narrow; the last tile stretches so a filter leaves no hole */}
+        {/* Bento of media tiles: real work first (wide + narrow + narrow, the last stretching so a filter leaves no hole), then showcases and concepts */}
         <motion.div layout className={`mt-10 grid grid-flow-dense ${PHONE_ROWS} grid-cols-2 gap-3 md:auto-rows-[clamp(200px,24vw,300px)] md:grid-cols-4 md:gap-4`}>
           <AnimatePresence mode="popLayout" initial={false}>
+            {real.map((p, i) => {
+              const last = i === real.length - 1;
+              const span =
+                last && real.length % 3 === 1 ? 'md:col-span-full' : i % 3 === 0 || (last && real.length % 3 === 2) ? 'md:col-span-2' : 'md:col-span-1';
+              return projectTile(p, i, span);
+            })}
             {(filter === 'all' || filter === 'in-house') && (
               <motion.div key="templates" layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.5, ease: EASE_OUT }} {...placed('templates', 'md:col-span-full md:row-span-2')}>
                 {/* A static page in public/templates (scripts/add-showcase.mjs), so a plain link */}
@@ -110,32 +143,7 @@ export function WorkPage() {
                 />
               </motion.div>
             )}
-            {shown.map((p, i) => {
-              const last = i === shown.length - 1;
-              const span =
-                last && shown.length % 3 === 1 ? 'md:col-span-full' : i % 3 === 0 || (last && shown.length % 3 === 2) ? 'md:col-span-2' : 'md:col-span-1';
-              return (
-                <motion.div
-                  key={p.id}
-                  onClickCapture={() => rememberWorkReturn('/work')}
-                  layout
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.5, ease: EASE_OUT, delay: i * 0.04 }}
-                  {...placed(p.id, `${span} md:row-span-1`)}
-                >
-                  <WorkTile
-                    {...linkProps(workPath(p.id))}
-                    kind={`${p.kind} · ${p.place}`}
-                    title={p.title}
-                    stat={`${p.stat} ${p.statLabel}`}
-                    art={<ReelVideo id={p.id} shot={p.shot} title={p.title} className="absolute inset-0" />}
-                    className="h-full"
-                  />
-                </motion.div>
-              );
-            })}
+            {concepts.map((p, i) => projectTile(p, real.length + i, 'md:col-span-2'))}
           </AnimatePresence>
         </motion.div>
 
