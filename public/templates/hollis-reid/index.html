@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hollis Reid Architects | Galway</title>
+<meta name="description" content="Houses and small buildings for the west of Ireland, drawn by hand first and seen through planning and site.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=supreme@300,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600&display=swap">
+<style>
+/* Hallmark · theme: custom · idea: "plan lines on white paper that become a lit house" · nav: wordmark and three words · footer: signed letter · posture: Quiet · job: enquire */
+:root{
+  --color-paper:oklch(0.985 0.002 100);--color-ink:oklch(0.2 0.012 260);--color-pencil:oklch(0.5 0.012 260);--color-faint:oklch(0.2 0.012 260 / .16);--color-ghost:oklch(0.2 0.012 260 / .2);
+  --color-blue:oklch(0.48 0.17 262);--color-night:oklch(0.19 0.03 255);--color-chalk:oklch(0.97 0.004 100);--color-veil:oklch(0.19 0.03 255 / .62);--color-clear:oklch(0.19 0.03 255 / 0);
+  --font-display:"Supreme","Helvetica Neue",sans-serif;--font-body:"Chivo",system-ui,sans-serif;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;--space-4xl:144px;
+  --gutter:clamp(16px,3.6vw,56px);--text-small:0.875rem;--text-body:1.0625rem;--text-title:clamp(1.3rem,1.9vw,1.8rem);--text-section:clamp(2.6rem,5.6vw,5.6rem);--text-display:clamp(3rem,8.4vw,8.8rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-paper);color:var(--color-ink);font:400 var(--text-body)/1.6 var(--font-body);font-synthesis:none}
+::selection{background:var(--color-blue);color:var(--color-chalk)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em}
+h1,h2,h3{font-family:var(--font-display);font-weight:300;letter-spacing:-.035em;line-height:.98;text-wrap:balance;overflow-wrap:break-word}
+p{max-width:44ch;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--color-blue);outline-offset:3px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);padding:var(--space-xs) var(--gutter);background:var(--color-paper);border-bottom:1px solid var(--color-faint)}
+.wordmark{font:400 1.35rem var(--font-display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:var(--space-xl)}
+nav a{font-size:var(--text-small);text-decoration:none;white-space:nowrap;min-height:44px;display:grid;align-items:center}
+nav a:hover{text-decoration:underline}
+
+.stage{position:relative}
+
+/* 1. the sheet: lines draw themselves, the drawing grows to the page, the building replaces it, the camera moves */
+#open .stage{display:grid;gap:var(--space-xl);padding:var(--space-4xl) var(--gutter) var(--space-2xl)}
+#open h1{font-size:var(--text-display);max-width:11ch}
+.sheet-wrap{position:relative;aspect-ratio:16/9;overflow:hidden}
+.sheet-wrap>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#fly{display:none}
+#plan{pointer-events:none;fill:none;stroke:var(--color-blue);stroke-width:1;vector-effect:non-scaling-stroke}
+#plan *{vector-effect:non-scaling-stroke}
+#built{clip-path:inset(0 calc(100% - var(--cut,50) * 1%) 0 0)}
+#plumb{left:calc(var(--cut,50) * 1%);width:2px;right:auto;background:var(--color-blue)}
+#drag{opacity:0;cursor:ew-resize;appearance:none;margin:0}
+#drag::-webkit-slider-thumb{appearance:none;width:44px;height:100vh}
+#drag::-moz-range-thumb{width:44px;height:100vh;border:0}
+#drag:focus-visible+.hint{outline:2px solid var(--color-blue);outline-offset:3px}
+.hint{position:absolute;right:var(--space-md);bottom:var(--space-md);left:auto;top:auto;width:auto;height:auto;inset:auto var(--space-md) var(--space-md) auto;background:var(--color-paper);color:var(--color-ink);padding:var(--space-xs) var(--space-sm);font-size:var(--text-small);pointer-events:none}
+.after{font:300 var(--text-section)/1 var(--font-display);letter-spacing:-.03em;max-width:13ch}
+
+.motion #open{--len:560svh}
+.motion .track{position:relative;height:var(--len,300svh)}
+.motion .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.motion #open .stage{display:block;padding:0}
+.motion #open h1{position:absolute;z-index:2;left:var(--gutter);top:15svh;opacity:calc(1 - var(--g,0) * 2.4);translate:0 calc(var(--g,0) * -80px)}
+.motion .sheet-wrap{position:absolute;aspect-ratio:auto;inset:calc((1 - var(--g,0)) * 24svh) 0 0 0}
+.motion #built{clip-path:inset(0 calc(100% - var(--cut,0) * 1%) 0 0)}
+.motion #plumb{left:calc(var(--cut,0) * 1%)}
+.motion #fly{display:block;opacity:var(--film,0)}
+.motion #plumb,.motion .hint,.motion #drag{opacity:var(--tool,1)}
+.motion #drag{opacity:0;display:var(--drag,block)}
+.motion .after{position:absolute;z-index:3;left:var(--gutter);bottom:var(--space-2xl);color:var(--color-chalk);opacity:var(--end,0);translate:0 calc((1 - var(--end,0)) * 50px);text-shadow:0 2px 30px var(--color-night)}
+.motion #open .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,var(--color-veil),var(--color-clear) 50%);opacity:var(--end,0);pointer-events:none}
+html:not(.motion) .after{padding:0}
+#plan path,#plan line,#plan rect,#plan circle{stroke-dasharray:1;stroke-dashoffset:0}
+.motion #plan>*{animation:draw 9s var(--ease-out) infinite;animation-delay:calc(var(--d,0) * 1s)}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:0}4%{opacity:1}45%{stroke-dashoffset:0}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.motion #plan{opacity:calc(1 - var(--g,0) * 1.6)}
+
+/* 2. the drawing, read closely: the sheet moves under pinned notes */
+#close{background:var(--color-paper)}
+#close .stage{padding:var(--space-3xl) var(--gutter)}
+#close h2{font-size:var(--text-section);max-width:12ch;margin-bottom:var(--space-xl)}
+.board{position:relative}
+.board img{width:100%}
+.notes{list-style:none;display:grid;gap:var(--space-lg);margin-top:var(--space-xl)}
+.notes strong{display:block;font:400 var(--text-title) var(--font-display);color:var(--color-blue)}
+.motion #close{--len:440svh}
+.motion #close .stage{padding:0}
+.motion #close h2{position:absolute;z-index:2;left:var(--gutter);top:var(--space-3xl);opacity:calc(1 - var(--k,0) * 3)}
+.motion .board{position:absolute;inset:0}
+.motion .board img{position:absolute;inset:0;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);scale:var(--s,1)}
+.motion .notes{position:absolute;z-index:3;margin:0;left:var(--gutter);bottom:var(--space-2xl);display:grid;gap:0}
+.motion .notes li{grid-area:1/1;align-self:end;background:var(--color-paper);padding:var(--space-lg);border-top:1px solid var(--color-ink);max-width:26rem;opacity:var(--o,0);translate:0 calc((1 - var(--o,0)) * 40px)}
+.lens{display:none}
+.motion .board .lens{display:block;clip-path:circle(calc(var(--lens,0) * var(--R,21svh) / var(--s,1)) at var(--ox,50%) var(--oy,50%))}
+.pin{display:none}
+.motion .pin{display:block;position:absolute;z-index:2;left:50%;top:50%;width:calc(var(--R,21svh) * 2);height:calc(var(--R,21svh) * 2);margin:calc(var(--R,21svh) * -1);border-radius:50%;border:2px solid var(--color-blue);opacity:var(--pin,0)}
+.motion .pin::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px solid var(--color-blue);animation:ping 2.4s var(--ease-out) infinite}
+@keyframes ping{0%{scale:.35;opacity:1}100%{scale:1.4;opacity:0}}
+
+/* 3. the room opens out of the page */
+#room{position:relative}
+#room .frame{position:relative;height:100svh;overflow:hidden;background:var(--color-night)}
+#room h2{position:absolute;z-index:2;left:var(--gutter);bottom:var(--space-2xl);font-size:var(--text-section);color:var(--color-chalk);max-width:12ch;text-shadow:0 2px 30px var(--color-night)}
+#room .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--color-veil),var(--color-clear) 45%)}
+.motion #room{--len:260svh}
+.motion #room .frame{clip-path:inset(calc((1 - var(--w,0)) * 12%) calc((1 - var(--w,0)) * 8%))}
+.motion #room h2{opacity:var(--w2,0)}
+
+/* 4. index: the names are the navigation, the picture follows the one you are on */
+#index .stage{padding:var(--space-3xl) var(--gutter)}
+.names{list-style:none;position:relative;z-index:2}
+.names li{border-top:1px solid var(--color-faint);padding:var(--space-lg) 0}
+.names button{all:unset;cursor:pointer;display:block;font:300 var(--text-display)/1 var(--font-display);letter-spacing:-.04em}
+.names button:focus-visible{outline:2px solid var(--color-blue)}
+.names p{margin-top:var(--space-xs)}
+.names li img{margin-top:var(--space-md);width:100%;aspect-ratio:4/3;object-fit:cover}
+.shots{display:none}
+.motion #index{--len:380svh}
+.motion #index .stage{display:grid;align-content:center}
+.motion .names li img{display:none}
+.motion .shots{display:block;position:absolute;inset:0}
+.motion .shots img{clip-path:inset(0 0 calc((1 - var(--o,0)) * 100%) 0)}
+.motion #index .stage::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--color-veil),var(--color-clear) 75%)}
+.motion .names{color:var(--color-chalk)}
+.motion .names li{border-color:var(--color-clear)}
+.motion .names button{opacity:.38;transition:opacity .35s var(--ease-out)}
+.motion .names li.on button{opacity:1}
+.motion .names p{opacity:0;transition:opacity .35s var(--ease-out)}
+.motion .names li.on p{opacity:1}
+
+/* 5. the letter */
+#book{padding:var(--space-4xl) var(--gutter) var(--space-3xl);display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:var(--space-3xl);align-items:start}
+#form{font:300 clamp(1.5rem,2.5vw,2.4rem)/1.9 var(--font-display);letter-spacing:-.02em}
+#form h2{font-size:var(--text-section);margin-bottom:var(--space-xl)}
+#form p{max-width:none}
+#form label{display:inline}
+#form input,#form select{font:inherit;color:var(--color-blue);background:transparent;border:0;border-bottom:1px solid var(--color-ink);border-radius:0;padding:0 var(--space-2xs);max-width:100%}
+#form input{width:7.5em}
+#form .keep{white-space:nowrap}
+#form input:user-invalid{border-bottom:3px solid var(--color-blue)}
+#form button{margin-top:var(--space-xl);min-height:56px;padding:0 var(--space-xl);background:var(--color-ink);color:var(--color-paper);border:0;font:600 var(--text-small) var(--font-body);cursor:pointer;white-space:nowrap}
+#form button:hover{background:var(--color-blue)}
+.small{font-size:var(--text-small);color:var(--color-pencil);margin-top:var(--space-sm)}
+.legend{border-top:1px solid var(--color-ink);padding-top:var(--space-md)}
+.legend dl div{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-sm) 0;border-bottom:1px solid var(--color-faint);font-size:var(--text-small)}
+.legend dd{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{padding:var(--space-xl) var(--gutter);display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;font-size:var(--text-small);border-top:1px solid var(--color-faint)}
+#pause{position:fixed;z-index:60;right:var(--gutter);bottom:var(--space-md);min-height:44px;padding:0 var(--space-md);background:var(--color-paper);color:var(--color-ink);border:1px solid var(--color-faint);font:400 var(--text-small) var(--font-body);cursor:pointer}
+#pause[hidden],html:not(.motion) #pause{display:none}
+
+@media (max-width:860px){
+  nav{gap:var(--space-md)}
+  nav a:first-child{display:none}
+  .motion .sheet-wrap{inset:calc((1 - var(--g,0)) * 26svh) 0 0}
+  .motion .sheet-wrap>img{object-position:calc(72% - var(--g,0) * 6%) 50%}
+  .motion #fly{object-position:68% 50%}
+  #loop{object-position:72% 50%}
+  #book{grid-template-columns:minmax(0,1fr);gap:var(--space-2xl);padding-top:var(--space-3xl)}
+  .motion .notes{right:var(--gutter)}
+}
+.motion #open .stage{background:var(--color-paper)}
+.motion #plumb{opacity:min(var(--tool,1),var(--cut,0))}
+.motion #open .sheet-wrap>#drawn{mix-blend-mode:multiply;filter:brightness(calc(1.045 - var(--g,0) * .045))}
+@media (max-width:860px){.motion #close{--R:15svh}.motion #index .stage::after{background:linear-gradient(var(--color-veil),var(--color-veil))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#open" data-s="brand">Hollis Reid</a>
+  <nav aria-label="Main"><a href="#close">Drawings</a><a href="#index">Buildings</a><a href="#book">Write to us</a></nav>
+</header>
+
+<main>
+<section class="track" id="open">
+  <div class="stage">
+    <h1>Drawn for one piece of ground.</h1>
+    <div class="sheet-wrap">
+      <img id="drawn" src="/templates/hollis-reid/assets/drawing.webp" alt="A hand drawing of a long low house on a rocky shore" fetchpriority="high">
+      <svg id="plan" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <line pathLength="1" x1="0" y1="560" x2="1600" y2="560" style="--d:0"/>
+        <line pathLength="1" x1="700" y1="0" x2="700" y2="900" style="--d:.4"/>
+        <line pathLength="1" x1="1445" y1="0" x2="1445" y2="900" style="--d:.8"/>
+        <rect pathLength="1" x="700" y="330" width="745" height="230" style="--d:1.2"/>
+        <path pathLength="1" d="M700 560 L1445 330 M700 330 L1445 560" style="--d:1.8"/>
+        <circle pathLength="1" cx="1255" cy="400" r="150" style="--d:2.4"/>
+        <path pathLength="1" d="M700 250 H1445 M700 235 V265 M1445 235 V265" style="--d:3"/>
+      </svg>
+      <img id="built" src="/templates/hollis-reid/assets/house.webp" alt="The finished concrete and timber house at blue hour with warm windows">
+      <video id="fly" class="cover" muted playsinline preload="auto" poster="/templates/hollis-reid/assets/house.webp" aria-hidden="true"><source src="/templates/hollis-reid/assets/fly.mp4" type="video/mp4"></video>
+      <span id="plumb" aria-hidden="true"></span>
+      <label class="vh" for="drag">Slide from drawing to building</label>
+      <input id="drag" type="range" min="0" max="100" value="0">
+      <span class="hint">Drag: drawing and building</span>
+    </div>
+    <div class="shade"></div>
+    <p class="after">Then it has to stand in the weather.</p>
+  </div>
+</section>
+
+<section class="track" id="close">
+  <div class="stage">
+    <h2>Read it before we build it.</h2>
+    <div class="board"><img src="/templates/hollis-reid/assets/drawing.webp" alt="The same drawing, seen closely" loading="lazy"><img class="lens" src="/templates/hollis-reid/assets/house.webp" alt="" loading="lazy"><span class="pin" aria-hidden="true"></span></div>
+    <ol class="notes">
+      <li data-at="82,43,2.4"><strong>The long window</strong><p>Turned south west, so the room you sit in has the evening.</p></li>
+      <li data-at="68,45,2.6"><strong>The back to the wind</strong><p>Timber screens and small openings on the side the Atlantic comes from.</p></li>
+      <li data-at="75,63,2.2"><strong>Where it meets rock</strong><p>The house sits on what is there. We move as little stone as we can.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="track" id="room">
+  <div class="stage">
+    <div class="frame">
+      <video id="loop" class="cover" muted loop playsinline autoplay preload="metadata" poster="/templates/hollis-reid/assets/loop-poster.webp" aria-label="A concrete and oak living room looking over tidal water"><source src="/templates/hollis-reid/assets/loop.mp4" type="video/mp4"></video>
+      <h2>One long room that watches the tide.</h2>
+    </div>
+  </div>
+</section>
+
+<section class="track" id="index" aria-label="Selected buildings">
+  <div class="stage">
+    <div class="shots" aria-hidden="true"><img class="cover" src="/templates/hollis-reid/assets/inside.webp" alt="" loading="lazy"><img class="cover" src="/templates/hollis-reid/assets/town.webp" alt="" loading="lazy"><img class="cover" src="/templates/hollis-reid/assets/barn.webp" alt="" loading="lazy"></div>
+    <ul class="names">
+      <li class="on"><button type="button">Tide House</button><p>New house, Connemara. Completed.</p><img src="/templates/hollis-reid/assets/inside.webp" alt="Tide House living room" loading="lazy"></li>
+      <li><button type="button">The Gap House</button><p>Four metres of Galway street, made into a home.</p><img src="/templates/hollis-reid/assets/town.webp" alt="A narrow brick townhouse between stone buildings" loading="lazy"></li>
+      <li><button type="button">Long Barn</button><p>County Clare. Old walls, a quiet new roof. On site.</p><img src="/templates/hollis-reid/assets/barn.webp" alt="A converted stone barn opening onto a meadow" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
+<section id="book" data-shot>
+  <form id="form" data-subject="A project enquiry">
+    <h2>Write to us.</h2>
+    <p>Dear Hollis Reid, my name is <span class="keep"><label><span class="vh">Name</span><input name="name" autocomplete="name" required></label>.</span>
+    I am thinking about <label><span class="vh">Project</span><select name="job"><option>a new house</option><option>an extension</option><option>an old building</option><option>something public</option></select></label>
+    in <span class="keep"><label><span class="vh">Place</span><input name="town" required></label>.</span>
+    Could you walk the ground with me around <span class="keep"><label><span class="vh">Visit around</span><input name="date" type="date"></label>?</span></p>
+    <button>Open it as an email</button>
+    <p class="small">Opens your email app with the letter filled in. Nothing is sent until you send it.</p>
+  </form>
+  <div class="legend">
+    <dl>
+      <div><dt>First site visit and sketch advice</dt><dd>€450</dd></div>
+      <div><dt>Design through planning</dt><dd>from €9,500</dd></div>
+      <div><dt>Tender and site stages</dt><dd>6% to 9%</dd></div>
+      <div><dt>A second opinion on plans</dt><dd>€280</dd></div>
+    </dl>
+    <p class="small">Sample practice and sample fees, for demonstration. Surveys, planning fees and engineers are separate.</p>
+  </div>
+</section>
+</main>
+<footer><span><span data-s="brand">Hollis Reid</span> is a demonstration business. Pictures and film are AI generated.</span><span><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+353 91 000 000</span></span></footer>
+<button id="pause" type="button">Pause films</button>
+
+<script src="/templates/hollis-reid/site.config.js"></script>
+<script>
+(() => {
+  const drag = document.getElementById('drag'), wrap = document.querySelector('.sheet-wrap');
+  let held = false; // once someone drags, the divider is theirs until they scroll back to the top
+  drag.addEventListener('input', () => { held = true; wrap.style.setProperty('--cut', drag.value); });
+  const names = [...document.querySelectorAll('.names li')];
+  let pick = null; // a name chosen by hand wins until the scroll moves on to another
+  names.forEach((li, i) => li.querySelector('button').addEventListener('click', () => { pick = { i, from: current }; show(i); }));
+  let current = 0;
+  const show = (i) => {
+    names.forEach((li, j) => li.classList.toggle('on', j === i));
+    document.querySelectorAll('.shots img').forEach((im, j) => { im.style.setProperty('--o', j <= i ? 1 : 0); im.style.transition = 'clip-path .7s var(--ease-out)'; });
+  };
+  show(0);
+  window.STORY = {
+    open(p, el, { seg, ease, mix }) {
+      const g = ease(seg(p, .04, .3));
+      if (p < .03) held = false;
+      const cut = held && p < .55 ? +drag.value : mix(0, 100, ease(seg(p, .26, .58)));
+      if (!held) drag.value = cut;
+      wrap.style.setProperty('--cut', cut);
+      el.style.setProperty('--g', g);
+      const film = seg(p, .6, .66);
+      el.style.setProperty('--film', film);
+      el.style.setProperty('--tool', 1 - seg(p, .56, .62));
+      el.style.setProperty('--drag', p > .58 ? 'none' : 'block');
+      el.style.setProperty('--end', ease(seg(p, .74, .86)));
+      const fly = el.querySelector('#fly');
+      if (fly.duration && !fly.seeking) { const t = seg(p, .62, .98) * (fly.duration - .05); if (Math.abs(fly.currentTime - t) > .02) fly.currentTime = t; }
+    },
+    close(p, el, { seg, ease, mix }) {
+      const notes = [...el.querySelectorAll('.notes li')], stops = notes.map((n) => n.dataset.at.split(',').map(Number));
+      const f = seg(p, .1, .92) * notes.length, i = Math.min(notes.length - 1, Math.floor(f)), t = ease(seg(f - i, 0, .45));
+      const a = i ? stops[i - 1] : [50, 50, 1], b = stops[i];
+      const x = mix(a[0], b[0], t), y = mix(a[1], b[1], t), s = mix(a[2], b[2], t);
+      const img = el.querySelector('.board img'), pin = el.querySelector('.pin');
+      img.style.setProperty('--ox', `${x}%`); img.style.setProperty('--oy', `${y}%`); img.style.setProperty('--s', s);
+      pin.style.left = `${x}%`; pin.style.top = `${y}%`; el.style.setProperty('--pin', seg(p, .14, .2));
+      const lens = el.querySelector('.lens');
+      for (const [k, v] of [['--ox', `${x}%`], ['--oy', `${y}%`], ['--s', s], ['--lens', seg(f - i, .35, .7)]]) lens.style.setProperty(k, v);
+      el.style.setProperty('--k', seg(p, .08, .3));
+      notes.forEach((n, j) => n.style.setProperty('--o', j === i ? seg(f - j, .15, .45) * (j === notes.length - 1 ? 1 : 1 - seg(f - j, .85, 1)) : 0));
+    },
+    room(p, el, { seg, ease }) { el.style.setProperty('--w', ease(seg(p, 0, .45))); el.style.setProperty('--w2', ease(seg(p, .4, .6))); },
+    index(p, el, { seg }) {
+      current = Math.min(2, Math.floor(seg(p, .08, .92) * 3));
+      if (pick && pick.from !== current) pick = null;
+      show(pick ? pick.i : current);
+    },
+  };
+})();
+</script>
+<script src="/templates/hollis-reid/assets/story.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { t } from '../i18n';
+import { localePath, t } from '../i18n';
 import { useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT, Eyebrow, Headline, Reveal } from '../components/Reveal';
@@ -22,13 +22,14 @@ const PHONE_LAYOUT: Record<string, [number, keyof typeof TIER]> = {
   'digital-dentistry': [1, 'big'],
   flyfoil: [2, 'mid'],
   'la-kafeteria': [3, 'mid'],
-  realestate: [4, 'big'],
-  'la-pantera-rosa': [5, 'mid'],
-  altura: [6, 'small'],
-  albania: [7, 'small'],
-  'vice-city': [8, 'big'],
-  cryptoax07: [9, 'small'],
-  cipla: [10, 'small'],
+  templates: [4, 'big'],
+  realestate: [5, 'big'],
+  'la-pantera-rosa': [6, 'mid'],
+  altura: [7, 'small'],
+  albania: [8, 'small'],
+  'vice-city': [9, 'big'],
+  cryptoax07: [10, 'small'],
+  cipla: [11, 'small'],
 };
 
 /** The full portfolio: every build playing in a bento grid; a tile opens its demo page. */
@@ -83,6 +84,19 @@ export function WorkPage() {
         {/* Bento of media tiles: the newest showcase across the top, then wide + narrow + narrow; the last tile stretches so a filter leaves no hole */}
         <motion.div layout className={`mt-10 grid grid-flow-dense ${PHONE_ROWS} grid-cols-2 gap-3 md:auto-rows-[clamp(200px,24vw,300px)] md:grid-cols-4 md:gap-4`}>
           <AnimatePresence mode="popLayout" initial={false}>
+            {(filter === 'all' || filter === 'in-house') && (
+              <motion.div key="templates" layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.5, ease: EASE_OUT }} {...placed('templates', 'md:col-span-full md:row-span-2')}>
+                {/* A static page in public/templates (scripts/add-showcase.mjs), so a plain link */}
+                <WorkTile
+                  href={localePath('/templates')}
+                  kind={t('Concept templates · Nine businesses')}
+                  title={t('Website showcase')}
+                  stat={t('Nine sites that move as you scroll')}
+                  art={<ReelVideo id="templates" title={t('Website showcase')} className="absolute inset-0" />}
+                  className="h-full"
+                />
+              </motion.div>
+            )}
             {(filter === 'all' || filter === 'in-house') && (
               <motion.div key="realestate" layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.5, ease: EASE_OUT }} {...placed('realestate', 'md:col-span-full md:row-span-2')}>
                 {/* A static page in public/realestate, so a plain link, not the in-app router */}

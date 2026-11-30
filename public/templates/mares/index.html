@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marès | Wedding planners in Mallorca</title>
+<meta name="description" content="Weddings in olive groves, sea terraces and old stone courtyards across Mallorca, planned and run from first visit to last dance.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@300,400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600&display=swap">
+<link rel="preload" as="image" href="/templates/mares/assets/loop-poster.webp" fetchpriority="high">
+<style>
+/* Hallmark · theme: custom · idea: "one stone terrace watched from empty morning to the last dance" · vibe: "candle smoke, warm stone, long evenings"
+   paper: olive black and unbleached linen · accent: candle gold · faces: Erode, Karla · hero: a breathing table you then walk the length of
+   nav: wordmark, four links, one action · footer: the couple walking on · posture: Drenched · job: enquire */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, four generated views of one terrace differ in small details; each is revealed whole, never overlaid half-way for long */
+:root{
+  --color-deep:oklch(0.19 0.022 120);
+  --color-olive:oklch(0.31 0.04 118);
+  --color-linen:oklch(0.94 0.018 88);
+  --color-ink:oklch(0.25 0.025 110);
+  --color-foam:oklch(0.97 0.01 90);
+  --color-accent:oklch(0.83 0.105 82);
+  --color-accent-ink:oklch(0.22 0.025 110);
+  --color-veil:color-mix(in oklab,var(--color-deep) 64%,transparent);
+  --color-veil-soft:color-mix(in oklab,var(--color-deep) 30%,transparent);
+  --color-glass:color-mix(in oklab,var(--color-deep) 60%,transparent);
+  --color-clear:color-mix(in oklab,var(--color-deep) 0%,transparent);
+  --color-sheet:color-mix(in oklab,var(--color-linen) 93%,transparent);
+  --color-rule:color-mix(in oklab,var(--color-foam) 36%,transparent);
+  --color-rule-ink:color-mix(in oklab,var(--color-ink) 28%,transparent);
+  --color-opaque:var(--color-deep);
+  --font-display:"Erode","Cambria",serif;
+  --font-body:"Karla",system-ui,sans-serif;
+  --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;--space-4xl:144px;
+  --gutter:clamp(var(--space-md),5vw,var(--space-3xl));
+  --text-small:0.9375rem;--text-body:1.0625rem;--text-title:clamp(1.35rem,2vw,1.85rem);--text-section:clamp(2.8rem,6vw,6rem);--text-display:clamp(3.4rem,8.6vw,8.8rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-deep);color:var(--color-foam);font:400 var(--text-body)/1.6 var(--font-body);font-synthesis:none;caret-color:var(--color-accent);scrollbar-color:var(--color-accent) var(--color-deep)}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3,caption{font-family:var(--font-display);font-weight:300;letter-spacing:-.02em;line-height:1.02;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:var(--text-section)}
+p{max-width:46ch;text-wrap:pretty}
+.lede{font-size:var(--text-title);line-height:1.45;max-width:32ch}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-lg);border:1px solid var(--color-accent);border-radius:99px;background:var(--color-accent);color:var(--color-accent-ink);font:600 var(--text-small) var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .12s var(--ease-out)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+header{position:fixed;inset:0 0 auto;z-index:300;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-md);padding:var(--space-md) var(--gutter)}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(var(--space-xl) * -1);background:linear-gradient(var(--color-veil),var(--color-clear))}
+header.solid::before{inset:0;background:var(--color-deep)}
+.wordmark{font:400 1.9rem var(--font-display);text-decoration:none}
+nav{display:flex;gap:var(--space-xl)}
+nav a{font-size:var(--text-small);text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+header .btn{justify-self:end;min-height:44px}
+
+.track{position:relative;height:var(--len,300svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+
+/* 1. the table breathes, then you walk its length */
+#hero{--len:500svh}
+#hero video{object-position:62% 50%}
+#hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--color-veil),var(--color-clear) 48%),linear-gradient(100deg,var(--color-veil),var(--color-clear) 56%)}
+.line{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);text-shadow:0 2px 30px var(--color-deep)}
+#line1{top:17%}
+#line1 h1{font-size:var(--text-display);max-width:9ch;line-height:.98}
+#line2,#line3{bottom:var(--space-3xl)}
+#line2 h2,#line3 h2{max-width:11ch;margin-bottom:var(--space-sm)}
+#find{position:absolute;z-index:3;left:var(--gutter);bottom:var(--space-xl);width:min(100% - var(--gutter) * 2,1000px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:var(--space-lg);padding:var(--space-sm) var(--space-sm) var(--space-sm) var(--space-xl);border-radius:99px;background:var(--color-glass);border:1px solid var(--color-rule)}
+#find label{display:grid;font-size:var(--text-small)}
+#find select,#find input{height:30px;width:100%;border:0;border-radius:0;background:transparent;color:var(--color-foam);font:600 var(--text-body) var(--font-body);color-scheme:dark}
+#find option{background:var(--color-deep)}
+input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.65}
+
+/* 2. one terrace, one day: each hour sweeps across the last */
+#day{--len:620svh;margin-top:-100svh;z-index:2}
+#day .stage{mask-image:linear-gradient(transparent,var(--color-opaque) var(--edge,0%))}
+.hour{position:absolute;inset:0;mask-image:linear-gradient(100deg,var(--color-opaque) calc(var(--sweep,150%) - 16%),transparent var(--sweep,150%))}
+.hour:first-child{mask-image:none}
+.hour img{object-position:50% 50%;transform:scale(calc(1.1 - var(--z,0) * .1))}
+#day .shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--color-veil) 6%,var(--color-clear) 46%),linear-gradient(150deg,var(--color-deep),var(--color-veil) 20%,var(--color-clear) 48%)}
+#day h2{position:absolute;z-index:2;left:var(--gutter);top:var(--space-4xl);max-width:12ch;font-size:clamp(2rem,3.6vw,3.8rem);text-shadow:0 2px 24px var(--color-deep)}
+.motion #day h2{opacity:var(--head,0)}
+.moments{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);bottom:var(--space-2xl);list-style:none;display:grid}
+.moments li{grid-area:1/1;display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-xs) var(--space-xl);text-shadow:0 2px 28px var(--color-deep)}
+.motion .moments li{opacity:var(--say,0);transform:translateY(calc((1 - var(--say,0)) * 40px))}
+.moments time{font:300 var(--text-display)/1 var(--font-display);color:var(--color-accent);font-variant-numeric:tabular-nums}
+.moments p{font-size:var(--text-title);max-width:30ch}
+
+/* 3. places: each slides up over the one before */
+.places{position:relative;z-index:3}
+.place{position:sticky;top:0;height:100svh;overflow:hidden}
+.place+.place{height:112svh;top:-12svh;mask-image:linear-gradient(transparent,var(--color-opaque) var(--soft,0%))}
+.place img{transform:scale(1.14) translateY(var(--y,0%))}
+.place::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--color-veil),var(--color-clear) 58%)}
+.about{position:absolute;z-index:1;left:var(--gutter);right:var(--gutter);bottom:var(--space-2xl);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--space-lg);text-shadow:0 2px 24px var(--color-deep)}
+.about h3{font-size:var(--text-display)}
+.about p{margin-top:var(--space-sm)}
+.about ul{list-style:none;text-align:right;font-size:var(--text-title)}
+
+/* 4. the hands: one full picture for each stage of the year, each wiping in over the last */
+#hands{--len:420svh;z-index:4}
+.work{position:absolute;inset:0;mask-image:linear-gradient(0deg,var(--color-opaque) calc(var(--sweep,150%) - 30%),transparent var(--sweep,150%))}
+.work:first-child{mask-image:none}
+.work img{transform:scale(calc(1.14 - var(--z,0) * .14))}
+#hands .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--color-veil) 14%,var(--color-veil-soft) 40%,var(--color-clear) 62%),linear-gradient(0deg,var(--color-veil),var(--color-clear) 46%)}
+#hands h2{position:absolute;z-index:2;left:var(--gutter);top:18%;max-width:10ch;text-shadow:0 2px 30px var(--color-deep)}
+#hands ol{position:absolute;z-index:2;left:var(--gutter);bottom:var(--space-2xl);width:min(34rem,calc(100% - var(--gutter) * 2));list-style:none}
+#hands li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:var(--space-md);padding:var(--space-sm) 0;border-top:1px solid var(--color-rule);text-shadow:0 2px 20px var(--color-deep)}
+#hands li strong{font:400 var(--text-title)/1.3 var(--font-display);color:var(--color-accent)}
+.motion #hands li{opacity:var(--say,0);transform:translateX(calc((1 - var(--say,0)) * -40px))}
+
+/* 5. fees and enquiry drift over the walk away, which is also the ending */
+.visit{position:relative;z-index:5}
+.backdrop{position:sticky;top:0;height:100svh;overflow:hidden}
+.backdrop img{object-position:76% 50%;transform:scale(calc(1.18 - var(--z,0) * .18));transform-origin:76% 62%}
+.backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--color-deep) 2%,var(--color-clear) 40%)}
+.visit::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:30svh;background:linear-gradient(var(--color-deep),var(--color-clear))}
+.book{position:relative;z-index:2;margin-top:-72svh;padding:0 var(--gutter);display:grid;gap:var(--space-xl);width:min(46rem,100%)}
+.sheet{background:var(--color-sheet);color:var(--color-ink);border-radius:6px;padding:var(--space-xl);backdrop-filter:blur(14px)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:clamp(2.2rem,4vw,3.6rem);padding-bottom:var(--space-md)}
+th,td{padding:var(--space-md) 0;border-bottom:1px solid var(--color-rule-ink);text-align:left;font-weight:400;vertical-align:baseline}
+td{text-align:right;font:400 var(--text-title) var(--font-display);white-space:nowrap;padding-left:var(--space-md)}
+.small{font-size:var(--text-small);margin-top:var(--space-md)}
+#form{display:grid;gap:var(--space-md)}
+#form h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+#form label{display:grid;gap:var(--space-2xs);font-size:var(--text-small);font-weight:600}
+#form input,#form select{height:52px;width:100%;border:0;border-bottom:1px solid var(--color-ink);border-radius:0;padding:0;background:transparent;color:var(--color-ink);font:400 var(--text-title) var(--font-display)}
+#form input:user-invalid{border-bottom-width:3px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg)}
+.bye{position:relative;z-index:2;min-height:100svh;display:grid;align-content:end;justify-items:start;gap:var(--space-lg);padding:0 var(--gutter) var(--space-2xl);text-shadow:0 2px 30px var(--color-deep)}
+.bye h2{max-width:10ch}
+footer{position:relative;z-index:5;background:var(--color-deep);padding:var(--space-lg) var(--gutter) var(--space-xl);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-md);font-size:var(--text-small)}
+#pause{position:fixed;z-index:310;right:var(--gutter);top:var(--space-3xl);min-height:44px;padding:0 var(--space-md);border-radius:99px;border:1px solid var(--color-rule);background:var(--color-glass);color:var(--color-foam);font:400 var(--text-small) var(--font-body);cursor:pointer}
+#pause[hidden]{display:none}
+
+@media (max-width:860px){
+  header{grid-template-columns:1fr auto}
+  nav{display:none}
+  #line1{top:16%}
+  #line2,#line3{bottom:var(--space-2xl)}
+  #find{grid-template-columns:minmax(0,1fr) auto;padding-left:var(--space-lg);gap:var(--space-sm)}
+  #find label:nth-of-type(n+2){display:none}
+  #day h2{top:var(--space-3xl);right:30%;font-size:1.8rem}
+  .moments{bottom:var(--space-lg)}
+  .moments time{font-size:4.5rem}
+  .moments p{font-size:1.15rem}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .about ul{text-align:left;font-size:1.15rem}
+  .hour{background:var(--color-deep)}
+  .hour img{top:23%;height:54%;mask-image:linear-gradient(transparent,var(--color-opaque) 12% 86%,transparent)}
+  #day .shade{display:none}
+  #hands h2{top:13%}
+  .work:nth-child(1) img{object-position:62% 50%}
+  .work:nth-child(2) img{object-position:74% 50%}
+  .work:nth-child(3) img{object-position:26% 50%}
+  #hands .shade{background:linear-gradient(0deg,var(--color-deep) 6%,var(--color-veil) 42%,var(--color-clear) 66%),linear-gradient(var(--color-veil),var(--color-clear) 34%)}
+  #hands li{grid-template-columns:minmax(0,1fr);gap:0}
+  #hands li strong{font-size:1.25rem}
+  .book{margin-top:-40svh}
+  .sheet{padding:var(--space-lg)}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .backdrop img{object-position:97% 50%;transform-origin:92% 62%}
+  .bye h2{font-size:3.2rem}
+}
+/* Still layout: reduced motion, or no script. */
+html:not(.motion) .track{height:auto;margin-top:0}
+html:not(.motion) .stage{position:relative;height:auto;min-height:100svh}
+html:not(.motion) #walk,html:not(.motion) #pause{display:none}
+html:not(.motion) #day{margin-top:0}
+html:not(.motion) header{position:absolute}
+html:not(.motion) #hero video,html:not(.motion) #hero .shade{height:100svh}
+html:not(.motion) #line1{top:16svh}
+html:not(.motion) #find{bottom:auto;top:calc(100svh - var(--space-4xl))}
+html:not(.motion) #line2,html:not(.motion) #line3{position:relative;bottom:auto;padding:var(--space-2xl) 0;margin:0 var(--gutter)}
+html:not(.motion) #line2{margin-top:100svh}
+html:not(.motion) #day .stage,html:not(.motion) #hands .stage{mask-image:none}
+html:not(.motion) #day .shade{display:none}
+html:not(.motion) #day h2{position:relative;top:auto;padding:var(--space-2xl) var(--gutter) var(--space-lg)}
+html:not(.motion) .hour{position:relative;height:80svh;mask-image:none}
+html:not(.motion) .moments{position:relative;bottom:auto;display:block;margin:var(--space-xl) var(--gutter)}
+html:not(.motion) .place{position:relative;top:0;height:100svh}
+html:not(.motion) .place+.place{margin-top:0;mask-image:none;height:100svh}
+html:not(.motion) #hands .stage{height:100svh}
+html:not(.motion) .work+.work{display:none}
+html:not(.motion) #day .stage{display:flex;flex-direction:column}
+html:not(.motion) #day h2{order:-2}
+html:not(.motion) .moments{order:-1}
+html:not(.motion) .hour{flex:none}
+html:not(.motion) .hour img{top:0;height:100%;mask-image:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover,.btn:active{transform:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#hero" data-s="brand">Marès</a>
+  <nav aria-label="Main"><a href="#oneday">The day</a><a href="#places">Places</a><a href="#hands">How we work</a><a href="#book">Fees</a></nav>
+  <a class="btn" href="#book">Ask for a date</a>
+</header>
+
+<main>
+<section class="track" id="hero">
+  <div class="stage">
+    <video id="loop" class="cover" muted loop playsinline autoplay preload="auto" poster="/templates/mares/assets/loop-poster.webp" aria-label="A long candlelit wedding table in an olive grove, leaves and linen moving in the evening breeze"><source src="/templates/mares/assets/loop.mp4" type="video/mp4"></video>
+    <video id="walk" class="cover" muted playsinline preload="auto" poster="/templates/mares/assets/loop-poster.webp" aria-hidden="true" style="opacity:0"><source src="/templates/mares/assets/walk.mp4" type="video/mp4"></video>
+    <div class="shade"></div>
+    <div class="line" id="line1"><h1>Married under the olive trees.</h1></div>
+    <div class="line" id="line2"><h2>Set before you land.</h2><p class="lede">Eighty chairs, three hundred candles and a cook who has been up since six.</p></div>
+    <div class="line" id="line3"><h2>All you do is sit down.</h2><p class="lede">We plan and run weddings across Mallorca, from the first visit to the last taxi.</p></div>
+    <form id="find" aria-label="Ask for a date">
+      <label>Your date<input type="date" name="date"></label>
+      <label>Guests<select name="guests"><option>Up to 30</option><option selected>30 to 80</option><option>80 to 150</option></select></label>
+      <label>Place<select name="place"><option>Olive grove finca</option><option>Sea terrace</option><option>Palma cloister</option><option>Not sure yet</option></select></label>
+      <button class="btn">Ask for a date</button>
+    </form>
+  </div>
+</section>
+
+<section class="track" id="day" aria-label="One terrace through one wedding day">
+  <span id="oneday" style="position:absolute;top:110svh"></span>
+  <div class="stage">
+    <div class="hour"><img class="cover" src="/templates/mares/assets/terrace.webp" alt="An empty sandstone terrace with arches and an old olive tree in morning light" loading="lazy"></div>
+    <div class="hour"><img class="cover" src="/templates/mares/assets/ceremony.webp" alt="The same terrace set with chairs and a flower arch for the ceremony" loading="lazy"></div>
+    <div class="hour"><img class="cover" src="/templates/mares/assets/dinner.webp" alt="The same terrace laid with long candlelit tables under festoon lights at sunset" loading="lazy"></div>
+    <div class="hour"><img class="cover" src="/templates/mares/assets/dance.webp" alt="The same terrace at night with guests dancing under the lights" loading="lazy"></div>
+    <div class="shade"></div>
+    <h2>One terrace, from empty to the last dance.</h2>
+    <ol class="moments">
+      <li><time>08:00</time><p>Bare stone. The vans arrive before the heat does.</p></li>
+      <li><time>17:00</time><p>Ceremony. Your arch faces the mountains, your guests face you.</p></li>
+      <li><time>20:30</time><p>Dinner. The chairs move, the tables come in, nobody notices.</p></li>
+      <li><time>23:45</time><p>Dancing. We stay until the last shoe is found.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="places" id="places" aria-label="Places">
+  <article class="place">
+    <img class="cover" src="/templates/mares/assets/grove.webp" alt="One very long table seen from above its head, running between old olive trees" loading="lazy">
+    <div class="about"><div><h3>The olive grove</h3><p class="lede">One table as long as your guest list, between trees older than the house.</p></div><ul><li>Near Sóller</li><li>Up to 150 guests</li><li>May to October</li></ul></div>
+  </article>
+  <article class="place">
+    <img class="cover" src="/templates/mares/assets/cliff.webp" alt="White chairs and a flower arch on a terrace above the sea" loading="lazy">
+    <div class="about"><div><h3>The sea terrace</h3><p class="lede">Vows with nothing behind you but pine, rock and open water.</p></div><ul><li>North coast</li><li>Up to 60 guests</li><li>Evening ceremonies</li></ul></div>
+  </article>
+  <article class="place">
+    <img class="cover" src="/templates/mares/assets/cloister.webp" alt="A cloister courtyard in Palma lit with hundreds of candles" loading="lazy">
+    <div class="about"><div><h3>The cloister</h3><p class="lede">Stone arches, a well full of flowers and the city shut out behind one door.</p></div><ul><li>Old town, Palma</li><li>Up to 110 guests</li><li>All year</li></ul></div>
+  </article>
+</section>
+
+<section class="track" id="hands" aria-label="How we work">
+  <div class="stage">
+    <div class="work"><img class="cover" src="/templates/mares/assets/flowers.webp" alt="A florist tying white roses and olive branches on a wooden bench" loading="lazy"></div>
+    <div class="work"><img class="cover" src="/templates/mares/assets/paper.webp" alt="A hand pressing a sage wax seal onto handmade paper at a dark oak desk" loading="lazy"></div>
+    <div class="work"><img class="cover" src="/templates/mares/assets/glass.webp" alt="A candle and a crystal glass on the dinner table" loading="lazy"></div>
+    <div class="shade"></div>
+    <h2>Someone’s hands touch every detail.</h2>
+    <ol>
+      <li><strong>A year out</strong><span>You visit three places. We hold your date and your cook.</span></li>
+      <li><strong>Six months</strong><span>Paper, flowers and a tasting at the table you will sit at.</span></li>
+      <li><strong>The week</strong><span>We meet your families, walk the running order and take your worries.</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="visit">
+  <div class="backdrop"><img class="cover" src="/templates/mares/assets/bride.webp" alt="A couple walking away beside the long table, the veil lifting in the wind" loading="lazy"></div>
+  <section class="book" id="book">
+    <div class="sheet">
+      <table>
+        <caption>What we charge</caption>
+        <tbody>
+          <tr><th scope="row">The whole wedding, planned and run</th><td>from €6,500</td></tr>
+          <tr><th scope="row">The last two months and the day</th><td>from €2,800</td></tr>
+          <tr><th scope="row">A weekend, welcome dinner to farewell brunch</th><td>from €9,800</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Sample company and sample fees, for demonstration. Venue, food and flowers are paid directly to each supplier.</p>
+    </div>
+    <form id="form" class="sheet">
+      <h2>Tell us your day</h2>
+      <label>Your names<input name="name" autocomplete="name" required></label>
+      <div class="pair"><label>Date you have in mind<input name="date" type="date" required></label><label>Guests<select name="guests"><option>Up to 30</option><option selected>30 to 80</option><option>80 to 150</option></select></label></div>
+      <label>Place<select name="place"><option>Olive grove finca</option><option>Sea terrace</option><option>Palma cloister</option><option>Not sure yet</option></select></label>
+      <button class="btn">Write the email</button>
+      <p class="small">Opens your email app with the details filled in. Nothing is sent until you send it.</p>
+    </form>
+  </section>
+  <div class="bye">
+    <h2>Come and walk the grove.</h2><a class="btn" href="#book">Ask for a date</a>
+  </div>
+</div>
+</main>
+<footer><span><span data-s="brand">Marès</span> is a demonstration company. Pictures and film are AI generated.</span><span><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+34 000 000 000</span></span></footer>
+<button id="pause" type="button">Pause films</button>
+
+<script src="/templates/mares/site.config.js"></script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = (t) => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+  const between = (p, a, b, c, d) => ease(seg(p, a, b)) * (1 - ease(seg(p, c, d)));
+  const motion = document.documentElement.classList.contains('motion');
+
+  /* ---------- settings and the two forms ---------- */
+  $$('[data-s]').forEach((el) => { const v = window.SITE?.[el.dataset.s]; if (!v) return; el.textContent = v; if (el.dataset.href) el.href = el.dataset.href + v; });
+  $$('input[type=date]').forEach((d) => (d.min = new Date().toLocaleDateString('en-CA'))); // no weddings in the past
+  const form = $('#form');
+  $('#find').addEventListener('submit', (e) => {
+    e.preventDefault();
+    for (const [k, v] of new FormData(e.target)) form.elements[k].value = v;
+    $('#book').scrollIntoView(); form.elements.name.focus({ preventScroll: true });
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const body = `Hello, we are ${f.get('name')}. We are thinking of ${f.get('date')} with ${f.get('guests').toLowerCase()} guests. Place: ${f.get('place').toLowerCase()}.`;
+    location.href = `mailto:${window.SITE?.email || 'hello@example.com'}?subject=${encodeURIComponent('Our wedding date')}&body=${encodeURIComponent(body)}`;
+  });
+  if (!motion) { const v = $('#loop'); v.autoplay = false; v.pause(); return; } // reduced motion: the still frame
+
+  /* ---------- films ---------- */
+  const loop = $('#loop'), walk = $('#walk'), pause = $('#pause'), find = $('#find'), lines = $$('.line');
+  let paused = false, seen = true;
+  const sync = () => { const want = !paused && seen && +(loop.dataset.show ?? 1) > .02; if (want && loop.paused) loop.play().catch(() => {}); else if (!want && !loop.paused) loop.pause(); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(loop);
+  pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Play films' : 'Pause films'; sync(); });
+
+  const say = (el, v) => { el.style.opacity = v; el.style.transform = `translateY(${(1 - v) * 44}px)`; el.inert = v < .05; };
+  const hours = $$('.hour'), moments = $$('.moments li');
+
+  const render = {
+    hero(p) {
+      // both films start from the same photograph, so the walk takes over from the breeze
+      const ready = walk.readyState >= 2;
+      walk.style.opacity = ready ? seg(p, .02, .09) : 0;
+      loop.dataset.show = ready ? 1 - seg(p, .09, .1) : 1; sync();
+      if (walk.duration && !walk.seeking) { const t = seg(p, .06, .8) * (walk.duration - .05); if (Math.abs(walk.currentTime - t) > .02) walk.currentTime = t; }
+      say(lines[0], 1 - ease(seg(p, .04, .16))); lines[0].style.transform = `translateY(${-seg(p, .04, .2) * 120}px)`;
+      say(lines[1], between(p, .2, .29, .42, .5));
+      say(lines[2], between(p, .55, .63, .78, .84));
+      const gone = seg(p, .02, .1); find.style.opacity = 1 - gone; find.style.transform = `translateY(${gone * 40}px)`; find.inert = gone > .5;
+    },
+    day(p, el) {
+      // the terrace rises out of the walk, then each hour sweeps across from the left
+      el.querySelector('.stage').style.setProperty('--edge', `${(1 - seg(p, 0, .16)) * 60}%`);
+      el.style.setProperty('--head', ease(seg(p, .13, .2)));
+      const f = seg(p, .2, .95) * 3;
+      hours.forEach((h, i) => { h.style.setProperty('--sweep', `${i ? ease(seg(f - i, -.6, -.08)) * 118 : 150}%`); h.style.setProperty('--z', seg(f - i, -.7, .9)); });
+      moments.forEach((m, i) => m.style.setProperty('--say', seg(p, .12, .18) * between(f - i, i ? -.32 : -9, i ? -.1 : -8, i < 3 ? .36 : 9, i < 3 ? .5 : 10)));
+    },
+    hands(p, el) {
+      const f = seg(p, .06, .9) * 3; // one stage of the year per picture
+      $$('.work', el).forEach((w, i) => { w.style.setProperty('--sweep', `${i ? ease(seg(f - i, -.35, .1)) * 135 : 150}%`); w.style.setProperty('--z', seg(f - i, -.4, 1.2)); });
+      $$('li', el).forEach((li, i) => li.style.setProperty('--say', i === 0 ? ease(seg(p, .02, .12)) : ease(seg(f - i, -.2, .15))));
+    },
+  };
+
+  const tracks = $$('.track').map((el) => ({ el, p: null, drawn: null }));
+  const stay = $('.visit'), places = $$('.place');
+  let last = performance.now(), size = '';
+  requestAnimationFrame(function frame(now) {
+    const k = 1 - Math.exp(-(now - last) / 110); last = now;
+    const resized = size !== (size = `${innerWidth}x${innerHeight}`);
+    for (const s of tracks) {
+      const r = s.el.getBoundingClientRect(), on = r.bottom > 0 && r.top < innerHeight;
+      const goal = clamp(-r.top / Math.max(1, r.height - innerHeight));
+      s.p = !on || s.p === null || Math.abs(goal - s.p) < .0004 ? goal : mix(s.p, goal, k);
+      if (resized || s.p !== s.drawn || (on && s.el.id === 'hero')) { render[s.el.id](s.p, s.el); s.drawn = s.p; }
+    }
+    for (const b of places) { const r = b.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { $('img', b).style.setProperty('--y', `${clamp(r.top / innerHeight, -1, 1) * -5}%`); b.style.setProperty('--soft', `${clamp(r.top / innerHeight) * 22}%`); } }
+    const w = stay.getBoundingClientRect(); if (w.top < innerHeight && w.bottom > 0) stay.style.setProperty('--z', clamp((innerHeight - w.top) / w.height));
+    $('header').classList.toggle('solid', $$('.sheet').some((el) => { const r = el.getBoundingClientRect(); return r.top < 90 && r.bottom > 20; }));
+    pause.hidden = !seen;
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>

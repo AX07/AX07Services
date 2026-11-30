@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adair | Personal training in Dublin</title>
+<meta name="description" content="One-to-one strength coaching in a private Dublin studio, with a written programme and a log you can read.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap">
+<style>
+/* Hallmark · theme: custom · idea: "strength is read off the bar: stacked capitals, pictures off the grid, one number that climbs" · nav: spaced wordmark, white box button · footer: oversized sentence · posture: Restrained · job: apply */
+:root{
+  --color-black:#050404;--color-bone:#f1ede6;--color-plate:#cc1f15;--color-iron:#121110;
+  --color-mute:oklch(0.94 0.008 80 / .7);--color-line:oklch(0.94 0.008 80 / .24);--color-clear:oklch(0 0 0 / 0);
+  --font-sans:"Switzer","Helvetica Neue",Arial,sans-serif;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:112px;
+  --gutter:clamp(16px,6vw,96px);--text-small:0.875rem;--text-body:1.0625rem;--text-title:clamp(1.35rem,2.2vw,2.1rem);--text-section:clamp(2.8rem,7vw,7rem);--text-display:clamp(3.8rem,11.5vw,12rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-black);color:var(--color-bone);font:400 var(--text-body)/1.5 var(--font-sans);font-synthesis:none}
+::selection{background:var(--color-plate);color:var(--color-bone)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1;text-transform:uppercase;min-width:0;overflow-wrap:break-word}
+h2{font-size:var(--text-section)}
+p{max-width:44ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--color-plate);outline-offset:3px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.box{display:inline-grid;place-items:center;min-height:52px;padding:0 var(--space-xl);border:1px solid var(--color-bone);background:var(--color-bone);color:var(--color-black);font:600 var(--text-small) var(--font-sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
+.box:active,.prog button:active{translate:0 1px}
+.box:hover{background:var(--color-plate);border-color:var(--color-plate);color:var(--color-bone)}
+
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg);padding:var(--space-md) var(--gutter);background:var(--color-black)}
+.wordmark{font:600 1.05rem var(--font-sans);letter-spacing:.5em;text-transform:uppercase;text-decoration:none}
+nav{display:flex;align-items:center;gap:var(--space-xl)}
+nav a:not(.box){display:grid;align-items:center;min-height:44px;font-size:var(--text-small);text-decoration:none}
+nav a:not(.box):hover{text-decoration:underline}
+nav .box{min-height:44px}
+
+.stage{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.motion .track{position:relative;height:var(--len,300svh)}
+.motion .stage{position:sticky;top:0;min-height:0}
+
+/* 1. stacked capitals and pictures off the grid, each at its own speed */
+#open{--len:230svh}
+#open h1{position:absolute;z-index:3;left:var(--gutter);top:19svh;font-size:var(--text-display);line-height:.86;mix-blend-mode:difference}
+#open h1 span{display:block;white-space:nowrap;translate:calc(var(--p,0) * var(--drift) * 1px) 0}
+.arch{position:absolute;z-index:1;right:var(--gutter);top:14svh;width:min(46vw,72svh);height:78svh;border-radius:999px 999px 0 0;overflow:hidden;translate:0 calc(var(--p,0) * -16svh)}
+.arch video{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.small-a{position:absolute;z-index:2;left:var(--gutter);bottom:var(--space-lg);width:min(13vw,20svh);aspect-ratio:3/4;object-fit:cover;translate:0 calc(var(--p,0) * -6svh)}
+.small-b{position:absolute;z-index:4;left:47%;top:104svh;width:min(22vw,34svh);aspect-ratio:3/4;object-fit:cover;translate:0 calc(var(--p,0) * -96svh)}
+.intro{position:absolute;z-index:3;left:calc(var(--gutter) + min(13vw,20svh) + var(--space-xl));bottom:var(--space-lg);display:grid;gap:var(--space-md);justify-items:start;opacity:calc(1 - var(--p,0) * 2.4)}
+.intro p{font-size:var(--text-title);line-height:1.2;max-width:22ch}
+.after{position:absolute;z-index:3;left:calc(var(--gutter) + min(13vw,20svh) + var(--space-xl));bottom:var(--space-lg);font-size:var(--text-title);line-height:1.25;max-width:20ch}
+.motion .after{opacity:var(--a,0)}
+html:not(.motion) :is(.small-b,.after){display:none}
+
+/* 2. the lift: the bar comes up as you scroll, the number with it */
+#lift{--len:420svh}
+#lift .film{position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,black 22%)}
+#lift h2{position:absolute;z-index:2;left:var(--gutter);top:14svh;max-width:7ch}
+.load{position:absolute;z-index:2;left:var(--gutter);bottom:var(--space-xl);display:grid;gap:var(--space-xs)}
+.load output{font:300 clamp(7rem,21vw,21rem)/.82 var(--font-sans);letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.load output small{font-size:.18em;letter-spacing:0;margin-left:.3em}
+.load p{font-size:var(--text-title);line-height:1.25;min-height:2.6em;max-width:24ch}
+.load b{color:var(--color-plate);font-weight:600}
+.rail{position:absolute;z-index:2;right:var(--space-lg);top:18svh;bottom:18svh;width:4px;background:var(--color-line)}
+.rail i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--l,1) * 100%);background:var(--color-plate)}
+
+/* 3. three programmes, stacked */
+#splits{padding:var(--space-3xl) var(--gutter);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--space-2xl);align-items:start}
+#splits>h2{grid-column:1/-1;font-size:var(--text-title);text-transform:none;letter-spacing:0;font-weight:400;max-width:34ch;line-height:1.3}
+.prog{border-top:1px solid var(--color-line)}
+.prog h3 button{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-md);width:100%;padding:var(--space-lg) 0 var(--space-md);border:0;background:none;color:var(--color-mute);font:500 var(--text-section)/.9 var(--font-sans);letter-spacing:-.025em;text-transform:uppercase;text-align:left;cursor:pointer;transition:color .25s var(--ease-out)}
+.prog h3 button:hover,.prog h3 button[aria-expanded="true"]{color:var(--color-bone)}
+.prog h3 span{font:400 var(--text-small) var(--font-sans);letter-spacing:0;white-space:nowrap}
+.prog h3 button[aria-expanded="true"] span{color:var(--color-plate)}
+.more{padding-bottom:var(--space-xl);display:grid;gap:var(--space-lg)}
+.week{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--color-line)}
+.week li{padding:var(--space-sm) var(--space-2xs);display:grid;gap:var(--space-2xs);justify-items:center;font-size:var(--text-small);text-align:center;border-left:1px solid var(--color-line);min-width:0}
+.week li:first-child{border-left:0}
+.week li.on{background:var(--color-bone);color:var(--color-black)}
+.week b{font-weight:600}
+.side{position:sticky;top:96px;height:calc(100svh - 128px);min-height:420px}
+.side img{position:absolute;object-fit:cover;opacity:0;translate:0 30px;transition:opacity .5s var(--ease-out),translate .7s var(--ease-out)}
+.side img.on{opacity:1;translate:0 0}
+.side img{inset:0;width:100%;height:100%}
+
+/* 4. the log */
+#log{padding:var(--space-2xl) var(--gutter) var(--space-3xl);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-xl) var(--space-lg)}
+#log h2{grid-column:1/8}
+#log figure{display:grid;gap:var(--space-sm);align-content:start;translate:0 calc(var(--y,0) * 1px)}
+#log b{font:300 clamp(4.4rem,10vw,10rem)/.85 var(--font-sans);letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#log figcaption{font-size:var(--text-title);line-height:1.25;max-width:20ch;border-top:1px solid var(--color-line);padding-top:var(--space-sm)}
+#log figure:nth-of-type(1){grid-column:1/6;margin-top:var(--space-2xl)}
+#log figure:nth-of-type(2){grid-column:7/13;margin-top:var(--space-3xl)}
+#log figure:nth-of-type(3){grid-column:3/9}
+#log .pic{grid-column:9/13;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0;translate:0 calc(var(--y,0) * 1px)}
+#log .small{grid-column:1/-1}
+.small{font-size:var(--text-small);color:var(--color-mute)}
+
+/* 5. apply, on bone */
+#apply{background:var(--color-bone);color:var(--color-black);padding:var(--space-3xl) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3xl);align-items:start}
+#apply .small{color:var(--color-iron)}
+#apply h2{margin-bottom:var(--space-lg)}
+.fees{margin-top:var(--space-xl)}
+.fees div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-md);padding:var(--space-md) 0;border-top:1px solid var(--color-black)}
+.fees dd{font:500 var(--text-title) var(--font-sans);white-space:nowrap}
+#form{display:grid;gap:var(--space-lg)}
+#form label{display:grid;gap:var(--space-2xs);font:600 var(--text-small) var(--font-sans)}
+#form input,#form select{width:100%;min-width:0;height:60px;padding:0;border:0;border-bottom:2px solid var(--color-black);border-radius:0;background:transparent;color:var(--color-black);font:400 var(--text-title) var(--font-sans)}
+#form input:user-invalid{border-color:var(--color-plate);border-bottom-width:5px}
+#form .box{justify-self:start;background:var(--color-black);color:var(--color-bone);border-color:var(--color-black);min-height:60px}
+#form .box:hover{background:var(--color-plate);border-color:var(--color-plate)}
+
+footer{padding:var(--space-3xl) var(--gutter) var(--space-xl);display:grid;gap:var(--space-2xl)}
+footer p:first-child{font:500 var(--text-section)/.92 var(--font-sans);letter-spacing:-.025em;text-transform:uppercase;max-width:12ch}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-md);font-size:var(--text-small);color:var(--color-mute)}
+#pause{position:fixed;z-index:60;right:var(--space-md);bottom:var(--space-md);min-height:44px;padding:0 var(--space-md);border:1px solid var(--color-line);background:var(--color-black);color:var(--color-bone);font:400 var(--text-small) var(--font-sans);cursor:pointer}
+#pause[hidden],html:not(.motion) #pause{display:none}
+
+@media (max-width:860px){
+  nav a:not(.box){display:none}
+  .wordmark{letter-spacing:.34em}
+  #open h1{top:auto;bottom:12.5rem;font-size:15.5vw}
+  #open h1 span{translate:calc(var(--p,0) * var(--drift) * .35px) 0}
+  .arch{left:var(--gutter);right:var(--gutter);width:auto;top:76px;height:46svh}
+  .small-a{display:none}
+  .small-b{left:auto;right:var(--gutter);width:44vw}
+  .intro{left:var(--gutter);right:var(--gutter);bottom:var(--space-md)}
+  .intro p{font-size:1.15rem;max-width:30ch}
+  .after{left:var(--gutter)}
+  #lift .film{width:100%;height:62%;top:60px;object-position:50% 50%;mask-image:linear-gradient(black 70%,transparent)}
+  #lift h2{top:auto;bottom:15.5rem;font-size:2.6rem;max-width:none;right:var(--gutter)}
+  .load{bottom:var(--space-lg)}
+  .load output{font-size:6.4rem}
+  .load p{font-size:1.1rem}
+  #splits,#apply{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+  .side{position:relative;top:0;height:56svh;order:-1}
+  .week li{font-size:.7rem}
+  #log h2,#log figure:nth-of-type(n),#log .pic{grid-column:1/-1;margin-top:0;translate:none}
+  #log .pic{width:70%;justify-self:end}
+  #pause{bottom:auto;top:84px}
+}
+/* the headline leaves and the offset pictures arrive in the space it held: nothing overlaps */
+.motion #open h1{translate:0 calc(var(--b,0) * -45svh);opacity:calc(1 - var(--b,0) * 1.5)}
+.small-a{top:14svh;bottom:auto;width:21vw;height:62svh;aspect-ratio:auto;translate:0 calc((1 - var(--b,0)) * 100svh)}
+.small-b{left:calc(var(--gutter) + 23vw);top:34svh;width:15vw;translate:0 calc((1 - var(--b,0)) * 130svh)}
+html:not(.motion) .small-a{display:none}
+.intro{left:var(--gutter)}
+.after{left:var(--gutter)}
+#lift h2{max-width:10ch;font-size:clamp(2.8rem,5.6vw,5.6rem)}
+#lift .film{width:66%}
+.load output{font-size:clamp(7rem,16vw,17rem)}
+/* the week is a ruled line, not a table of boxes */
+.week{border:0;border-top:1px solid var(--color-line)}
+.week li{border:0;color:var(--color-mute)}
+.week li.on{background:none;color:var(--color-bone);box-shadow:inset 0 3px var(--color-plate)}
+/* the log beside one tall photograph */
+#log .pic{grid-column:8/13;grid-row:2/span 3;height:100%;aspect-ratio:auto;border-radius:0;translate:none}
+#log figure:nth-of-type(n){grid-column:1/8;margin-top:0}
+@media (max-width:860px){
+  .small-a,.small-b{display:none}
+  .motion #open h1{translate:none;opacity:1}
+  #lift .film{width:100%}
+  #lift h2{font-size:2.4rem}
+  .load output{font-size:6.4rem}
+  #log .pic{grid-column:1/-1;grid-row:auto;width:100%;height:auto;aspect-ratio:4/3}
+  #log figure:nth-of-type(n){grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,.side img,.prog h3 button{transition:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#open" data-s="brand">Adair</a>
+  <nav aria-label="Main"><a href="#lift">The method</a><a href="#splits">Programmes</a><a href="#log">The log</a><a class="box" href="#apply">Apply</a></nav>
+</header>
+
+<main>
+<section class="track" id="open">
+  <div class="stage">
+    <h1><span style="--drift:-60">Strong</span><span style="--drift:90">is a</span><span style="--drift:-30">skill.</span></h1>
+    <div class="arch"><video id="loop" muted loop playsinline autoplay preload="auto" poster="/templates/adair/assets/loop-poster.webp" aria-label="Chalked hands, dust hanging in the light"><source src="/templates/adair/assets/loop.mp4" type="video/mp4"></video></div>
+    <img class="small-a" src="/templates/adair/assets/coach.webp" alt="The coach beside a barbell rack">
+    <img class="small-b" src="/templates/adair/assets/rest.webp" alt="A red weight plate, a lifting belt and a training log">
+    <div class="intro"><p>One coach, one client, one private studio off Pearse Street.</p><a class="box" href="#apply">Apply to train</a></div>
+    <p class="after">Skills are taught. Yours gets written down, practised and tested.</p>
+  </div>
+</section>
+
+<section class="track" id="lift">
+  <div class="stage">
+    <video id="up" class="film" muted playsinline preload="auto" poster="/templates/adair/assets/lift-poster.webp" aria-label="The coach lifting a loaded barbell from the floor to standing"><source src="/templates/adair/assets/lift.mp4" type="video/mp4"></video>
+    <h2>Watch it come up.</h2>
+    <div class="load">
+      <output id="kg">140<small>kg</small></output>
+      <p id="step"><b>Week 24.</b> Locked out, with the same flat back as week one.</p>
+    </div>
+    <div class="rail" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section id="splits" data-shot>
+  <h2>Three ways in. Each is a written week, and you can read next Thursday today.</h2>
+  <div>
+    <article class="prog">
+      <h3><button type="button" aria-expanded="true" aria-controls="p1">Strength<span>3 sessions</span></button></h3>
+      <div class="more" id="p1"><p>For people who want a bigger squat, bench and deadlift, tested every eighth week.</p>
+        <ol class="week"><li class="on"><b>Mon</b>Squat</li><li><b>Tue</b>Walk</li><li class="on"><b>Wed</b>Bench</li><li><b>Thu</b>Rest</li><li class="on"><b>Fri</b>Pull</li><li><b>Sat</b>Walk</li><li><b>Sun</b>Rest</li></ol></div>
+    </article>
+    <article class="prog">
+      <h3><button type="button" aria-expanded="false" aria-controls="p2">Engine<span>2 sessions</span></button></h3>
+      <div class="more" id="p2" hidden><p>For runners, five-a-side and anyone who runs out of breath before they run out of legs.</p>
+        <ol class="week"><li><b>Mon</b>Rest</li><li class="on"><b>Tue</b>Sled</li><li><b>Wed</b>Easy run</li><li><b>Thu</b>Rest</li><li class="on"><b>Fri</b>Intervals</li><li><b>Sat</b>Long run</li><li><b>Sun</b>Rest</li></ol></div>
+    </article>
+    <article class="prog">
+      <h3><button type="button" aria-expanded="false" aria-controls="p3">Rebuild<span>2 sessions</span></button></h3>
+      <div class="more" id="p3" hidden><p>Coming back from injury, a baby or ten years at a desk. Starts with what you can do now.</p>
+        <ol class="week"><li class="on"><b>Mon</b>Learn</li><li><b>Tue</b>Walk</li><li><b>Wed</b>Mobility</li><li class="on"><b>Thu</b>Build</li><li><b>Fri</b>Rest</li><li><b>Sat</b>Walk</li><li><b>Sun</b>Rest</li></ol></div>
+    </article>
+  </div>
+  <div class="side">
+    <img class="on" src="/templates/adair/assets/down.webp" alt="The coach set to pull a barbell from the floor" loading="lazy">
+    <img src="/templates/adair/assets/sled.webp" alt="A client driving a weighted sled" loading="lazy">
+    <img src="/templates/adair/assets/coach.webp" alt="The coach standing by the rack" loading="lazy">
+  </div>
+</section>
+
+<section id="log" data-shot>
+  <h2>Written in the log.</h2>
+  <figure data-speed="40"><b data-to="80">+80 kg</b><figcaption>Deadlift in nine months. Fionn, 34, sample client.</figcaption></figure>
+  <figure data-speed="-50"><b data-to="11">−11 cm</b><figcaption>Off the waist in sixteen weeks. Orla, 46, sample client.</figcaption></figure>
+  <img class="pic" data-speed="-90" src="/templates/adair/assets/sled.webp" alt="" loading="lazy">
+  <figure data-speed="20"><b data-to="5">5 km</b><figcaption>First one without stopping, week twelve. Dara, 52, sample client.</figcaption></figure>
+  <p class="small">Sample results for demonstration. A real coach’s page shows real clients, with their permission.</p>
+</section>
+
+<section id="apply" data-shot>
+  <div>
+    <h2>Apply.</h2>
+    <p>Eight places. Tell me where you are now and I answer within two working days, with a yes, a not yet, or someone better suited.</p>
+    <dl class="fees">
+      <div><dt>First session and assessment</dt><dd>€40</dd></div>
+      <div><dt>Two sessions a week</dt><dd>€480 a month</dd></div>
+      <div><dt>Three sessions a week</dt><dd>€660 a month</dd></div>
+    </dl>
+    <p class="small">Sample business and sample fees, for demonstration.</p>
+  </div>
+  <form id="form" data-subject="Training application">
+    <label>Programme<select name="programme" id="programme"><option>Strength</option><option>Engine</option><option>Rebuild</option><option>Not sure yet</option></select></label>
+    <label>Days you can train<select name="days"><option>Two a week</option><option>Three a week</option></select></label>
+    <label>Training so far<select name="history"><option>Never really</option><option>On and off</option><option>Regularly for a year or more</option></select></label>
+    <label>What you want to be able to do<input name="goal" required></label>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <button class="box">Email my application</button>
+    <p class="small">Opens your email app with the details filled in. Nothing is sent until you send it.</p>
+  </form>
+</section>
+</main>
+<footer>
+  <p>The bar does not care how you feel. I do.</p>
+  <div><span><span data-s="brand">Adair</span> is a demonstration business. Pictures and film are AI generated.</span><span><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+353 1 000 0000</span></span></div>
+</footer>
+<button id="pause" type="button">Pause films</button>
+
+<script src="/templates/adair/site.config.js"></script>
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll('.prog button')], pics = [...document.querySelectorAll('.side img')];
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    buttons.forEach((o, j) => { o.setAttribute('aria-expanded', i === j); document.getElementById(o.getAttribute('aria-controls')).hidden = i !== j; pics[j].classList.toggle('on', i === j); });
+    document.getElementById('programme').selectedIndex = i;
+  }));
+
+  // the offset pictures and numbers in the log drift at their own speeds
+  const drift = [...document.querySelectorAll('#log [data-speed]')];
+  if (document.documentElement.classList.contains('motion')) addEventListener('scroll', () => drift.forEach((el) => {
+    const r = el.parentElement.getBoundingClientRect(), t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+    el.style.setProperty('--y', t * el.dataset.speed);
+  }), { passive: true });
+
+  const notes = [[0, 'The hinge first. The weight stays easy until the shape is right.'], [.3, 'Same shape, heavier. Every set filmed and checked.'], [.62, 'The sticking point. We find it and train it.'], [.94, 'Locked out, with the same flat back as week one.']];
+  window.STORY = {
+    open(p, el, { ease, seg }) { el.style.setProperty('--b', ease(seg(p, .2, .72))); el.style.setProperty('--a', ease(seg(p, .66, .86))); },
+    lift(p, el, { seg, mix }) {
+      const v = el.querySelector('#up'), t = seg(p, .08, .86);
+      if (v.duration && !v.seeking) { const at = t * (v.duration - .05); if (Math.abs(v.currentTime - at) > .02) v.currentTime = at; }
+      el.style.setProperty('--l', t);
+      const kg = Math.round(mix(60, 140, t) / 2.5) * 2.5, w = notes.findLast(([from]) => t >= from)[1], week = Math.round(mix(1, 24, t));
+      el.querySelector('#kg').firstChild.textContent = kg;
+      const step = el.querySelector('#step');
+      if (step.dataset.week !== String(week)) { step.dataset.week = week; step.replaceChildren(Object.assign(document.createElement('b'), { textContent: `Week ${week}. ` }), w); }
+    },
+  };
+})();
+</script>
+<script src="/templates/adair/assets/story.js"></script>
+</body>
+</html>

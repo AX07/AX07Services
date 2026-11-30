@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "sable", "dir": "car-rental/sable", "name": "Sable",
+    "kind": { "en": "Luxury car hire", "es": "Alquiler de coches de lujo", "pt": "Aluguer de automóveis de luxo" },
+    "line": { "en": "The car turns under its own name, then a band of light checks the paint.", "es": "El coche gira bajo su propio nombre y después una franja de luz revisa la pintura.", "pt": "O carro roda sob o próprio nome e depois uma faixa de luz examina a pintura." }
+  },
+  {
+    "slug": "adair", "dir": "personal-trainer/adair", "name": "Adair",
+    "kind": { "en": "Personal trainer", "es": "Entrenador personal", "pt": "Personal trainer" },
+    "line": { "en": "The bar comes off the floor as you scroll and the weight climbs with it.", "es": "La barra se levanta del suelo al desplazarte y el peso sube con ella.", "pt": "A barra sai do chão à medida que desliza e o peso sobe com ela." }
+  },
+  {
+    "slug": "casa-olivar", "dir": "short-stay/olivar", "name": "Casa Olivar",
+    "kind": { "en": "Short stays", "es": "Alojamiento turístico", "pt": "Alojamento local" },
+    "line": { "en": "Walk through the green door, then let each room open out of an arch.", "es": "Cruza la puerta verde y deja que cada habitación se abra desde un arco.", "pt": "Atravesse a porta verde e veja cada quarto abrir-se a partir de um arco." }
+  },
+  {
+    "slug": "hollis-reid", "dir": "architect/plumbline", "name": "Hollis Reid",
+    "kind": { "en": "Architect", "es": "Estudio de arquitectura", "pt": "Ateliê de arquitetura" },
+    "line": { "en": "Plan lines draw themselves and the drawing becomes the house.", "es": "Las líneas del plano se dibujan solas y el dibujo se convierte en la casa.", "pt": "As linhas do projeto desenham-se sozinhas e o desenho torna-se a casa." }
+  },
+  {
+    "slug": "ashlar", "dir": "construction/ashlar", "name": "Ashlar",
+    "kind": { "en": "Builder", "es": "Constructora", "pt": "Construtora" },
+    "line": { "en": "The name is a window onto the site, and the house rises week by week.", "es": "El nombre es una ventana a la obra y la casa crece semana a semana.", "pt": "O nome é uma janela para a obra e a casa cresce semana a semana." }
+  },
+  {
+    "slug": "tidewell", "dir": "physiotherapy/stride", "name": "Tidewell",
+    "kind": { "en": "Physiotherapy", "es": "Fisioterapia", "pt": "Fisioterapia" },
+    "line": { "en": "A runner on solid colour, measured joint by joint.", "es": "Una corredora sobre color liso, medida articulación a articulación.", "pt": "Uma corredora sobre cor lisa, medida articulação a articulação." }
+  },
+  {
+    "slug": "mares", "dir": "wedding-planner/mares", "name": "Marès",
+    "kind": { "en": "Wedding planner", "es": "Organización de bodas", "pt": "Organização de casamentos" },
+    "line": { "en": "A walk through an olive grove into the whole wedding day.", "es": "Un paseo por un olivar hacia todo el día de la boda.", "pt": "Um passeio por um olival até ao dia inteiro do casamento." }
+  },
+  {
+    "slug": "longstrand", "dir": "vet/longstrand", "name": "Longstrand",
+    "kind": { "en": "Vet", "es": "Clínica veterinaria", "pt": "Clínica veterinária" },
+    "line": { "en": "A dog resting in the grass gets up and walks to you.", "es": "Un perro que descansa en la hierba se levanta y camina hacia ti.", "pt": "Um cão que descansa na relva levanta-se e caminha até si." }
+  },
+  {
+    "slug": "xaloc", "dir": "yacht-rental/meltemi", "name": "Xaloc",
+    "kind": { "en": "Yacht charter", "es": "Alquiler de yates", "pt": "Aluguer de iates" },
+    "line": { "en": "The boat sails away as you scroll, from Ibiza to dinner after dark.", "es": "El barco zarpa al desplazarte, desde Ibiza hasta la cena de noche.", "pt": "O barco parte à medida que desliza, de Ibiza até ao jantar à noite." }
+  }
+]

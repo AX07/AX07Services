@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Casa Olivar | A house to stay in near Ronda</title>
+<meta name="description" content="Three rooms in a whitewashed farmhouse among olive trees, booked directly with the people who run it.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap">
+<style>
+/* Hallmark · theme: custom · idea: "one arched door: you walk through it, and every room opens out of the same arch" · nav: links and a square cream button, name arrives once you are inside · footer: the name across the ground · posture: Committed · job: book direct */
+:root{
+  --color-olive:#12160b;--color-leaf:#232a15;--color-cream:#fbedc9;--color-lime:#f3ede0;--color-clay:#b8643a;
+  --color-mute:oklch(0.95 0.045 90 / .72);--color-line:oklch(0.95 0.045 90 / .24);--color-shade:oklch(0.19 0.025 120 / .55);--color-clear:oklch(0.19 0.025 120 / 0);
+  --font-display:"Marcellus","Times New Roman",serif;--font-body:"Figtree",system-ui,sans-serif;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:112px;
+  --gutter:clamp(16px,3.4vw,52px);--text-small:0.9375rem;--text-body:1.125rem;--text-title:clamp(1.5rem,2.6vw,2.4rem);--text-section:clamp(2.6rem,6vw,6rem);--text-read:clamp(2rem,5.2vw,5.2rem);--text-name:19vw;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-olive);color:var(--color-cream);font:400 var(--text-body)/1.55 var(--font-body);font-synthesis:none}
+::selection{background:var(--color-cream);color:var(--color-olive)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:.98;text-wrap:balance;min-width:0;overflow-wrap:break-word}
+h2{font-size:var(--text-section)}
+p{max-width:44ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--color-cream);outline-offset:3px;box-shadow:0 0 0 6px var(--color-olive)}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tab{display:inline-grid;place-items:center;min-height:46px;padding:0 var(--space-lg);border:0;border-radius:3px;background:var(--color-cream);color:var(--color-olive);font:600 var(--text-small) var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .25s var(--ease-out)}
+.tab:hover{background:var(--color-lime)}
+.tab:active{translate:0 1px}
+
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:var(--space-lg);padding:var(--space-md) var(--gutter);background:linear-gradient(var(--color-shade),var(--color-clear))}
+header.bar{background:var(--color-olive)}
+.wordmark{font:400 1.5rem var(--font-display);text-decoration:none;white-space:nowrap;text-transform:uppercase;opacity:var(--name,1);transition:opacity .3s}
+nav{display:flex;align-items:center;gap:var(--space-lg)}
+nav a:not(.tab){display:grid;align-items:center;min-height:44px;font-size:var(--text-small);text-decoration:none;white-space:nowrap}
+nav a:not(.tab):hover{text-decoration:underline}
+
+.stage{position:relative;height:100svh;min-height:580px;overflow:hidden}
+.motion .track{position:relative;height:var(--len,300svh)}
+.motion .stage{position:sticky;top:0;min-height:0}
+
+/* 1. the name split across the door, then through it */
+#open{--len:340svh}
+#open h1{position:absolute;inset:0;z-index:2;font-size:var(--text-name);line-height:1;text-transform:uppercase;pointer-events:none;text-shadow:0 2px 40px var(--color-shade)}
+#open h1 span{position:absolute;white-space:nowrap}
+#open h1 span:first-child{left:var(--gutter);top:10svh;translate:calc(var(--g,0) * -110%) 0}
+#open h1 span:last-child{right:var(--gutter);bottom:0;translate:calc(var(--g,0) * 110%) 0}
+.lead{position:absolute;z-index:3;left:var(--gutter);bottom:var(--space-lg);display:grid;gap:var(--space-md);justify-items:start;max-width:22rem;opacity:calc(1 - var(--g,0) * 2);text-shadow:0 1px 16px var(--color-olive)}
+#open .stage::after{content:"";position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(var(--color-clear),var(--color-shade));pointer-events:none}
+.inside{position:absolute;z-index:3;left:50%;bottom:var(--space-2xl);translate:-50% 0;font:400 var(--text-section)/1 var(--font-display);white-space:nowrap;text-shadow:0 2px 30px var(--color-olive)}
+.motion .inside{opacity:var(--in,0)}
+html:not(.motion) :is(.inside,#walk){display:none}
+
+/* 2. words that light up as you read down */
+#words{padding:var(--space-3xl) var(--gutter);min-height:80svh;display:grid;align-content:center;gap:var(--space-2xl)}
+#words .read{font:400 var(--text-read)/1.14 var(--font-display);max-width:19ch;margin-left:auto;text-align:right}
+#words .read span{transition:opacity .2s linear}
+#words .read img{display:inline-block;width:2.4em;height:1.05em;object-fit:cover;border-radius:99px;vertical-align:-.14em}
+.facts{display:flex;flex-wrap:wrap;gap:var(--space-xl) var(--space-2xl);border-top:1px solid var(--color-line);padding-top:var(--space-lg)}
+.facts b{display:block;font:400 var(--text-title) var(--font-display)}
+.facts span{font-size:var(--text-small);color:var(--color-mute)}
+
+/* 3. every room opens out of the arch */
+#rooms{--len:440svh}
+.room{position:relative;height:100svh;min-height:580px;overflow:hidden}
+.motion .room{position:absolute;inset:0;height:auto;min-height:0;pointer-events:none}
+.view{position:absolute;inset:0}
+.motion .view{clip-path:inset(calc((1 - var(--o,0)) * 24svh) calc((1 - var(--o,0)) * 36vw) 0 round calc((1 - var(--o,0)) * 50vw) calc((1 - var(--o,0)) * 50vw) 0 0);visibility:var(--v,visible)}
+.view img{width:100%;height:100%;object-fit:cover;scale:calc(1.14 - var(--o,1) * .14)}
+.view::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(var(--color-clear),var(--color-olive))}
+.tag{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);bottom:var(--space-xl);display:flex;flex-wrap:wrap;gap:var(--space-lg) var(--space-2xl);align-items:end;justify-content:space-between;pointer-events:auto}
+.motion .tag{opacity:var(--t,0);translate:0 calc((1 - var(--t,0)) * 40px)}
+.tag p{margin-top:var(--space-sm)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:center}
+.chips li{padding:var(--space-xs) var(--space-md);border:1px solid var(--color-line);border-radius:3px;background:var(--color-shade);font-size:var(--text-small);white-space:nowrap}
+#rooms>.stage>.count{position:absolute;z-index:3;right:var(--gutter);top:88px;font:400 var(--text-title) var(--font-display);text-shadow:0 1px 14px var(--color-olive)}
+html:not(.motion) .count{display:none}
+
+/* 4. one day, one courtyard */
+#day{background:var(--color-lime);color:var(--color-olive);padding:var(--space-3xl) var(--gutter);display:grid;gap:var(--space-xl)}
+#day .top{display:flex;flex-wrap:wrap;gap:var(--space-lg) var(--space-2xl);justify-content:space-between;align-items:end}
+.court{position:relative;aspect-ratio:16/9;max-height:78svh;width:100%;overflow:hidden;border-radius:3px}
+.court img:last-child{opacity:var(--n,0)}
+.clock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-xl);align-items:center}
+.clock output{font:400 var(--text-section)/1 var(--font-display);font-variant-numeric:tabular-nums;min-width:3.4em}
+.clock input{width:100%;height:44px;accent-color:var(--color-clay);cursor:pointer}
+#day .now{min-height:1.6em;font:400 var(--text-title)/1.3 var(--font-display);max-width:40ch}
+
+/* 5. dates, and what booking direct saves */
+#book{padding:var(--space-3xl) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3xl);align-items:start}
+#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg)}
+#form h2,#form .wide{grid-column:1/-1}
+#form label{display:grid;gap:var(--space-2xs);font:600 var(--text-small) var(--font-body);color:var(--color-mute)}
+#form input,#form select{width:100%;min-width:0;height:56px;padding:0;border:0;border-bottom:1px solid var(--color-cream);border-radius:0;background:var(--color-olive);color:var(--color-cream);color-scheme:dark;font:400 1.4rem var(--font-display)}
+#form input:user-invalid{border-bottom:4px solid var(--color-clay)}
+#form .tab{justify-self:start;min-height:56px;padding:0 var(--space-xl)}
+.bill{background:var(--color-leaf);padding:var(--space-xl);border-radius:min(14rem,40%) min(14rem,40%) 3px 3px;padding-top:var(--space-3xl);display:grid;gap:var(--space-lg);text-align:center}
+.bill output{font:400 clamp(4rem,9vw,8rem)/1 var(--font-display);font-variant-numeric:tabular-nums}
+.bill dl{text-align:left}
+.bill dl div{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-sm) 0;border-top:1px solid var(--color-line)}
+.bill dd{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bill p{margin-inline:auto}
+.small{font-size:var(--text-small);color:var(--color-mute)}
+
+footer{overflow:hidden;border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutter)}
+footer .name{font:400 11.6vw/1 var(--font-display);text-transform:uppercase;white-space:nowrap;max-width:none;text-align:center}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-md);margin-top:var(--space-lg);font-size:var(--text-small);color:var(--color-mute)}
+#pause{position:fixed;z-index:60;right:var(--gutter);bottom:var(--space-md);min-height:44px;padding:0 var(--space-md);border-radius:3px;border:1px solid var(--color-line);background:var(--color-shade);color:var(--color-cream);font:400 var(--text-small) var(--font-body);cursor:pointer}
+#pause[hidden],html:not(.motion) #pause{display:none}
+
+@media (max-width:860px){
+  :root{--text-name:25vw}
+  nav a:not(.tab){display:none}
+  .wordmark{font-size:1.15rem}
+  #open h1 span:first-child{top:13svh}
+  #open h1 span:last-child{bottom:12rem}
+  .inside{font-size:3rem;bottom:var(--space-3xl)}
+  #words .read{text-align:left;margin:0}
+  .motion .view{clip-path:inset(calc((1 - var(--o,0)) * 28svh) calc((1 - var(--o,0)) * 16vw) 0 round calc((1 - var(--o,0)) * 50vw) calc((1 - var(--o,0)) * 50vw) 0 0)}
+  .tag{bottom:var(--space-md);gap:var(--space-md)}
+  .tag p{font-size:1rem}
+  .court{aspect-ratio:4/5}
+  .clock{grid-template-columns:minmax(0,1fr);gap:var(--space-sm)}
+  #book{grid-template-columns:minmax(0,1fr);gap:var(--space-2xl)}
+  #pause{bottom:auto;top:80px}
+}
+#open h1{opacity:calc(1 - var(--g,0) * 1.7)}
+#pause{top:84px;bottom:auto}
+.chips{gap:var(--space-lg)}
+.chips li{padding:0;border:0;background:none;font:400 var(--text-title) var(--font-display)}
+@media (max-width:860px){#pause{top:76px}.chips li{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tab,.wordmark,#words .read span{transition:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#open" data-s="brand">Casa Olivar</a>
+  <nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#day">A day here</a><a class="tab" href="#book">Check dates</a></nav>
+</header>
+
+<main>
+<section class="track" id="open">
+  <div class="stage">
+    <video id="loop" class="cover" muted loop playsinline autoplay preload="auto" poster="/templates/casa-olivar/assets/loop-poster.webp" aria-label="An open arched green door in a whitewashed house, olive branches moving in the evening air"><source src="/templates/casa-olivar/assets/loop.mp4" type="video/mp4"></video>
+    <video id="walk" class="cover" muted playsinline preload="auto" poster="/templates/casa-olivar/assets/walk-poster.webp" aria-hidden="true" style="opacity:0"><source src="/templates/casa-olivar/assets/walk.mp4" type="video/mp4"></video>
+    <h1><span>Casa</span> <span>Olivar</span></h1>
+    <div class="lead"><p>Three rooms among the olive trees, twelve minutes from Ronda.</p><a class="tab" href="#book">Check dates</a></div>
+    <p class="inside">The door’s open.</p>
+  </div>
+</section>
+
+<section id="words" data-shot>
+  <p class="read">Thick white walls keep the afternoon out <img src="/templates/casa-olivar/assets/morning.webp" alt=""> and the evening keeps you outside, at a long table under the vine, <img src="/templates/casa-olivar/assets/evening.webp" alt=""> until somebody remembers the fire is lit.</p>
+  <div class="facts">
+    <div><b>3 rooms</b><span>Sleeps seven in all</span></div>
+    <div><b>1 pool</b><span>Cold, stone, yours to share</span></div>
+    <div><b>12 min</b><span>Drive to Ronda old town</span></div>
+    <div><b>2 nights</b><span>Shortest stay</span></div>
+  </div>
+</section>
+
+<section class="track" id="rooms" aria-label="The rooms">
+  <div class="stage">
+    <article class="room">
+      <div class="view"><img src="/templates/casa-olivar/assets/hall.webp" alt="The garden room with its sofa, beams and lit fireplace" loading="lazy"></div>
+      <div class="tag"><div><h2>The Fire Room</h2><p>The old kitchen, now a bedroom and sitting room that opens to the olives.</p></div><ul class="chips"><li>38 m²</li><li>Sleeps 3</li><li>From €135</li></ul><a class="tab" href="#book" data-room="fire">Book this room</a></div>
+    </article>
+    <article class="room">
+      <div class="view"><img src="/templates/casa-olivar/assets/suite.webp" alt="A bedroom with a linen bed against a lime plaster arch" loading="lazy"></div>
+      <div class="tag"><div><h2>The Arch Room</h2><p>Morning sun through green shutters and a bed set into the wall.</p></div><ul class="chips"><li>26 m²</li><li>Sleeps 2</li><li>From €110</li></ul><a class="tab" href="#book" data-room="arch">Book this room</a></div>
+    </article>
+    <article class="room">
+      <div class="view"><img src="/templates/casa-olivar/assets/loft.webp" alt="A roof room with dark beams, an ochre bed and a stone bath by the window" loading="lazy"></div>
+      <div class="tag"><div><h2>The Roof Loft</h2><p>Under the beams, with a stone bath beside the window.</p></div><ul class="chips"><li>31 m²</li><li>Sleeps 2</li><li>From €160</li></ul><a class="tab" href="#book" data-room="loft">Book this room</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="day" data-shot>
+  <div class="top"><h2>One day here.</h2><p>Move the sun. The table stays where it is.</p></div>
+  <div class="court"><img class="cover" src="/templates/casa-olivar/assets/morning.webp" alt="The courtyard at breakfast, with the plunge pool and hills" loading="lazy"><img class="cover" src="/templates/casa-olivar/assets/evening.webp" alt="The same courtyard at night with candles and string lamps" loading="lazy"></div>
+  <div class="clock"><output id="hour" for="sun">08:30</output><input type="range" id="sun" min="510" max="1350" step="15" value="510" aria-label="Time of day"></div>
+  <p class="now" id="now">Bread from the village, our oil, and nobody in a hurry.</p>
+</section>
+
+<section id="book" data-shot>
+  <form id="form" data-subject="Booking request">
+    <h2>When are you coming?</h2>
+    <label class="wide">Room<select name="room" id="room">
+      <option value="fire" data-night="135">The Fire Room</option>
+      <option value="arch" data-night="110">The Arch Room</option>
+      <option value="loft" data-night="160">The Roof Loft</option>
+      <option value="house" data-night="360">The whole house</option>
+    </select></label>
+    <label>Arrive<input type="date" name="arrive" id="arrive" required></label>
+    <label>Leave<input type="date" name="leave" id="leave" required></label>
+    <label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <button class="tab wide">Email this request</button>
+    <p class="small wide">Opens your email app with the dates filled in. Nothing is held until we reply.</p>
+  </form>
+  <aside class="bill" aria-live="polite">
+    <p>Booked with us</p>
+    <output id="direct" for="room arrive leave">€270</output>
+    <dl>
+      <div><dt id="nights">2 nights</dt><dd id="base">€270</dd></div>
+      <div><dt>The same stay with a 15% booking site fee</dt><dd id="site">€311</dd></div>
+      <div><dt>You keep</dt><dd id="save">€41</dd></div>
+    </dl>
+    <p class="small">Sample house and sample prices, for demonstration. Booking site fees differ.</p>
+  </aside>
+</section>
+</main>
+<footer>
+  <p class="name" data-s="brand">Casa Olivar</p>
+  <div><span>A demonstration business. Pictures and film are AI generated.</span><span><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+34 600 000 000</span></span></div>
+</footer>
+<button id="pause" type="button">Pause films</button>
+
+<script src="/templates/casa-olivar/site.config.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), motion = document.documentElement.classList.contains('motion');
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+
+  // dates and price
+  const room = $('#room'), arrive = $('#arrive'), leave = $('#leave');
+  const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  function price() {
+    const next = (d) => new Date(new Date(d).getTime() + 2 * 864e5).toISOString().slice(0, 10); // two night minimum
+    leave.min = arrive.value ? next(arrive.value) : arrive.min;
+    if (arrive.value && leave.value && leave.value < leave.min) leave.value = leave.min;
+    const n = arrive.value && leave.value ? Math.round((new Date(leave.value) - new Date(arrive.value)) / 864e5) : 2;
+    const base = n * room.selectedOptions[0].dataset.night;
+    $('#direct').value = $('#base').textContent = euro.format(base);
+    $('#nights').textContent = `${n} nights`;
+    $('#site').textContent = euro.format(Math.round(base * 1.15)); $('#save').textContent = euro.format(Math.round(base * 1.15) - base);
+  }
+  [room, arrive, leave].forEach((el) => el.addEventListener('input', price));
+  document.querySelectorAll('[data-room]').forEach((a) => a.addEventListener('click', () => { room.value = a.dataset.room; price(); }));
+
+  // the day in the courtyard
+  const sun = $('#sun'), moments = [[0, 'Bread from the village, our oil, and nobody in a hurry.'], [690, 'The walls hold the cool. The pool does the rest.'], [960, 'Shutters closed, long lunch finished, somebody asleep.'], [1170, 'The vine lamps come on and the table fills again.']];
+  function light() {
+    const m = +sun.value, hhmm = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    $('#hour').value = hhmm; sun.setAttribute('aria-valuetext', hhmm);
+    $('#day').style.setProperty('--n', clamp((m - 1020) / 270));
+    $('#now').textContent = moments.findLast(([from]) => m >= from)?.[1] ?? moments[0][1];
+  }
+  sun.addEventListener('input', light);
+
+  // words light up in reading order; the name moves to the header once the door is behind you
+  const read = $('#words .read'), bits = [];
+  for (const node of [...read.childNodes]) {
+    if (node.nodeType !== 3) { bits.push(node); continue; }
+    const spans = node.textContent.split(/(\s+)/).filter(Boolean).map((w) => /\s/.test(w) ? w : Object.assign(document.createElement('span'), { textContent: w }));
+    bits.push(...spans.filter((s) => s.nodeType)); node.replaceWith(...spans);
+  }
+  const header = $('header');
+  function onScroll() {
+    const r = read.getBoundingClientRect(), p = clamp((innerHeight * .92 - r.top) / (r.height + innerHeight * .3));
+    if (motion) bits.forEach((b, i) => (b.style.opacity = clamp((p * (bits.length + 3) - i) / 3) * .84 + .16));
+    // solid wherever words would run under it; clear over the full pictures
+    header.classList.toggle('bar', ['#words', '#day', '#book', 'footer'].some((s) => { const b = $(s).getBoundingClientRect(); return b.top < 80 && b.bottom > 20; }));
+    $('#pause').style.visibility = $('#open').getBoundingClientRect().bottom < innerHeight * .9 ? 'hidden' : '';
+    if (motion) header.style.setProperty('--name', $('#open').getBoundingClientRect().bottom < innerHeight * 1.5 ? 1 : 0);
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+  if (motion) onScroll();
+
+  window.STORY = {
+    open(p, el, { seg, ease }) {
+      const walk = el.querySelector('#walk'), loop = el.querySelector('#loop'), ready = walk.readyState >= 2;
+      walk.style.opacity = ready ? seg(p, .02, .09) : 0;
+      if (walk.duration && !walk.seeking) { const t = seg(p, .05, .82) * (walk.duration - .05); if (Math.abs(walk.currentTime - t) > .02) walk.currentTime = t; }
+      loop.dataset.show = ready ? 1 - seg(p, .09, .1) : 1; // the engine pauses it once hidden
+      el.style.setProperty('--g', ease(seg(p, .04, .4)));
+      el.style.setProperty('--in', ease(seg(p, .78, .92)));
+    },
+    rooms(p, el, { seg, ease, between }) {
+      const rooms = [...el.querySelectorAll('.room')], f = seg(p, 0, .97) * rooms.length;
+      rooms.forEach((r, i) => {
+        r.style.setProperty('--o', ease(seg(f - i, i ? -.1 : -.3, .16)));
+        r.style.setProperty('--v', i && f - i < -.1 ? 'hidden' : 'visible');
+        r.style.setProperty('--t', between(f - i, i ? .04 : -9, i ? .18 : -8, i < rooms.length - 1 ? .76 : 9, i < rooms.length - 1 ? .9 : 10));
+        r.querySelector('.tag').inert = (i && f - i < .1) || (f - i > .84 && i < rooms.length - 1);
+      });
+    },
+  };
+})();
+</script>
+<script src="/templates/casa-olivar/assets/story.js"></script>
+</body>
+</html>

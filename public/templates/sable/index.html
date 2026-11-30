@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sable | Luxury car hire in Marbella</title>
+<meta name="description" content="Convertibles, grand tourers and off-roaders delivered to your villa, hotel or Málaga airport.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap">
+<style>
+/* Hallmark · theme: custom · idea: "one car under studio light: it turns, the lights drop, a band of light checks the paint" · nav: floating centre pill · footer: one dark line with drop-off places · posture: Restrained · job: get a quote */
+:root{
+  --color-wall:#cbd2de;--color-night:#0a0b0c;--color-char:#16181a;--color-bone:#eeece6;--color-ice:#a9d8ff;
+  --color-mute:oklch(0.93 0.006 90 / .68);--color-line:oklch(0.93 0.006 90 / .24);--color-glass:oklch(0.16 0.004 250 / .72);--color-word:#83878c;--color-clear:oklch(0.16 0 0 / 0);
+  --font-wide:"Archivo","Helvetica Neue",sans-serif;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;
+  --gutter:clamp(16px,4vw,56px);--text-small:0.875rem;--text-body:1rem;--text-title:clamp(1.35rem,2.4vw,2.4rem);--text-display:clamp(2.6rem,6.4vw,6.6rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-night);color:var(--color-bone);font:400 var(--text-body)/1.55 var(--font-wide);font-synthesis:none}
+::selection{background:var(--color-ice);color:var(--color-night)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3{font-weight:800;font-stretch:122%;letter-spacing:-.015em;line-height:1;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:var(--text-display)}
+p{max-width:44ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--color-ice);outline-offset:3px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-grid;place-items:center;min-height:48px;padding:0 var(--space-lg);border:0;border-radius:99px;background:var(--color-bone);color:var(--color-night);font:600 var(--text-small) var(--font-wide);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .25s var(--ease-out)}
+.btn:hover{background:var(--color-ice)}
+.btn:active,.picker button:active{translate:0 1px}
+
+header{position:fixed;left:50%;top:var(--space-md);translate:-50% 0;z-index:50;display:flex;align-items:center;gap:var(--space-xl);padding:var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-lg);border-radius:99px;background:var(--color-glass);backdrop-filter:blur(14px);border:1px solid var(--color-line);max-width:calc(100% - var(--gutter) * 2)}
+.wordmark{font:800 1.05rem var(--font-wide);font-stretch:125%;text-transform:uppercase;text-decoration:none}
+nav{display:flex;gap:var(--space-lg)}
+nav a{display:grid;align-items:center;min-height:44px;font-size:var(--text-small);text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.motion .track{position:relative;height:var(--len,300svh)}
+.motion .stage{position:sticky;top:0;min-height:0}
+/* the studio box covers the screen and keeps its 16:9 shape */
+.fit{position:absolute;left:50%;top:50%;width:max(100%,177.78svh);aspect-ratio:16/9;translate:-50% -50%}
+/* darken: the word is only painted where the picture is lighter than it, so the black car stands in front of it */
+.word{position:absolute;left:0;right:0;top:15%;text-align:center;font:800 19.5vw/1 var(--font-wide);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;color:var(--color-word);mix-blend-mode:darken;white-space:nowrap;pointer-events:none}
+.dim{position:absolute;inset:0;background:var(--color-night);opacity:0;pointer-events:none}
+
+/* 1. the car turns */
+#open{--len:340svh;background:var(--color-wall)}
+#open h1{position:absolute;z-index:2;left:var(--gutter);bottom:var(--space-2xl);font-size:clamp(2rem,3.6vw,3.8rem);max-width:13ch;opacity:calc(1 - var(--g,0));translate:0 calc(var(--g,0) * 40px)}
+.lead{position:absolute;z-index:2;right:var(--gutter);bottom:var(--space-2xl);display:grid;gap:var(--space-md);justify-items:end;text-align:right;opacity:calc(1 - var(--g,0))}
+.shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(var(--color-clear),var(--color-night));pointer-events:none}
+.spec{position:absolute;z-index:3;left:var(--gutter);right:var(--gutter);bottom:var(--space-xl);display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:var(--space-lg);align-items:end;border-top:1px solid var(--color-line);padding-top:var(--space-lg)}
+.spec b{display:block;font:800 var(--text-title)/1.1 var(--font-wide);font-stretch:118%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec span{font-size:var(--text-small);color:var(--color-mute)}
+.spec h2{font-size:var(--text-title)}
+.motion #open .spec{opacity:var(--s,0);translate:0 calc((1 - var(--s,0)) * 40px)}
+html:not(.motion) #open .spec{display:none}
+
+/* 2. lights down, one band of light */
+#light{--len:300svh}
+#light .lit{position:absolute;inset:0;filter:brightness(1.04) contrast(1.06)}
+#light .base{position:absolute;inset:0;filter:brightness(.42) saturate(.8) contrast(1.1)}
+.motion #light .lit{clip-path:inset(0 calc((1 - var(--w,0)) * 100%) 0 0)}
+.beam{position:absolute;top:0;bottom:0;left:calc(var(--w,0) * 100%);width:9vw;translate:-50% 0;background:linear-gradient(90deg,var(--color-clear),var(--color-ice),var(--color-clear));mix-blend-mode:screen;opacity:.45;pointer-events:none}
+.beam::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--color-ice);opacity:.9}
+html:not(.motion) .beam{display:none}
+#light h2{position:absolute;z-index:2;left:var(--gutter);top:var(--space-3xl);max-width:12ch;text-shadow:0 2px 30px var(--color-night)}
+.checks{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);bottom:var(--space-2xl);list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xl)}
+.checks li{border-top:2px solid var(--color-ice);padding-top:var(--space-md);text-shadow:0 1px 14px var(--color-night)}
+.checks b{display:block;font:800 var(--text-title)/1.15 var(--font-wide);font-stretch:115%;margin-bottom:var(--space-2xs)}
+.motion .checks li{opacity:var(--c,0);translate:0 calc((1 - var(--c,0)) * 30px)}
+
+/* 3. the showroom */
+#fleet{--len:480svh;background:var(--color-wall);color:var(--color-night)}
+.car{position:relative;isolation:isolate;height:100svh;min-height:560px;overflow:hidden;background:var(--color-wall)}
+.motion .car{position:absolute;inset:0;height:auto;min-height:0;clip-path:inset(0 0 0 calc((1 - var(--o,0)) * 100%))}
+.motion .car:first-child{clip-path:none}
+.car .fit img{width:100%;height:100%;object-fit:cover}
+.motion .car .fit img{translate:calc(var(--d,0) * 4%) 0}
+.motion .car:not(:first-child)::after{content:"";position:absolute;top:0;bottom:0;left:calc((1 - var(--o,0)) * 100%);width:2px;background:var(--color-ice);opacity:calc(var(--o,0) * (1 - var(--o,0)) * 4)}
+.car .spec{color:var(--color-bone)}
+.car .btn{justify-self:end}
+.car .word{font-size:var(--size,15vw);top:19%}
+.picker{position:absolute;z-index:4;left:50%;top:84px;translate:-50% 0;display:flex;gap:var(--space-2xs);padding:var(--space-2xs);border-radius:99px;background:var(--color-glass)}
+.picker button{min-height:40px;padding:0 var(--space-md);border:0;border-radius:99px;background:transparent;color:var(--color-bone);font:600 var(--text-small) var(--font-wide);cursor:pointer;white-space:nowrap}
+.picker button[aria-pressed="true"]{background:var(--color-bone);color:var(--color-night)}
+html:not(.motion) .picker{display:none}
+
+/* 4. the road */
+#road{--len:260svh}
+#road .stage{display:grid;grid-template-rows:auto 1fr auto;padding:104px var(--gutter) var(--space-xl)}
+#road .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--color-night),var(--color-clear) 46%,var(--color-clear) 76%,var(--color-night))}
+#road h2,#road dl{position:relative;z-index:2}
+#road h2{max-width:14ch}
+#road dl{grid-row:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-lg)}
+#road dl div{display:flex;flex-direction:column;gap:var(--space-2xs);padding-top:var(--space-sm);border-top:1px solid var(--color-line)}
+#road dd{font:800 var(--text-title)/1.1 var(--font-wide);font-stretch:115%;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 5. the quote */
+#book{padding:var(--space-3xl) var(--gutter);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--space-3xl);align-items:start}
+#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg)}
+#form h2,#form .wide{grid-column:1/-1}
+#form label{display:grid;gap:var(--space-xs);font:600 var(--text-small) var(--font-wide);color:var(--color-mute)}
+#form input,#form select{height:56px;width:100%;min-width:0;padding:0 var(--space-md);border:1px solid var(--color-line);border-radius:12px;background:var(--color-char);color:var(--color-bone);color-scheme:dark;font:400 1.05rem var(--font-wide)}
+#form input:user-invalid{border-color:var(--color-ice);border-width:2px}
+#form .btn{justify-self:start;min-height:56px;padding:0 var(--space-xl)}
+.total{position:sticky;top:96px;border:1px solid var(--color-line);border-radius:24px;padding:var(--space-xl);display:grid;gap:var(--space-md)}
+.total output{font:800 clamp(3.4rem,7vw,6.4rem)/1 var(--font-wide);font-stretch:115%;font-variant-numeric:tabular-nums}
+.total p{color:var(--color-mute)}
+.small{font-size:var(--text-small);color:var(--color-mute)}
+footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutter);display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;font-size:var(--text-small);color:var(--color-mute)}
+
+@media (max-width:860px){
+  header{gap:var(--space-md);padding-left:var(--space-md)}
+  nav a:not(.btn){display:none}
+  .word{top:24svh;font-size:23vw;position:fixed}
+  #open .word,.car .word{position:absolute}
+  #open .word{top:19%}
+  #open .fit{width:165vw;top:46%}
+  #open .fit>.cover,.car .fit img,#light .fit img{mask-image:linear-gradient(transparent,black 16%,black 82%,transparent)}
+  #open .stage{background:linear-gradient(var(--color-wall) 34%,var(--color-char) 66%,var(--color-night))}
+  .car{background:linear-gradient(var(--color-wall) 40%,var(--color-char) 62%,var(--color-night))}
+  #road .stage{grid-template-rows:1fr auto auto;padding-top:0;gap:var(--space-md)}
+  #road .stage video{height:60%;object-position:46% 50%}
+  #road .stage::after{background:linear-gradient(var(--color-clear) 40%,var(--color-night) 60%)}
+  #road h2{grid-row:2}
+  #road dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md)}
+  .car .fit{width:132vw;top:46%}
+  .car .word{top:2%;font-size:calc(var(--size,12vw) * 1.04)}
+  #open h1{bottom:11rem;right:var(--gutter);color:var(--color-bone)}
+  .lead{left:var(--gutter);justify-items:start;text-align:left;bottom:var(--space-lg)}
+  .spec{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm);bottom:var(--space-md);padding-top:var(--space-md)}
+  .spec>div:first-child{grid-column:1/-1}
+  .car .btn{justify-self:stretch;grid-column:1/-1}
+  .picker{top:76px;width:calc(100% - var(--gutter) * 2);justify-content:space-between}
+  .picker button{padding:0 var(--space-xs);font-size:.75rem}
+  #light .fit{width:132vw;top:46%}
+  #light h2{top:84px}
+  .checks{grid-template-columns:minmax(0,1fr);gap:var(--space-sm);bottom:var(--space-md)}
+  #book{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+  #form{grid-template-columns:minmax(0,1fr)}
+  .total{position:static;order:2}
+}
+/* whole cars only */
+.motion .car{clip-path:inset(0 0 0 100%);transition:clip-path .7s var(--ease-out)}
+.motion .car:first-child,.motion .car.in{clip-path:inset(0)}
+.motion .car .spec{opacity:0}
+.motion .car.on .spec{opacity:1;transition:opacity .3s .35s}
+.motion .car:not(:first-child)::after{display:none}
+/* the first view opens close, so the studio walls are outside the frame, and pulls back as the car turns */
+.motion #open .fit{scale:calc(1.24 - var(--g,0) * .24);transform-origin:50% 72%}
+#open .word{top:22%}
+/* the price sits on the page beside the car it belongs to */
+.total{border:0;padding:0}
+.total img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 68%;border-radius:16px}
+@media (max-width:860px){
+  .motion #open .fit{scale:1;width:176vw;top:50%}
+  #open .stage{background:linear-gradient(var(--wall,var(--color-wall)) 36%,var(--color-char) 68%,var(--color-night))}
+  #open .fit>.cover,.car .fit img{mask-image:linear-gradient(transparent,black 30%,black 80%,transparent)}
+  #open .word{top:24%}
+  #open h1{top:92px;bottom:auto;color:var(--color-night);font-size:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#open" data-s="brand">Sable</a>
+  <nav aria-label="Main"><a href="#fleet">Cars</a><a href="#road">Delivery</a><a class="btn" href="#book">Get a price</a></nav>
+</header>
+
+<main>
+<section class="track" id="open">
+  <div class="stage">
+    <div class="fit">
+      <img class="cover" src="/templates/sable/assets/front.webp" alt="A black convertible under a soft studio wall of light" fetchpriority="high">
+      <video id="orbit" class="cover" muted playsinline preload="auto" poster="/templates/sable/assets/orbit-poster.webp" aria-hidden="true" style="opacity:0"><source src="/templates/sable/assets/orbit.mp4" type="video/mp4"></video>
+      <p class="word" aria-hidden="true">Sable</p>
+    </div>
+    <div class="shade"></div>
+    <h1>Marbella, with the roof down.</h1>
+    <div class="lead"><p>Luxury car hire, brought to your villa, hotel or Málaga airport.</p></div>
+    <div class="spec">
+      <div><h2>The Roadster</h2><span>Two seat convertible</span></div>
+      <div><b>3.6 s</b><span>0 to 100 km/h</span></div>
+      <div><b>14 s</b><span>Roof down</span></div>
+      <div><b>2</b><span>Seats</span></div>
+      <div><b>€890</b><span>A day, from</span></div>
+    </div>
+    <div class="dim"></div>
+  </div>
+</section>
+
+<section class="track" id="light">
+  <div class="stage">
+    <div class="fit">
+      <img class="base" src="/templates/sable/assets/side.webp" alt="">
+      <img class="lit" src="/templates/sable/assets/side.webp" alt="The black convertible seen from the side as a band of light passes over its paint">
+      <i class="beam"></i>
+    </div>
+    <h2>Checked before you get the key.</h2>
+    <ol class="checks">
+      <li><b>Paint and wheels</b>Photographed with you at handover, so nobody argues about a scratch later.</li>
+      <li><b>Tyres and fluids</b>Measured the morning of your hire and written on your sheet.</li>
+      <li><b>Full and cool</b>Fuelled, cleaned and parked in the shade where you asked for it.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="track" id="fleet" aria-label="Our cars">
+  <div class="stage">
+    <article class="car" style="--size:12.4vw">
+      <div class="fit"><img src="/templates/sable/assets/side.webp" alt="Black two seat convertible, side view" loading="lazy"><p class="word" aria-hidden="true">Roadster</p></div>
+      <div class="shade"></div>
+      <div class="spec"><div><h3>The Roadster</h3><span>Open two seater</span></div><div><b>2</b><span>Seats</span></div><div><b>3.6 s</b><span>0 to 100 km/h</span></div><div><b>€890</b><span>A day, from</span></div><a class="btn" href="#book" data-car="roadster">Price the Roadster</a></div>
+    </article>
+    <article class="car" style="--size:9vw">
+      <div class="fit"><img src="/templates/sable/assets/gt.webp" alt="Midnight blue grand touring coupe, side view" loading="lazy"><p class="word" aria-hidden="true">Gran Turismo</p></div>
+      <div class="shade"></div>
+      <div class="spec"><div><h3>The Gran Turismo</h3><span>Long distance coupé</span></div><div><b>4</b><span>Seats</span></div><div><b>3.9 s</b><span>0 to 100 km/h</span></div><div><b>€720</b><span>A day, from</span></div><a class="btn" href="#book" data-car="gt">Price the Gran Turismo</a></div>
+    </article>
+    <article class="car" style="--size:13vw">
+      <div class="fit"><img src="/templates/sable/assets/suv.webp" alt="Forest green square off-roader, side view" loading="lazy"><p class="word" aria-hidden="true">Terrain</p></div>
+      <div class="shade"></div>
+      <div class="spec"><div><h3>The Terrain</h3><span>Off-roader for the whole villa</span></div><div><b>5</b><span>Seats</span></div><div><b>640 L</b><span>Boot</span></div><div><b>€540</b><span>A day, from</span></div><a class="btn" href="#book" data-car="suv">Price the Terrain</a></div>
+    </article>
+    <article class="car" style="--size:12.4vw">
+      <div class="fit"><img src="/templates/sable/assets/ev.webp" alt="Pearl white electric saloon, side view" loading="lazy"><p class="word" aria-hidden="true">Electric</p></div>
+      <div class="shade"></div>
+      <div class="spec"><div><h3>The Electric</h3><span>Quiet four door saloon</span></div><div><b>5</b><span>Seats</span></div><div><b>520 km</b><span>Range</span></div><div><b>€390</b><span>A day, from</span></div><a class="btn" href="#book" data-car="ev">Price the Electric</a></div>
+    </article>
+    <div class="picker" role="group" aria-label="Choose a car">
+      <button type="button" aria-pressed="true">Roadster</button><button type="button" aria-pressed="false">Gran Turismo</button><button type="button" aria-pressed="false">Terrain</button><button type="button" aria-pressed="false">Electric</button>
+    </div>
+  </div>
+</section>
+
+<section class="track" id="road">
+  <div class="stage">
+  <video id="drive" class="cover" muted playsinline preload="metadata" poster="/templates/sable/assets/drive-poster.webp" aria-label="The convertible on a coast road above the sea at dusk"><source src="/templates/sable/assets/drive.mp4" type="video/mp4"></video>
+    <h2>Where shall we leave it?</h2>
+    <dl>
+      <div><dt>Marbella and Puerto Banús</dt><dd>No charge</dd></div>
+      <div><dt>Estepona and Sotogrande</dt><dd>€60</dd></div>
+      <div><dt>Málaga airport, any hour</dt><dd>€90</dd></div>
+      <div><dt>Gibraltar border</dt><dd>€160</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="book" data-shot>
+  <form id="form" data-subject="Car hire price request">
+    <h2>Your price.</h2>
+    <label class="wide">Car<select name="car" id="car">
+      <option value="roadster" data-day="890" data-deposit="5000">The Roadster, €890 a day</option>
+      <option value="gt" data-day="720" data-deposit="4000">The Gran Turismo, €720 a day</option>
+      <option value="suv" data-day="540" data-deposit="3000">The Terrain, €540 a day</option>
+      <option value="ev" data-day="390" data-deposit="2000">The Electric, €390 a day</option>
+    </select></label>
+    <label>Pick up<input type="date" name="from" id="from" required></label>
+    <label>Return<input type="date" name="to" id="to" required></label>
+    <label class="wide">Deliver to<select name="place" id="place">
+      <option data-fee="0">Marbella or Puerto Banús</option>
+      <option data-fee="60">Estepona or Sotogrande</option>
+      <option data-fee="90">Málaga airport</option>
+      <option data-fee="160">Gibraltar border</option>
+    </select></label>
+    <label class="wide">Your name<input name="name" autocomplete="name" required></label>
+    <button class="btn wide">Email this request</button>
+    <p class="small wide">Opens your email app with the details filled in. Nothing is booked until we confirm in writing.</p>
+  </form>
+  <aside class="total" aria-live="polite">
+    <img id="pic" src="/templates/sable/assets/side.webp" alt="" loading="lazy">
+    <p id="days">Choose your dates</p>
+    <output id="sum" for="car from to place">€890</output>
+    <p id="deposit">One day, delivered in Marbella. Refundable deposit €5,000.</p>
+    <p class="small">Sample business and sample prices, for demonstration. Insurance with excess and 200 km a day included in the sample rate.</p>
+  </aside>
+</section>
+</main>
+<footer><span><span data-s="brand">Sable</span> is a demonstration business. Cars and pictures are AI generated.</span><span><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+34 600 000 000</span></span></footer>
+
+<script src="/templates/sable/site.config.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), car = $('#car'), from = $('#from'), to = $('#to'), place = $('#place');
+  const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  function price() {
+    to.min = from.value || from.min;
+    if (to.value && to.value < to.min) to.value = to.min;
+    const c = car.selectedOptions[0], fee = +place.selectedOptions[0].dataset.fee;
+    const days = from.value && to.value ? Math.max(1, (new Date(to.value) - new Date(from.value)) / 864e5) : 1;
+    $('#pic').src = `/templates/sable/assets/${car.value === 'roadster' ? 'side' : car.value}.webp`;
+    $('#sum').value = euro.format(days * c.dataset.day + fee);
+    $('#days').textContent = from.value && to.value ? `${days} day${days > 1 ? 's' : ''}, delivery included` : 'Choose your dates';
+    $('#deposit').textContent = `${days} day${days > 1 ? 's' : ''} at ${euro.format(c.dataset.day)}${fee ? `, plus ${euro.format(fee)} delivery` : ', delivered free'}. Refundable deposit ${euro.format(c.dataset.deposit)}.`;
+  }
+  [car, from, to, place].forEach((el) => el.addEventListener('input', price));
+  document.querySelectorAll('[data-car]').forEach((a) => a.addEventListener('click', () => { car.value = a.dataset.car; price(); }));
+
+  const picker = [...document.querySelectorAll('.picker button')], fleet = $('#fleet');
+  picker.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: fleet.offsetTop + (fleet.offsetHeight - innerHeight) * (.04 + i * .3) })));
+
+  const scrub = (v, t) => { if (v.duration && !v.seeking) { const at = t * (v.duration - .05); if (Math.abs(v.currentTime - at) > .02) v.currentTime = at; } };
+  window.STORY = {
+    open(p, el, { seg, ease }) {
+      const v = el.querySelector('#orbit');
+      v.style.opacity = v.readyState >= 2 ? seg(p, .01, .06) : 0;
+      scrub(v, seg(p, .04, .7));
+      el.style.setProperty('--g', seg(p, .04, .2));
+      el.style.setProperty('--s', ease(innerWidth < 861 ? seg(p, .18, .32) : seg(p, .36, .52)));
+      el.querySelector('.word').style.translate = `0 ${p * -4}vw`;
+      el.querySelector('.dim').style.opacity = ease(seg(p, .86, 1));
+    },
+    road(p, el, { seg }) { scrub(el.querySelector('#drive'), seg(p, 0, .96)); },
+    light(p, el, { seg, ease }) {
+      el.style.setProperty('--w', ease(seg(p, .08, .78)) * 1.1);
+      el.querySelectorAll('.checks li').forEach((li, i) => li.style.setProperty('--c', ease(seg(p, .22 + i * .2, .36 + i * .2))));
+    },
+    fleet(p, el, { seg, ease }) {
+      const cars = [...el.querySelectorAll('.car')], at = Math.round(seg(p, .04, .96) * (cars.length - 1));
+      cars.forEach((c, i) => { c.classList.toggle('in', i <= at); c.classList.toggle('on', i === at); c.inert = i !== at; });
+      picker.forEach((b, i) => b.setAttribute('aria-pressed', i === at));
+    },
+  };
+})();
+</script>
+<script src="/templates/sable/assets/story.js"></script>
+</body>
+</html>

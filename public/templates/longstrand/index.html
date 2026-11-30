@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Longstrand Vets | Veterinary surgery on the north Dublin coast</title>
+<meta name="description" content="Dogs, cats and small pets. Appointments six days a week and a vet on call through the night.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap">
+<link rel="preload" as="image" href="/templates/longstrand/assets/loop-poster.webp" fetchpriority="high">
+<style>
+/* Hallmark · theme: custom · idea: "one dog, followed from the headland through a whole life at one surgery" · vibe: "sea wind, warm fur, steady hands"
+   paper: oat and deep slate sea · accent: marigold from the evening light · faces: Zodiak, Figtree · hero: a resting dog who gets up and comes to you
+   nav: wordmark, four links, the night number · footer: a dog standing over the last line · posture: Drenched · job: book */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, cut-out edges on fur; keyed at high resolution and checked on magenta */
+:root{
+  --color-sea:oklch(0.27 0.035 236);
+  --color-sea-deep:oklch(0.18 0.03 240);
+  --color-oat:oklch(0.945 0.022 82);
+  --color-ink:oklch(0.25 0.035 240);
+  --color-foam:oklch(0.975 0.012 85);
+  --color-accent:oklch(0.79 0.14 72);
+  --color-accent-ink:oklch(0.22 0.035 240);
+  --color-moss:oklch(0.43 0.07 150);
+  --color-word:color-mix(in oklab,var(--color-accent) 62%,var(--color-oat));
+  --color-veil:color-mix(in oklab,var(--color-sea-deep) 64%,transparent);
+  --color-veil-soft:color-mix(in oklab,var(--color-sea-deep) 32%,transparent);
+  --color-glass:color-mix(in oklab,var(--color-sea-deep) 60%,transparent);
+  --color-clear:color-mix(in oklab,var(--color-sea-deep) 0%,transparent);
+  --color-rule:color-mix(in oklab,var(--color-foam) 36%,transparent);
+  --color-rule-ink:color-mix(in oklab,var(--color-ink) 28%,transparent);
+  --color-paper:color-mix(in oklab,var(--color-oat) 93%,transparent);
+  --color-opaque:var(--color-sea-deep);
+  --font-display:"Zodiak","Cambria",serif;
+  --font-body:"Figtree",system-ui,sans-serif;
+  --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;--space-4xl:144px;
+  --gutter:clamp(var(--space-md),5vw,var(--space-3xl));
+  --text-small:0.9375rem;--text-body:1.0625rem;--text-title:clamp(1.3rem,1.9vw,1.75rem);--text-section:clamp(2.8rem,6.4vw,6.4rem);--text-display:clamp(3.2rem,8vw,8rem);--text-giant:clamp(8rem,30vw,28rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-sea-deep);color:var(--color-foam);font:400 var(--text-body)/1.6 var(--font-body);font-synthesis:none;caret-color:var(--color-accent);scrollbar-color:var(--color-accent) var(--color-sea-deep)}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3,caption{font-family:var(--font-display);font-weight:700;letter-spacing:-.022em;line-height:1.02;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:var(--text-section)}
+p{max-width:46ch;text-wrap:pretty}
+.lede{font-size:var(--text-title);line-height:1.45;max-width:32ch}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-lg);border:1px solid var(--color-accent);border-radius:99px;background:var(--color-accent);color:var(--color-accent-ink);font:600 var(--text-small) var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .12s var(--ease-out)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+header{position:fixed;inset:0 0 auto;z-index:300;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-md);padding:var(--space-md) var(--gutter)}
+header.solid::before{inset:0;background:var(--color-sea-deep)}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(var(--space-xl) * -1);background:linear-gradient(var(--color-veil),var(--color-clear))}
+.wordmark{font:700 1.5rem var(--font-display);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:var(--space-xl)}
+nav a{font-size:var(--text-small);text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+header .btn{justify-self:end;min-height:44px}
+
+.track{position:relative;height:var(--len,300svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+
+/* 1. she rests, then gets up and comes over */
+#hero{--len:520svh}
+#hero video{object-position:68% 50%}
+#hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--color-veil),var(--color-clear) 42%),linear-gradient(100deg,var(--color-veil),var(--color-clear) 52%)}
+#dim{position:absolute;inset:0;background:var(--color-sea-deep);opacity:0}
+.line{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);text-shadow:0 2px 28px var(--color-veil)}
+#line1{top:18%}
+#line1 h1{font-size:var(--text-display);max-width:11ch;line-height:.98}
+#line2,#line3{bottom:var(--space-3xl)}
+#line2 h2,#line3 h2{max-width:11ch;margin-bottom:var(--space-sm)}
+#find{position:absolute;z-index:3;left:var(--gutter);bottom:var(--space-xl);width:min(100% - var(--gutter) * 2,1040px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:var(--space-lg);padding:var(--space-sm) var(--space-sm) var(--space-sm) var(--space-xl);border-radius:99px;background:var(--color-glass);border:1px solid var(--color-rule)}
+#find label{display:grid;font-size:var(--text-small)}
+#find select,#find input{height:30px;width:100%;border:0;border-radius:0;background:transparent;color:var(--color-foam);font:600 var(--text-body) var(--font-body);color-scheme:dark}
+#find option{background:var(--color-sea-deep)}
+input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.65}
+
+/* 2. the same dog, the same spot, a whole life */
+#life{--len:620svh;margin-top:-200svh;z-index:2}
+.motion #life .stage{opacity:var(--in,0)}
+.age{position:absolute;inset:0;mask-image:radial-gradient(circle at 66% 42%,var(--color-opaque) calc(var(--open,140%) - 24%),transparent var(--open,140%))}
+.age:first-child{mask-image:none}
+.age img{object-position:66% 30%;transform:scale(calc(1.1 - var(--z,0) * .1));transform-origin:66% 40%}
+#life .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--color-veil) 14%,var(--color-veil-soft) 36%,var(--color-clear) 55%),linear-gradient(0deg,var(--color-veil),var(--color-clear) 38%)}
+.stagecopy{position:absolute;z-index:2;left:var(--gutter);top:50%;translate:0 -50%;width:min(30rem,calc(100% - var(--gutter) * 2));list-style:none}
+.stagecopy li{text-shadow:0 2px 24px var(--color-sea-deep)}
+.stagecopy h3{font-size:var(--text-display);color:var(--color-accent);white-space:nowrap}
+.stagecopy .lede{margin:var(--space-sm) 0 var(--space-lg)}
+.stagecopy dl div{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-xs) 0;border-top:1px solid var(--color-rule)}
+.stagecopy dd{font-weight:600;white-space:nowrap}
+.motion .stagecopy li{position:absolute;left:0;right:0;top:50%;translate:0 -50%;opacity:var(--say,0);transform:translateY(calc((1 - var(--say,0)) * 40px))}
+#lifehead{position:absolute;z-index:2;left:var(--gutter);top:var(--space-4xl);font-size:var(--text-title);text-shadow:0 2px 20px var(--color-sea-deep)}
+#years{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);bottom:var(--space-xl);height:6px;border-radius:99px;background:var(--color-rule)}
+#years i{position:absolute;inset:0;border-radius:99px;background:var(--color-accent);transform-origin:0 50%;transform:scaleX(var(--t,0))}
+
+/* 3. whoever you are bringing: each one photographed in the surgery */
+#patients{--len:520svh;z-index:3;margin-top:-20svh}
+#patients .stage{mask-image:linear-gradient(transparent,var(--color-opaque) var(--edge,0%))}
+.beast{position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(105deg,var(--color-opaque) calc(var(--open,150%) - 30%),transparent var(--open,150%))}
+.beast:first-of-type{mask-image:none}
+.beast img{object-position:70% 50%;transform:scale(calc(1.14 - var(--z,0) * .14));transform-origin:70% 55%}
+.beast::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--color-veil) 12%,var(--color-veil-soft) 38%,var(--color-clear) 60%),linear-gradient(0deg,var(--color-veil),var(--color-clear) 40%)}
+.care{position:absolute;z-index:1;left:var(--gutter);bottom:var(--space-2xl);width:min(30rem,calc(100% - var(--gutter) * 2));text-shadow:0 2px 24px var(--color-sea-deep)}
+.motion .care{opacity:var(--say,0);transform:translateY(calc((1 - var(--say,0)) * 40px))}
+.care h3{font-size:var(--text-display);margin-bottom:var(--space-sm)}
+.care dl{margin-top:var(--space-lg)}
+.care dl div{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-sm) 0;border-top:1px solid var(--color-rule)}
+.care dd{font:700 var(--text-title)/1.2 var(--font-display);white-space:nowrap}
+#who{position:absolute;z-index:4;left:var(--gutter);top:var(--space-3xl);display:flex;gap:var(--space-2xs);padding:var(--space-2xs);border-radius:99px;border:1px solid var(--color-rule);background:var(--color-glass)}
+#who button{min-height:44px;padding:0 var(--space-lg);border:0;border-radius:99px;background:transparent;color:var(--color-foam);font:600 var(--text-small) var(--font-body);cursor:pointer}
+#who button[aria-pressed=true]{background:var(--color-foam);color:var(--color-ink)}
+
+/* 4. in the room */
+#room{--len:340svh;z-index:4;margin-top:-30svh}
+#room .stage{mask-image:linear-gradient(transparent,var(--color-opaque) var(--edge,0%))}
+#room img{object-position:60% 50%;transform:scale(calc(1.5 - var(--z,0) * .46));transform-origin:70% 62%}
+#room .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--color-veil),var(--color-clear) 58%),linear-gradient(0deg,var(--color-veil),var(--color-clear) 46%)}
+#room h2{position:absolute;z-index:1;left:var(--gutter);top:20%;max-width:9ch;text-shadow:0 2px 28px var(--color-veil)}
+#room ul{position:absolute;z-index:1;left:var(--gutter);bottom:var(--space-2xl);width:min(34rem,calc(100% - var(--gutter) * 2));list-style:none}
+#room li{padding:var(--space-sm) 0;border-top:1px solid var(--color-rule);font-size:var(--text-title);text-shadow:0 2px 20px var(--color-sea-deep)}
+.motion #room li{opacity:var(--say,0);transform:translateX(calc((1 - var(--say,0)) * -40px))}
+
+/* 5. the light is on: the night scene opens out from the doorway */
+#night{--len:380svh;z-index:4}
+#night .stage{background:var(--color-sea-deep)}
+#night img{object-position:22% 50%;mask-image:radial-gradient(circle at var(--door-x,14%) 58%,var(--color-opaque) var(--lamp,150%),transparent calc(var(--lamp,150%) + 14%));transform:scale(calc(1.14 - var(--z,1) * .14));transform-origin:20% 60%}
+#night .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--color-veil),var(--color-clear) 55%);pointer-events:none}
+#night .copy{position:absolute;z-index:1;right:var(--gutter);top:50%;translate:0 -50%;text-align:right;text-shadow:0 2px 28px var(--color-sea-deep);display:grid;grid-template-columns:minmax(0,1fr);justify-items:end;gap:var(--space-lg);width:min(34rem,calc(100% - var(--gutter) * 2))}
+.motion #night .copy{opacity:var(--say,0);transform:translateY(calc((1 - var(--say,0)) * 40px))}
+#night h2{font-size:clamp(2.6rem,4.6vw,4.6rem)}
+#night .number{font:700 clamp(2.2rem,3.8vw,3.8rem)/1 var(--font-display);color:var(--color-accent);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 6. fees, hours and booking drift over the walk home */
+.visit{position:relative;z-index:5}
+.backdrop{position:sticky;top:0;height:100svh;overflow:hidden}
+.backdrop img{object-position:74% 50%;transform:scale(calc(1.16 - var(--z,0) * .16));transform-origin:76% 70%}
+.backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--color-sea-deep) 2%,var(--color-clear) 36%)}
+.visit::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:30svh;background:linear-gradient(var(--color-sea-deep),var(--color-clear))}
+.book{position:relative;z-index:2;margin-top:-72svh;padding:0 var(--gutter);display:grid;gap:var(--space-xl);width:min(46rem,100%)}
+.sheet{background:var(--color-paper);color:var(--color-ink);border-radius:28px;padding:var(--space-xl);backdrop-filter:blur(14px)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:clamp(2.2rem,4vw,3.6rem);padding-bottom:var(--space-md)}
+th,td{padding:var(--space-sm) 0;border-bottom:1px solid var(--color-rule-ink);text-align:left;font-weight:400;vertical-align:baseline}
+td{text-align:right;font:700 var(--text-title) var(--font-display)}
+.hours{margin-top:var(--space-lg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md)}
+.hours dt{font-size:var(--text-small)}
+.hours dd{font:700 var(--text-title) var(--font-display)}
+.small{font-size:var(--text-small);margin-top:var(--space-md)}
+#form{display:grid;gap:var(--space-md);align-content:start}
+#form h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+#form label{display:grid;gap:var(--space-2xs);font-size:var(--text-small);font-weight:600}
+#form input,#form select{height:52px;width:100%;border:0;border-bottom:1px solid var(--color-ink);border-radius:0;padding:0;background:transparent;color:var(--color-ink);font:700 var(--text-title) var(--font-display)}
+#form input:user-invalid{border-bottom-width:3px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg)}
+.bye{position:relative;z-index:2;min-height:100svh;display:grid;align-content:end;justify-items:start;gap:var(--space-lg);padding:0 var(--gutter) var(--space-2xl);text-shadow:0 2px 28px var(--color-sea-deep)}
+.bye h2{max-width:9ch}
+footer{position:relative;z-index:5;background:var(--color-sea-deep);color:var(--color-foam);padding:var(--space-lg) var(--gutter) var(--space-xl);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-md);font-size:var(--text-small)}
+#pause{position:fixed;z-index:310;right:var(--space-md);top:var(--space-3xl);min-height:44px;padding:0 var(--space-md);border-radius:99px;border:1px solid var(--color-rule);background:var(--color-glass);color:var(--color-foam);font:400 var(--text-small) var(--font-body);cursor:pointer}
+#pause[hidden]{display:none}
+
+@media (max-width:860px){
+  header{grid-template-columns:1fr auto}
+  nav{display:none}
+  #hero video{object-position:74% 50%}
+  #line1{top:19%}
+  #line2,#line3{bottom:var(--space-2xl)}
+  #find{grid-template-columns:minmax(0,1fr) auto;padding-left:var(--space-lg);gap:var(--space-sm)}
+  #find label:nth-of-type(n+2){display:none}
+  .age img{object-position:62% 30%}
+  #life .shade{background:linear-gradient(0deg,var(--color-sea-deep) 10%,var(--color-veil) 44%,var(--color-clear) 68%)}
+  .stagecopy,.motion .stagecopy li{top:auto;bottom:0;translate:none}
+  .stagecopy{bottom:var(--space-2xl)}
+  .stagecopy .lede{font-size:1.1rem;margin-bottom:var(--space-sm)}
+  #lifehead{display:none}
+  #who{top:76px;right:var(--gutter);justify-content:space-between}
+  #who button{padding:0 var(--space-md);flex:1}
+  .beast img{object-position:72% 50%}
+  .beast.cat img{object-position:76% 50%}
+  .beast.rabbit img{object-position:68% 50%}
+  .beast::after{background:linear-gradient(0deg,var(--color-sea-deep) 6%,var(--color-veil) 36%,var(--color-clear) 62%)}
+  .care{bottom:var(--space-lg)}
+  .care p{display:none}
+  .care h3{font-size:3rem}
+  .care dl{margin-top:0}
+  .care dd{font-size:1.15rem}
+  #room img{top:22%;height:52%;object-position:58% 50%;mask-image:linear-gradient(transparent,var(--color-opaque) 14% 80%,transparent)}
+  #room .stage::after{display:none}
+  #room h2{top:12%}
+  #room li{font-size:1.1rem}
+  #night img{object-position:12% 50%;--door-x:40%}
+  #night .stage::after{background:linear-gradient(0deg,var(--color-sea-deep) 6%,var(--color-clear) 55%)}
+  #night .copy{top:auto;bottom:var(--space-2xl);translate:none;left:var(--gutter);justify-items:start;text-align:left;gap:var(--space-sm)}
+  .book{margin-top:-40svh}
+  .sheet{padding:var(--space-lg)}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .hours{grid-template-columns:minmax(0,1fr);gap:var(--space-xs)}
+  .backdrop img{object-position:76% 50%}
+  .bye h2{font-size:3rem}
+}
+/* Still layout: reduced motion, or no script. */
+html:not(.motion) .track{height:auto;margin-top:0}
+html:not(.motion) #life,html:not(.motion) #patients,html:not(.motion) #room{margin-top:0}
+html:not(.motion) .stage{position:relative;height:auto;min-height:100svh;opacity:1}
+html:not(.motion) #come,html:not(.motion) #pause,html:not(.motion) #who,html:not(.motion) #years{display:none}
+html:not(.motion) #hero video,html:not(.motion) #hero .shade{height:100svh}
+html:not(.motion) #line1{top:16svh}
+html:not(.motion) #find{bottom:auto;top:calc(100svh - var(--space-4xl))}
+html:not(.motion) #line2,html:not(.motion) #line3{position:relative;bottom:auto;padding:var(--space-2xl) 0;margin:0 var(--gutter)}
+html:not(.motion) #line2{margin-top:100svh}
+html:not(.motion) #life .shade{display:none}
+html:not(.motion) .age{position:relative;height:80svh;mask-image:none}
+html:not(.motion) .stagecopy,html:not(.motion) #lifehead{position:relative;top:auto;bottom:auto;translate:none;margin:var(--space-xl) var(--gutter)}
+html:not(.motion) .stagecopy li{padding:var(--space-lg) 0}
+html:not(.motion) .beast{position:relative;height:100svh;mask-image:none}
+html:not(.motion) #patients .stage{mask-image:none}
+html:not(.motion) header{position:absolute}
+html:not(.motion) .age+.age{margin-top:var(--space-2xs)}
+html:not(.motion) #life .stage{display:flex;flex-direction:column}
+html:not(.motion) #lifehead{order:-2}
+html:not(.motion) .stagecopy{order:-1}
+html:not(.motion) .age{flex:none}
+html:not(.motion) #room .stage{height:100svh;mask-image:none}
+html:not(.motion) #night .stage{height:100svh}
+html:not(.motion) #night img{mask-image:none}
+html:not(.motion) #room img{mask-image:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover,.btn:active{transform:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#hero" data-s="brand">Longstrand Vets</a>
+  <nav aria-label="Main"><a href="#lifetime">Care by age</a><a href="#patients">Your pet</a><a href="#night">Out of hours</a><a href="#book">Fees</a></nav>
+  <a class="btn" href="#book">Book a visit</a>
+</header>
+
+<main>
+<section class="track" id="hero">
+  <div class="stage">
+    <video id="loop" class="cover" muted loop playsinline autoplay preload="auto" poster="/templates/longstrand/assets/loop-poster.webp" aria-label="A golden retriever resting in long grass above the sea at sunset"><source src="/templates/longstrand/assets/loop.mp4" type="video/mp4"></video>
+    <video id="come" class="cover" muted playsinline preload="auto" poster="/templates/longstrand/assets/hero.webp" aria-hidden="true" style="opacity:0"><source src="/templates/longstrand/assets/come.mp4" type="video/mp4"></video>
+    <div class="shade"></div>
+    <div id="dim"></div>
+    <div class="line" id="line1"><h1>They can’t tell you where it hurts.</h1></div>
+    <div class="line" id="line2"><h2>So we learn how they say it.</h2><p class="lede">A slower walk. A skipped breakfast. You notice, and we take it seriously.</p></div>
+    <div class="line" id="line3"><h2>Come on in.</h2><p class="lede">Dogs, cats and small pets, six days a week on the north Dublin coast.</p></div>
+    <form id="find" aria-label="Book a visit">
+      <label>Who is coming<select name="pet"><option>Dog</option><option>Cat</option><option>Rabbit or small pet</option></select></label>
+      <label>What for<select name="why"><option>Something is wrong</option><option>Vaccines</option><option>Yearly check</option><option>Teeth</option></select></label>
+      <label>Day<input type="date" name="date"></label>
+      <button class="btn">Book a visit</button>
+    </form>
+  </div>
+</section>
+
+<section class="track" id="life" aria-label="Care at every age">
+  <span id="lifetime" style="position:absolute;top:210svh"></span>
+  <div class="stage">
+    <div class="age"><img class="cover" src="/templates/longstrand/assets/puppy.webp" alt="The retriever as an eight week old puppy sitting in the same meadow" loading="lazy"></div>
+    <div class="age"><img class="cover" src="/templates/longstrand/assets/adult.webp" alt="The same dog at four years old" loading="lazy"></div>
+    <div class="age"><img class="cover" src="/templates/longstrand/assets/senior.webp" alt="The same dog at twelve with a grey muzzle" loading="lazy"></div>
+    <div class="shade"></div>
+    <h2 id="lifehead">One dog, one file, a whole life.</h2>
+    <ol class="stagecopy">
+      <li><h3>8 weeks</h3><p class="lede">First visit. Weighed, checked nose to tail, and sent home with a biscuit.</p><dl><div><dt>Puppy vaccine course</dt><dd>€110</dd></div><div><dt>Microchip and registration</dt><dd>€40</dd></div></dl></li>
+      <li><h3>4 years</h3><p class="lede">The busy years. Teeth, weight, ticks from the dunes, the odd swallowed sock.</p><dl><div><dt>Yearly check and booster</dt><dd>€75</dd></div><div><dt>Dental clean under anaesthetic</dt><dd>from €280</dd></div></dl></li>
+      <li><h3>12 years</h3><p class="lede">Slower mornings. We watch joints, kidneys and heart, and talk plainly with you.</p><dl><div><dt>Senior check with bloods</dt><dd>€140</dd></div><div><dt>Arthritis review</dt><dd>€55</dd></div></dl></li>
+    </ol>
+    <div id="years" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="track" id="patients" aria-label="Care by animal">
+  <div class="stage">
+    <div id="who" role="group" aria-label="Choose your pet"><button type="button" aria-pressed="true">Dog</button><button type="button" aria-pressed="false">Cat</button><button type="button" aria-pressed="false">Rabbit</button></div>
+    <article class="beast dog">
+      <img class="cover" src="/templates/longstrand/assets/petdog.webp" alt="The retriever lying on a green blanket in the surgery while the vet strokes its ear" loading="lazy">
+      <div class="care"><h3>Dogs</h3><p>We examine on the floor when the table frightens them.</p><dl><div><dt>Consultation</dt><dd>€55</dd></div><div><dt>Neutering</dt><dd>from €240</dd></div><div><dt>Flea, tick and worm plan, monthly</dt><dd>€18</dd></div></dl></div>
+    </article>
+    <article class="beast cat">
+      <img class="cover" src="/templates/longstrand/assets/petcat.webp" alt="A grey and white cat resting on a blanket on the surgery windowsill" loading="lazy">
+      <div class="care"><h3>Cats</h3><p>A separate waiting room, away from anything that barks.</p><dl><div><dt>Consultation</dt><dd>€55</dd></div><div><dt>Neutering</dt><dd>from €95</dd></div><div><dt>Kitten vaccine course</dt><dd>€105</dd></div></dl></div>
+    </article>
+    <article class="beast rabbit">
+      <img class="cover" src="/templates/longstrand/assets/petrabbit.webp" alt="A lop eared rabbit held in a towel in the vet’s arms" loading="lazy">
+      <div class="care"><h3>Rabbits</h3><p>Quiet handling, and a close look at teeth and diet.</p><dl><div><dt>Consultation</dt><dd>€45</dd></div><div><dt>Vaccination, yearly</dt><dd>€60</dd></div><div><dt>Dental trim</dt><dd>from €70</dd></div></dl></div>
+    </article>
+  </div>
+</section>
+
+<section class="track" id="room" aria-label="In the surgery">
+  <div class="stage">
+    <img class="cover" src="/templates/longstrand/assets/exam.webp" alt="A vet in green scrubs kneeling on a wooden floor listening to the retriever’s chest" loading="lazy">
+    <h2>We get down to their level.</h2>
+    <ul><li>X-ray and ultrasound in the building</li><li>Blood results while you wait</li><li>A written estimate before any operation</li><li>You can stay until they are sleepy</li></ul>
+  </div>
+</section>
+
+<section class="track" id="night" aria-label="Out of hours care">
+  <div class="stage">
+    <img class="cover" src="/templates/longstrand/assets/night.webp" alt="The stone surgery at night with its door open and the window lit" loading="lazy">
+    <div class="copy"><h2>3 a.m. and something is wrong?</h2><p class="lede">Ring. A vet answers, tells you what to do now, and meets you here if it cannot wait.</p><a class="number" data-s="phone" data-href="tel:" href="tel:+35310000000">+353 1 000 0000</a></div>
+  </div>
+</section>
+
+<div class="visit">
+  <div class="backdrop"><img class="cover" src="/templates/longstrand/assets/walk.webp" alt="An owner and the retriever walking along the headland toward the sea at golden hour" loading="lazy"></div>
+  <section class="book" id="book">
+    <div class="sheet">
+      <table>
+        <caption>What it costs</caption>
+        <tbody>
+          <tr><th scope="row">Consultation</th><td>€55</td></tr>
+          <tr><th scope="row">Follow-up within a week</th><td>€35</td></tr>
+          <tr><th scope="row">Nurse clinic, weight or nails</th><td>€20</td></tr>
+          <tr><th scope="row">Night call-out</th><td>€160</td></tr>
+        </tbody>
+      </table>
+      <dl class="hours"><div><dt>Monday to Friday</dt><dd>8.30 to 19.00</dd></div><div><dt>Saturday</dt><dd>9.00 to 13.00</dd></div><div><dt>Nights and Sundays</dt><dd>Vet on call</dd></div></dl>
+      <p class="small">Sample practice and sample fees, for demonstration.</p>
+    </div>
+    <form id="form" class="sheet">
+      <h2>Book a visit</h2>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <div class="pair"><label>Pet’s name<input name="petname" required></label><label>Who is coming<select name="pet"><option>Dog</option><option>Cat</option><option>Rabbit or small pet</option></select></label></div>
+      <div class="pair"><label>What for<select name="why"><option>Something is wrong</option><option>Vaccines</option><option>Yearly check</option><option>Teeth</option></select></label><label>Day<input name="date" type="date" required></label></div>
+      <button class="btn">Write the email</button>
+      <p class="small">Opens your email app with the details filled in. If your pet is unwell now, please ring instead.</p>
+    </form>
+  </section>
+  <div class="bye">
+    <h2>See you both soon.</h2><a class="btn" href="#book">Book a visit</a>
+  </div>
+</div>
+</main>
+<footer><span><span data-s="brand">Longstrand Vets</span> is a demonstration practice. Pictures and film are AI generated.</span><span><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+353 1 000 0000</span></span></footer>
+<button id="pause" type="button">Pause films</button>
+
+<script src="/templates/longstrand/site.config.js"></script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = (t) => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+  const between = (p, a, b, c, d) => ease(seg(p, a, b)) * (1 - ease(seg(p, c, d)));
+  const motion = document.documentElement.classList.contains('motion');
+
+  /* ---------- settings and the two forms ---------- */
+  $$('[data-s]').forEach((el) => { const v = window.SITE?.[el.dataset.s]; if (!v) return; el.textContent = v; if (el.dataset.href) el.href = el.dataset.href + (el.dataset.href === 'tel:' ? v.replace(/[^+\d]/g, '') : v); });
+  $$('input[type=date]').forEach((d) => (d.min = new Date().toLocaleDateString('en-CA'))); // no visits in the past
+  const form = $('#form');
+  $('#find').addEventListener('submit', (e) => {
+    e.preventDefault();
+    for (const [k, v] of new FormData(e.target)) form.elements[k].value = v;
+    $('#book').scrollIntoView(); form.elements.name.focus({ preventScroll: true });
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const body = `Hello, my name is ${f.get('name')}. I would like to bring ${f.get('petname')} (${f.get('pet').toLowerCase()}) on ${f.get('date')}. Reason: ${f.get('why').toLowerCase()}.`;
+    location.href = `mailto:${window.SITE?.email || 'hello@example.com'}?subject=${encodeURIComponent('Appointment request')}&body=${encodeURIComponent(body)}`;
+  });
+  if (!motion) { const v = $('#loop'); v.autoplay = false; v.pause(); return; } // reduced motion: the still frame
+
+  /* ---------- films ---------- */
+  const loop = $('#loop'), come = $('#come'), pause = $('#pause'), find = $('#find'), lines = $$('.line');
+  let paused = false, seen = true;
+  const sync = () => { const want = !paused && seen && +(loop.dataset.show ?? 1) > .02; if (want && loop.paused) loop.play().catch(() => {}); else if (!want && !loop.paused) loop.pause(); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(loop);
+  pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Play films' : 'Pause films'; sync(); });
+
+  const say = (el, v) => { el.style.opacity = v; el.style.transform = `translateY(${(1 - v) * 44}px)`; el.inert = v < .05; };
+  const ages = $$('.age'), copy = $$('.stagecopy li'), years = $('#years'), beasts = $$('.beast'), tabs = $$('#who button');
+  const patients = $('#patients');
+  // a tab scrolls to the point where that animal stands centre stage
+  tabs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: patients.getBoundingClientRect().top + scrollY + (patients.offsetHeight - innerHeight) * (.1 + i * .39) })));
+
+  const render = {
+    hero(p) {
+      // both films start on the same frame, so the walk simply takes over from the resting loop
+      const ready = come.readyState >= 2;
+      come.style.opacity = ready ? seg(p, .02, .08) : 0;
+      loop.dataset.show = ready ? 1 - seg(p, .08, .09) : 1; sync();
+      if (come.duration && !come.seeking) { const t = seg(p, .05, .68) * Math.min(4.1, come.duration - .05); if (Math.abs(come.currentTime - t) > .02) come.currentTime = t; } // 4.1 s: the whole face is still in frame
+      if (innerWidth <= 860) loop.style.objectPosition = come.style.objectPosition = `${mix(74, 52, seg(p, .05, .6))}% 50%`;
+      say(lines[0], 1 - ease(seg(p, .04, .17))); lines[0].style.transform = `translateY(${-seg(p, .04, .2) * 120}px)`;
+      say(lines[1], between(p, .2, .29, .42, .5));
+      say(lines[2], between(p, .54, .62, .75, .8));
+      $('#dim').style.opacity = .66 * ease(seg(p, .72, .84)); // dusk, so the puppy never lies bright over the grown face
+      const gone = seg(p, .02, .1); find.style.opacity = 1 - gone; find.style.transform = `translateY(${gone * 40}px)`; find.inert = gone > .5;
+    },
+    life(p, el) {
+      el.querySelector('.stage').style.setProperty('--in', ease(seg(p, .02, .17)));
+      const f = seg(p, .2, .95) * 2; // 0 puppy, 1 grown, 2 old
+      ages.forEach((a, i) => { a.style.setProperty('--open', `${i ? ease(seg(f - i, -.62, -.05)) * 150 : 150}%`); a.style.setProperty('--z', seg(f - i, -.7, .8)); });
+      copy.forEach((c, i) => c.style.setProperty('--say', p < .1 ? 0 : between(f - i, i ? -.34 : -9, i ? -.1 : -8, i < 2 ? .38 : 9, i < 2 ? .62 : 10) * seg(p, .1, .18)));
+      years.style.setProperty('--t', mix(.04, 1, f / 2));
+    },
+    patients(p, el) {
+      el.querySelector('.stage').style.setProperty('--edge', `${(1 - seg(p, 0, .1)) * 55}%`);
+      const f = clamp((p - .1) / .39, 0, 2);
+      beasts.forEach((b, i) => {
+        const d = f - i;
+        b.style.setProperty('--open', `${i ? ease(seg(d, -.72, -.18)) * 150 : 150}%`);
+        b.style.setProperty('--z', seg(d, -.7, .8));
+        b.style.setProperty('--say', i === 0 ? 1 - ease(seg(d, .26, .44)) : i === 2 ? ease(seg(d, -.3, -.08)) : between(d, -.3, -.08, .26, .44));
+        b.inert = Math.abs(d) > .5;
+      });
+      const now = Math.round(f); tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === now));
+    },
+    room(p, el) {
+      el.querySelector('.stage').style.setProperty('--edge', `${(1 - seg(p, 0, .14)) * 55}%`);
+      el.style.setProperty('--z', ease(seg(p, 0, .8)));
+      $$('li', el).forEach((li, i) => li.style.setProperty('--say', ease(seg(p, .24 + i * .13, .34 + i * .13))));
+    },
+    night(p, el) {
+      // a small pool of light at the door grows until the whole street is there
+      el.style.setProperty('--z', seg(p, 0, 1));
+      $('img', el).style.setProperty('--lamp', `${mix(34, 150, ease(seg(p, 0, .62)))}%`);
+      el.style.setProperty('--say', ease(seg(p, .42, .62)));
+    },
+  };
+
+  const tracks = $$('.track').map((el) => ({ el, p: null, drawn: null }));
+  const walk = $('.visit');
+  let last = performance.now(), size = '';
+  requestAnimationFrame(function frame(now) {
+    const k = 1 - Math.exp(-(now - last) / 110); last = now;
+    const resized = size !== (size = `${innerWidth}x${innerHeight}`);
+    for (const s of tracks) {
+      const r = s.el.getBoundingClientRect(), on = r.bottom > 0 && r.top < innerHeight;
+      const goal = clamp(-r.top / Math.max(1, r.height - innerHeight));
+      s.p = !on || s.p === null || Math.abs(goal - s.p) < .0004 ? goal : mix(s.p, goal, k);
+      if (resized || s.p !== s.drawn || (on && s.el.id === 'hero')) { render[s.el.id](s.p, s.el); s.drawn = s.p; }
+    }
+    const w = walk.getBoundingClientRect(); if (w.top < innerHeight && w.bottom > 0) walk.style.setProperty('--z', clamp((innerHeight - w.top) / w.height));
+    $('header').classList.toggle('solid', $$('.sheet').some((el) => { const r = el.getBoundingClientRect(); return r.top < 90 && r.bottom > 20; }));
+    pause.hidden = !seen;
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>

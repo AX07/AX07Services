@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tidewell Physiotherapy | Clontarf, Dublin</title>
+<meta name="description" content="Hands-on physiotherapy and a written plan back to running, lifting or sleeping through the night.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@300,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+/* Hallmark · theme: custom · idea: "a body measured on solid colour; each part of it changes the colour of the page" · nav: wordmark, three words, progress hairline · footer: colour field with week picker · posture: Drenched · job: book */
+:root{
+  --color-run:#d4461d;--color-knee:#14438e;--color-back:#195e49;--color-shoulder:#523d83;--color-finish:#f2a41f;
+  --color-ink:oklch(0.17 0.02 260);--color-white:oklch(0.985 0.004 90);--color-hair:oklch(0.985 0.004 90 / .55);--color-hair-ink:oklch(0.17 0.02 260 / .35);--color-shade:oklch(0.17 0.02 260 / .5);--color-clear:oklch(0.17 0.02 260 / 0);
+  --font-display:"General Sans","Helvetica Neue",sans-serif;--font-body:"Instrument Sans",system-ui,sans-serif;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;
+  --gutter:clamp(16px,4vw,64px);--text-small:0.875rem;--text-body:1.0625rem;--text-title:clamp(1.25rem,1.8vw,1.7rem);--text-section:clamp(2.8rem,6vw,6rem);--text-display:clamp(3.4rem,8.4vw,9rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-run);color:var(--color-white);font:400 var(--text-body)/1.55 var(--font-body);font-synthesis:none}
+::selection{background:var(--color-white);color:var(--color-ink)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3{font-family:var(--font-display);font-weight:300;letter-spacing:-.03em;line-height:.98;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:var(--text-section)}
+p{max-width:42ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--color-white);outline-offset:3px;box-shadow:0 0 0 6px var(--color-ink)}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pill{display:inline-grid;place-items:center;min-height:48px;padding:0 var(--space-lg);border:1px solid currentColor;border-radius:99px;font:600 var(--text-small) var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;background:transparent;color:inherit;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
+.pill:hover{background:var(--color-white);color:var(--color-ink)}
+
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);padding:var(--space-md) var(--gutter);text-shadow:0 1px 14px var(--color-shade)}
+header.day{color:var(--color-ink);text-shadow:none}
+header.band{background:var(--color-finish)}
+header.day::before{background:var(--color-ink)}
+header::before{content:"";position:absolute;left:var(--gutter);top:0;height:3px;width:calc((100% - var(--gutter) * 2) * var(--all,0));background:var(--color-white)}
+.wordmark{font:500 1.35rem var(--font-display);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:var(--space-xl)}
+nav a{font-size:var(--text-small);text-decoration:none;white-space:nowrap;min-height:44px;display:grid;align-items:center}
+nav a:hover{text-decoration:underline}
+
+.stage{position:relative;height:100svh;overflow:hidden}
+.motion .track{position:relative;height:var(--len,300svh)}
+.motion .stage{position:sticky;top:0}
+/* the picture box covers the screen and keeps its shape, so rings and body points stay on the body */
+.fit{position:absolute;left:50%;top:50%;width:max(100%,177.78svh);aspect-ratio:16/9;translate:-50% -50%}
+.rings{position:absolute;left:var(--x);top:var(--y);width:34%;aspect-ratio:1;translate:-50% -50%;fill:none;stroke:var(--color-hair);pointer-events:none;scale:var(--r,1)}
+.rings *{vector-effect:non-scaling-stroke}
+.rings .a{transform-origin:200px 200px;rotate:calc(var(--turn,0) * 1deg)}
+.rings .b{transform-origin:200px 200px;rotate:calc(var(--turn,0) * -1.6deg)}
+.motion .rings .a circle,.motion .rings .a line{animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4}}
+.rings text{fill:var(--color-white);stroke:none;font:400 11px var(--font-body)}
+
+/* 1. the runner, measured */
+#open{--len:260svh}
+#open h1{position:absolute;z-index:2;left:var(--gutter);top:22svh;font-size:var(--text-display);max-width:8ch;opacity:calc(1 - var(--g,0) * 1.8);translate:0 calc(var(--g,0) * -70px)}
+.lead{position:absolute;z-index:2;left:var(--gutter);bottom:var(--space-2xl);display:grid;gap:var(--space-md);justify-items:start;opacity:calc(1 - var(--g,0) * 1.8)}
+.lead p{font-size:var(--text-title)}
+.spot{position:absolute;z-index:3;left:var(--x);top:var(--y);translate:-22px -22px;display:flex;align-items:center;gap:var(--space-xs);min-height:44px;text-decoration:none;font:600 var(--text-small) var(--font-body);text-shadow:0 1px 10px var(--color-ink)}
+.spot i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--color-white);background:var(--color-shade)}
+.spot i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--color-white)}
+.spot:hover i{background:var(--color-white)}
+.spot:hover i::after{background:var(--color-ink)}
+.mid{position:absolute;z-index:2;left:var(--gutter);top:34svh;font-size:var(--text-section);max-width:9ch;opacity:var(--m,0);translate:calc((1 - var(--m,0)) * -60px) 0}
+html:not(.motion) .mid{display:none}
+.next{position:absolute;inset:0;z-index:4;background:var(--color-knee) url(/templates/tidewell/assets/knee.webp) 50% 50%/cover;clip-path:circle(calc(var(--n,0) * 150%) at 62% 62%);pointer-events:none}
+html:not(.motion) .next,html:not(.motion) #push{display:none}
+
+/* 2. three parts of the body, three colours */
+#body{--len:520svh}
+.part{position:relative;height:100svh;overflow:hidden;background:var(--tone)}
+.motion .part{position:absolute;inset:0;height:auto;clip-path:circle(calc(var(--o,0) * 150%) at var(--cx) var(--cy))}
+.motion .part:first-child{clip-path:none}
+.part .fit img{width:100%;height:100%;object-fit:cover;scale:calc(1.1 - var(--z,0) * .1)}
+.part::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tone),transparent 52%)}
+.info{position:absolute;z-index:2;left:var(--gutter);top:50%;translate:0 -50%;display:grid;gap:var(--space-lg);justify-items:start;max-width:min(32rem,48vw)}
+.info ul{list-style:none;width:100%}
+.info li{padding:var(--space-sm) 0;border-top:1px solid var(--color-hair);font-size:var(--text-title)}
+.measure{font:300 var(--text-display)/1 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.measure small{display:block;font:400 var(--text-small) var(--font-body);letter-spacing:0;margin-top:var(--space-2xs)}
+.motion .info{opacity:var(--t,0);translate:0 calc(-50% + (1 - var(--t,0)) * 50px)}
+
+/* 3. ten weeks, run sideways */
+#weeks{background:var(--color-finish);color:var(--color-ink)}
+#weeks h2{padding:var(--space-3xl) var(--gutter) var(--space-lg)}
+.road{list-style:none;display:grid;gap:var(--space-xl);padding:var(--space-lg) var(--gutter) var(--space-3xl)}
+.road b{display:block;font:300 clamp(6rem,22vw,20rem)/.85 var(--font-display);letter-spacing:-.06em}
+.road p{font-size:var(--text-title);margin-top:var(--space-md);max-width:28ch}
+.motion #weeks{--len:480svh}
+.motion #weeks h2{position:absolute;left:0;top:0}
+.motion .road{position:absolute;left:0;bottom:var(--space-3xl);display:flex;gap:0;padding:0 var(--gutter);width:max-content;translate:calc(var(--x,0) * -1px) 0}
+.motion .road li{width:44vw;border-top:2px solid var(--color-ink);padding-top:var(--space-lg);position:relative}
+.motion .road li::before{content:"";position:absolute;left:0;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--color-ink)}
+.km{display:none}
+.motion .km{display:block;position:absolute;right:var(--gutter);top:var(--space-3xl);font:300 var(--text-section) var(--font-display);font-variant-numeric:tabular-nums}
+
+/* 4. the finish, then the week */
+#finish{--len:240svh;background:var(--color-finish);color:var(--color-ink)}
+#finish h2{position:absolute;z-index:2;left:var(--gutter);top:24svh;font-size:var(--text-display);max-width:7ch}
+.motion #finish h2{opacity:var(--t,0);translate:calc((1 - var(--t,0)) * -60px) 0}
+
+#book{background:var(--color-finish);color:var(--color-ink);padding:var(--space-3xl) var(--gutter);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-3xl)}
+#form{display:grid;gap:var(--space-xl)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-xs)}
+.week div{display:grid;gap:var(--space-xs);align-content:start}
+.week strong{font:500 var(--text-body) var(--font-display)}
+.week button{min-height:48px;border:1px solid var(--color-hair-ink);border-radius:99px;background:transparent;color:inherit;font:400 var(--text-small) var(--font-body);cursor:pointer;font-variant-numeric:tabular-nums}
+.week button:hover{border-color:var(--color-ink)}
+.week button[aria-pressed="true"]{background:var(--color-ink);color:var(--color-white);border-color:var(--color-ink)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg)}
+#form label{display:grid;gap:var(--space-2xs);font:600 var(--text-small) var(--font-body)}
+#form input,#form select{height:52px;width:100%;border:0;border-bottom:1px solid var(--color-ink);border-radius:0;padding:0;background:transparent;color:var(--color-ink);font:400 var(--text-title) var(--font-display)}
+#form input:user-invalid{border-bottom-width:4px}
+#form .pill{justify-self:start;background:var(--color-ink);color:var(--color-white);border-color:var(--color-ink);min-height:56px}
+.fees div{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-md) 0;border-top:1px solid var(--color-hair-ink)}
+.fees dd{font:500 var(--text-title) var(--font-display);white-space:nowrap}
+.small{font-size:var(--text-small);margin-top:var(--space-md)}
+footer{background:var(--color-ink);padding:var(--space-xl) var(--gutter);display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;font-size:var(--text-small)}
+#pause{position:fixed;z-index:60;right:var(--gutter);bottom:var(--space-md);min-height:44px;padding:0 var(--space-md);border-radius:99px;border:1px solid var(--color-hair);background:var(--color-shade);color:var(--color-white);font:400 var(--text-small) var(--font-body);cursor:pointer}
+#pause[hidden],html:not(.motion) #pause{display:none}
+
+@media (max-width:860px){
+  nav a:not(:last-child){display:none}
+  nav a:last-child{position:fixed;left:50%;bottom:12px;translate:-50% 0;z-index:60;padding:0 3rem;min-height:52px;border-radius:99px;background:var(--color-ink);color:var(--color-white);font-weight:600;text-shadow:none}
+  .lead .pill{display:none}
+  .fit{translate:-68% -50%}
+  #open .fit{translate:-68% -58%}
+  #finish .fit{translate:-50% -50%}
+  #open h1{top:auto;bottom:13rem;font-size:3.1rem}
+  .mid{top:auto;bottom:var(--space-3xl)}
+  .lead{bottom:var(--space-xl);right:var(--gutter)}
+  .lead p{font-size:1.1rem}
+  .part .fit{translate:-64% -62%}
+  .part::after{background:linear-gradient(0deg,var(--tone) 30%,transparent 62%)}
+  .info{top:auto;bottom:var(--space-lg);translate:none;max-width:none;right:var(--gutter);gap:var(--space-sm)}
+  .motion .info{translate:0 calc((1 - var(--t,0)) * 50px)}
+  .info li{font-size:1.05rem;padding:var(--space-xs) 0}
+  .info p:not(.measure){display:none}
+  .measure{font-size:3.2rem}
+  .motion .road{bottom:auto;top:36svh}
+  .motion .road li{width:82vw;padding-right:var(--space-xl)}
+  .motion .km{top:auto;bottom:var(--space-lg)}
+  #finish h2{top:11svh}
+  #finish .fit{top:66%;width:136svh;mask-image:linear-gradient(transparent,black 14%)}
+  #book{grid-template-columns:minmax(0,1fr);gap:var(--space-2xl)}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .week{gap:var(--space-2xs)}
+  .week button{font-size:.75rem}
+}
+/* ten weeks: numbers as tall as the screen allows, on a ground that changes colour */
+.motion #weeks .stage{color:var(--color-white);background:var(--color-run)}
+.motion .road{bottom:var(--space-2xl)}
+.motion .road b{font-size:min(50svh,24rem);line-height:.8}
+.motion .road li{width:52vw;border-color:var(--color-white)}
+.motion .road li{border-color:currentColor}
+.motion .road li::before{background:currentColor}
+.measure i{font-style:normal;font-size:.45em;vertical-align:top;margin-left:.08em}
+.measure small{font-size:0.9375rem}
+.part::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:22%;background:linear-gradient(var(--tone),transparent)}
+/* the week picker: prices across the top, then the choice, centred */
+#book{grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-2xl)}
+.fees{order:-1;width:min(100%,68rem)}
+.fees dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-lg)}
+.fees dl div{flex-direction:column-reverse;justify-content:flex-end}
+.fees dd{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:300}
+#form{width:min(100%,56rem);text-align:center;justify-items:center}
+#form .week,#form .fields{width:100%;text-align:left}
+#form .pill{justify-self:center}
+@media (max-width:860px){
+  .motion .road{top:24svh;bottom:auto}
+  .motion .road b{font-size:34svh}
+  .motion .road li{width:82vw}
+  .motion .km{bottom:84px}
+  .fees dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info{bottom:84px}
+  .lead{bottom:84px}
+  #open h1{bottom:14rem}
+  #pause{top:64px;bottom:auto}
+  footer{padding-bottom:84px}
+  #open .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,var(--color-run));pointer-events:none;z-index:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill{transition:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#open" data-s="brand">Tidewell</a>
+  <nav aria-label="Main"><a href="#body">What hurts</a><a href="#weeks">Ten weeks</a><a href="#book">Book</a></nav>
+</header>
+
+<main>
+<section class="track" id="open">
+  <div class="stage">
+    <div class="fit">
+      <video id="loop" class="cover" muted loop playsinline autoplay preload="auto" poster="/templates/tidewell/assets/loop-poster.webp" aria-label="A runner in mid stride against a vivid orange backdrop"><source src="/templates/tidewell/assets/loop.mp4" type="video/mp4"></video>
+      <video id="push" class="cover" muted playsinline preload="auto" aria-hidden="true" style="opacity:0"><source src="/templates/tidewell/assets/push.mp4" type="video/mp4"></video>
+      <svg class="rings" viewBox="0 0 400 400" style="--x:64%;--y:48%" aria-hidden="true">
+        <g class="a"><circle cx="200" cy="200" r="196"/><line x1="200" y1="0" x2="200" y2="20"/><line x1="200" y1="380" x2="200" y2="400"/><line x1="0" y1="200" x2="20" y2="200"/><line x1="380" y1="200" x2="400" y2="200"/><text x="206" y="30">0°</text><text x="350" y="194">90°</text></g>
+        <g class="b"><circle cx="200" cy="200" r="140" stroke-dasharray="2 7"/><path d="M200 60 A140 140 0 0 1 340 200" stroke-width="2"/></g>
+      </svg>
+      <a class="spot" href="#shoulder" style="--x:68%;--y:27%"><i></i><span>Shoulder</span></a>
+      <a class="spot" href="#back" style="--x:74%;--y:39%"><i></i><span>Back</span></a>
+      <a class="spot" href="#knee" style="--x:60%;--y:62%"><i></i><span>Knee</span></a>
+    </div>
+    <h1>Run the Bull Wall again.</h1>
+    <div class="lead"><p>Physiotherapy in Clontarf. Tap where it hurts.</p><a class="pill" href="#book">Book an assessment</a></div>
+    <h2 class="mid">Measured, then mended.</h2>
+    <div class="next" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="track" id="body" aria-label="What we treat">
+  <span id="knee"></span>
+  <div class="stage">
+    <article class="part" style="--tone:var(--color-knee);--cx:67%;--cy:40%">
+      <div class="fit"><img src="/templates/tidewell/assets/knee.webp" alt="A physiotherapist's hands testing a runner's knee"><svg class="rings" viewBox="0 0 400 400" style="--x:67%;--y:40%" aria-hidden="true"><g class="a"><circle cx="200" cy="200" r="196"/><line x1="200" y1="0" x2="200" y2="30"/><line x1="370" y1="200" x2="400" y2="200"/></g><g class="b"><circle cx="200" cy="200" r="150" stroke-dasharray="2 7"/><path d="M200 50 A150 150 0 0 1 330 275" stroke-width="2"/></g></svg></div>
+      <div class="info"><p class="measure"><span data-from="62" data-to="138">138</span><i>°</i><small>Knee bend, a sample assessment from first visit to week eight</small></p><h2>Knees.</h2><ul><li>Runner’s knee and tendons</li><li>After ligament surgery</li><li>Stairs that hurt</li></ul><a class="pill" href="#book" data-area="Knee">Book for a knee</a></div>
+    </article>
+    <article class="part" style="--tone:var(--color-back);--cx:69%;--cy:54%">
+      <div class="fit"><img src="/templates/tidewell/assets/back.webp" alt="A woman side bending with one arm raised, seen from behind" loading="lazy"><svg class="rings" viewBox="0 0 400 400" style="--x:69%;--y:52%" aria-hidden="true"><g class="a"><circle cx="200" cy="200" r="196"/><line x1="200" y1="0" x2="200" y2="30"/><line x1="0" y1="200" x2="30" y2="200"/></g><g class="b"><circle cx="200" cy="200" r="150" stroke-dasharray="2 7"/><path d="M50 200 A150 150 0 0 1 200 50" stroke-width="2"/></g></svg></div>
+      <div class="info"><p class="measure"><span data-from="12" data-to="35">35</span><i>°</i><small>Side bend, a sample assessment from first visit to week eight</small></p><h2>Backs.</h2><ul><li>Disc pain and sciatica</li><li>Desk stiffness</li><li>Pregnancy and after</li></ul><a class="pill" href="#book" data-area="Back">Book for a back</a></div>
+    </article>
+    <article class="part" style="--tone:var(--color-shoulder);--cx:71%;--cy:43%">
+      <div class="fit"><img src="/templates/tidewell/assets/shoulder.webp" alt="A physiotherapist guiding a shoulder with a resistance band" loading="lazy"><svg class="rings" viewBox="0 0 400 400" style="--x:71%;--y:44%" aria-hidden="true"><g class="a"><circle cx="200" cy="200" r="196"/><line x1="370" y1="200" x2="400" y2="200"/><line x1="200" y1="370" x2="200" y2="400"/></g><g class="b"><circle cx="200" cy="200" r="150" stroke-dasharray="2 7"/><path d="M330 125 A150 150 0 0 1 275 330" stroke-width="2"/></g></svg></div>
+      <div class="info"><p class="measure"><span data-from="85" data-to="170">170</span><i>°</i><small>Arm raise, a sample assessment from first visit to week eight</small></p><h2>Shoulders.</h2><ul><li>Frozen shoulder</li><li>Neck and desk pain</li><li>Throwing and swimming</li></ul><a class="pill" href="#book" data-area="Shoulder or neck">Book for a shoulder</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="track" id="weeks">
+  <div class="stage">
+    <h2>Ten weeks back.</h2>
+    <p class="km" aria-hidden="true">Week <span>0</span></p>
+    <ol class="road">
+      <li><b>0</b><p>You stopped halfway. We hear exactly how it happened.</p></li>
+      <li><b>1</b><p>Forty five minutes of testing and a clear name for the problem.</p></li>
+      <li><b>3</b><p>Strength first. Three moves, ten minutes, most days.</p></li>
+      <li><b>6</b><p>Back to jogging, with your stride on screen beside you.</p></li>
+      <li><b>10</b><p>The same path, the whole way.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="track" id="finish">
+  <div class="stage">
+    <div class="fit"><video id="turn" class="cover" muted playsinline preload="auto" poster="/templates/tidewell/assets/turn-poster.webp" aria-label="The runner standing with hands on hips, smiling"><source src="/templates/tidewell/assets/turn.mp4" type="video/mp4"></video></div>
+    <h2>See you on the wall.</h2>
+  </div>
+</section>
+
+<section id="book" data-shot>
+  <form id="form" data-subject="Assessment request">
+    <h2>Pick your time.</h2>
+    <div class="week" role="group" aria-label="Preferred day and time"></div>
+    <div class="fields">
+      <label>Preferred time<input name="slot" id="slot" readonly value="Any time"></label>
+      <label>Where does it hurt<select name="area" id="area"><option>Knee</option><option>Back</option><option>Shoulder or neck</option><option>Ankle or foot</option><option>Somewhere else</option></select></label>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+    </div>
+    <button class="pill">Email this request</button>
+    <p class="small">Opens your email app with the details filled in. Nothing is sent until you send it, and no time is held until we reply.</p>
+  </form>
+  <div class="fees">
+    <dl>
+      <div><dt>First assessment, 45 minutes</dt><dd>€75</dd></div>
+      <div><dt>Follow up, 30 minutes</dt><dd>€60</dd></div>
+      <div><dt>Running gait review</dt><dd>€95</dd></div>
+      <div><dt>Six session plan</dt><dd>€320</dd></div>
+    </dl>
+    <p class="small">Sample clinic and sample fees, for demonstration. Receipts are given for health insurance claims.</p>
+  </div>
+</section>
+</main>
+<footer><span><span data-s="brand">Tidewell</span> is a demonstration business. Pictures and film are AI generated.</span><span><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+353 1 000 0000</span></span></footer>
+<button id="pause" type="button">Pause films</button>
+
+<script src="/templates/tidewell/site.config.js"></script>
+<script>
+(() => {
+  const week = document.querySelector('.week'), slot = document.getElementById('slot');
+  for (const day of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']) {
+    const col = week.appendChild(document.createElement('div'));
+    col.appendChild(document.createElement('strong')).textContent = day;
+    for (const time of ['07:00', '13:00', '18:30']) {
+      const b = col.appendChild(document.createElement('button'));
+      b.type = 'button'; b.textContent = time; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', `${day} ${time}`);
+      b.onclick = () => { week.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', o === b)); slot.value = `${day} ${time}`; };
+    }
+  }
+  document.querySelectorAll('[data-area]').forEach((a) => a.addEventListener('click', () => (document.getElementById('area').value = a.dataset.area)));
+
+  // body links land on the matching part of the pinned scene
+  const parts = { knee: .06, back: .5, shoulder: .9 };
+  document.addEventListener('click', (e) => {
+    const key = e.target.closest('a')?.hash?.slice(1);
+    if (!(key in parts) || !document.documentElement.classList.contains('motion')) return;
+    e.preventDefault();
+    const s = document.getElementById('body');
+    scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * parts[key] });
+  });
+  if (!document.documentElement.classList.contains('motion')) ['back', 'shoulder'].forEach((id, i) => (document.querySelectorAll('.part')[i + 1].id = id));
+
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => {
+    header.style.setProperty('--all', scrollY / (document.documentElement.scrollHeight - innerHeight));
+    const r = document.getElementById('weeks').getBoundingClientRect(), foot = document.querySelector('footer').getBoundingClientRect();
+    const fin = document.getElementById('finish').getBoundingClientRect(), book = document.getElementById('book').getBoundingClientRect();
+    const ten = r.top < 40 && r.bottom < innerHeight * 1.55; // last stretch of the ten weeks
+    header.classList.toggle('day', (ten || fin.top < 40) && foot.top > 60); // ink on the yellow end
+    header.classList.toggle('band', book.top < 70 && foot.top > 60);
+  }, { passive: true });
+
+  window.STORY = {
+    open(p, el, { seg, ease }) {
+      el.style.setProperty('--g', seg(p, .08, .6));
+      const push = el.querySelector('#push'), ready = push.readyState >= 2;
+      push.style.opacity = ready ? seg(p, .06, .12) : 0;
+      if (push.duration && !push.seeking) { const t = seg(p, .08, .66) * (push.duration - .05); if (Math.abs(push.currentTime - t) > .02) push.currentTime = t; }
+      const r = el.querySelector('.rings');
+      r.style.setProperty('--turn', p * 220); r.style.setProperty('--r', 1 + ease(seg(p, .3, .9)) * 1.4);
+      el.querySelectorAll('.spot').forEach((s) => { const gone = seg(p, .05, .14); s.style.opacity = 1 - gone; s.inert = gone > .5; });
+      el.style.setProperty('--m', ease(seg(p, .3, .5)) * (1 - seg(p, .8, .9)));
+      el.style.setProperty('--n', ease(seg(p, .9, 1)));
+    },
+    body(p, el, { seg, ease, mix, between }) {
+      const parts = [...el.querySelectorAll('.part')], f = seg(p, .02, .96) * parts.length;
+      parts.forEach((part, i) => {
+        part.style.setProperty('--o', i ? ease(seg(f - i, -.22, .16)) : 1);
+        part.style.setProperty('--z', seg(f - i, -.3, 1));
+        const info = part.querySelector('.info');
+        info.style.setProperty('--t', between(f - i, i ? .05 : -9, i ? .3 : -8, i < 2 ? .78 : 9, i < 2 ? .9 : 10));
+        info.inert = f < i - .1 || f > i + 1.05;
+        const n = part.querySelector('[data-from]');
+        n.textContent = Math.round(mix(+n.dataset.from, +n.dataset.to, ease(seg(f - i, .15, .75))));
+        part.querySelector('.rings').style.setProperty('--turn', (f - i) * 140);
+      });
+    },
+    weeks(p, el, { seg, mix }) {
+      const road = el.querySelector('.road'), max = Math.max(0, road.scrollWidth - el.querySelector('.stage').clientWidth), t = seg(p, .06, .94);
+      road.style.setProperty('--x', t * max);
+      const w = [0, 1, 3, 6, 10], f = t * 4, i = Math.min(3, Math.floor(f));
+      el.querySelector('.km span').textContent = Math.round(mix(w[i], w[i + 1], f - i));
+      // the ground runs through the colours of the body on the way back
+      const tones = ['run', 'knee', 'back', 'shoulder', 'finish'];
+      const yellow = i === 3 && f - i > .5; // ink once the ground turns yellow
+      el.querySelector('.stage').style.color = yellow ? 'var(--color-ink)' : '';
+      el.querySelector('.stage').style.background = `color-mix(in oklab, var(--color-${tones[i + 1]}) ${Math.round(seg(f - i, .25, .75) * 100)}%, var(--color-${tones[i]}))`;
+    },
+    finish(p, el, { seg, ease }) {
+      el.style.setProperty('--t', ease(seg(p, .1, .5)));
+      const v = el.querySelector('#turn');
+      if (v.duration && !v.seeking) { const t = seg(p, 0, .95) * (v.duration - .05); if (Math.abs(v.currentTime - t) > .02) v.currentTime = t; }
+    },
+  };
+})();
+</script>
+<script src="/templates/tidewell/assets/story.js"></script>
+</body>
+</html>

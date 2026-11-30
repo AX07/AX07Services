@@ -14,6 +14,7 @@
     { "source": "/(es|pt)/c-app/:path*", "destination": "https://ax07-clients.vercel.app/c-app/:path*" },
     { "source": "/(es|pt)/c/:slug", "destination": "https://ax07-clients.vercel.app/c/:slug" },
     { "source": "/c-app/:path*", "destination": "https://ax07-clients.vercel.app/c-app/:path*" },
+    { "source": "/(es|pt)/templates", "destination": "/templates" },
     { "source": "/demo/:path*", "destination": "/" },
     { "source": "/admin", "destination": "/" },
     { "source": "/ie", "destination": "/" },

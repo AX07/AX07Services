@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ashlar | Builders of homes and extensions in Wicklow and Dublin</title>
+<meta name="description" content="New homes, extensions and restorations in Wicklow and south Dublin, with a written programme and one foreman from start to handover.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap">
+<style>
+/* Hallmark · theme: custom · idea: "a hot orange site hoarding you look through, then a house that climbs from the ground" · nav: side rail with height gauge · footer: giant wordmark · posture: Loud · job: enquire */
+:root{
+  --color-orange:oklch(0.68 0.215 38);--color-cream:oklch(0.965 0.012 85);--color-ink:oklch(0.18 0.015 50);--color-deep:oklch(0.17 0.012 50);--color-chalk:oklch(0.975 0.008 85);
+  --color-veil:oklch(0.17 0.012 50 / .7);--color-clear:oklch(0.17 0.012 50 / 0);--color-line:oklch(0.18 0.015 50 / .35);--color-hole:black;--color-mask:white;
+  --font-display:"Clash Display","Arial Narrow",sans-serif;--font-body:"Archivo",system-ui,sans-serif;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;
+  --rail:88px;--gutter:clamp(16px,4vw,64px);--text-small:0.875rem;--text-body:1.0625rem;--text-title:clamp(1.3rem,2vw,1.9rem);--text-section:clamp(2.8rem,6.4vw,6.4rem);--text-display:clamp(3.4rem,11vw,12rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-deep);color:var(--color-chalk);font:400 var(--text-body)/1.55 var(--font-body);font-synthesis:none;padding-left:var(--rail)}
+::selection{background:var(--color-ink);color:var(--color-orange)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.015em;line-height:.95;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:var(--text-section)}
+p{max-width:44ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--color-chalk);outline-offset:3px;box-shadow:0 0 0 6px var(--color-ink)}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+header{position:fixed;z-index:50;inset:0 auto 0 0;width:var(--rail);background:var(--color-orange);color:var(--color-ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:var(--space-lg);padding:var(--space-md) 0;border-right:1px solid var(--color-ink)}
+.wordmark{font:600 1.5rem var(--font-display);writing-mode:vertical-rl;rotate:180deg;text-decoration:none;white-space:nowrap}
+.gauge{flex:1;width:14px;position:relative;border-left:1px solid var(--color-ink);background:repeating-linear-gradient(var(--color-ink) 0 1px,transparent 1px 12px)}
+.gauge::after{content:"";position:absolute;left:-3px;bottom:0;width:5px;height:calc(var(--build,0) * 100%);background:var(--color-ink)}
+nav{display:flex;flex-direction:column;gap:var(--space-xs);align-items:center}
+nav a{writing-mode:vertical-rl;rotate:180deg;font:600 var(--text-small) var(--font-body);text-decoration:none;white-space:nowrap;padding:var(--space-xs) var(--space-sm)}
+nav a:hover{text-decoration:underline}
+
+/* 1. look through the name, then step into the site */
+#open{background:var(--color-orange);color:var(--color-ink)}
+#open .stage{height:100svh;overflow:hidden;background:var(--color-orange)}
+html:not(.motion) .stage{position:relative}
+#open video{z-index:0}
+.hoard{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hoard text{font:600 300px var(--font-display)}
+#open h1{position:absolute;z-index:2;left:var(--gutter);bottom:var(--space-xl);font-size:clamp(2.2rem,5vw,5rem);max-width:13ch}
+.sub{position:absolute;z-index:2;right:var(--gutter);bottom:var(--space-xl);max-width:26ch;font-weight:600}
+.after{position:absolute;z-index:2;left:var(--gutter);bottom:var(--space-2xl);color:var(--color-chalk);opacity:0}
+.after h2{max-width:12ch}
+.after p{margin-top:var(--space-md);font-size:var(--text-title)}
+#open .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,var(--color-veil),var(--color-clear) 55%);opacity:0}
+.motion #open{--len:360svh}
+.motion .track{position:relative;height:var(--len,300svh)}
+.motion .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+html:not(.motion) .after,html:not(.motion) #open .shade{display:none}
+
+/* 2. the house climbs: each stage rises over the last behind a level line */
+#rise h2{padding:var(--space-2xl) var(--gutter);max-width:14ch}
+.floor{position:relative;height:80svh}
+.floor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--color-veil) 6%,var(--color-clear) 52%),linear-gradient(180deg,var(--color-veil),var(--color-clear) 30%)}
+.say{position:absolute;z-index:1;left:var(--gutter);right:var(--gutter);bottom:var(--space-xl);display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-xs) var(--space-xl)}
+.say b{font:600 var(--text-display)/.8 var(--font-display);color:var(--color-orange);white-space:nowrap}
+.say p{font-size:var(--text-title);max-width:28ch}
+.motion #rise{--len:640svh}
+.motion #rise h2{position:absolute;z-index:6;top:0;left:0}
+.motion .floor{position:absolute;inset:0;height:auto;clip-path:inset(calc((1 - var(--o,0)) * 100%) 0 0 0)}
+.motion .floor:first-of-type{clip-path:none}
+.motion .floor::before{content:"";position:absolute;z-index:2;left:0;right:0;top:var(--line,100%);height:14px;background:var(--color-orange);opacity:var(--edge,0)}
+.motion .floor img{scale:calc(1.12 - var(--z,0) * .12);transform-origin:50% 100%}
+.motion .say{opacity:var(--t,0);translate:0 calc((1 - var(--t,0)) * 46px)}
+
+/* 3. the hoarding: finished houses pass sideways, names bigger than the frame */
+#houses{background:var(--color-orange);color:var(--color-ink)}
+.row{display:grid;gap:var(--space-2xl);padding:var(--space-2xl) var(--gutter)}
+.house img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.house h3{font-size:var(--text-display);line-height:.85;margin-bottom:var(--space-md)}
+.house p{margin-top:var(--space-md);font-size:var(--text-title)}
+.motion #houses{--len:420svh}
+.motion .row{display:flex;gap:6vw;height:100%;width:max-content;align-items:center;padding:0 var(--gutter);translate:calc(var(--x,0) * -1px) 0}
+.motion .house{width:min(66vw,1100px);position:relative}
+.motion .house h3{position:relative;z-index:1;margin-bottom:var(--space-sm);translate:calc(var(--drift,0) * 1px) 0;white-space:nowrap}
+.motion .house img{height:60svh;aspect-ratio:auto}
+
+/* 4. how we work: the words are the switches */
+#ways{background:var(--color-cream);color:var(--color-ink);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-2xl);padding:var(--space-3xl) var(--gutter);align-items:center}
+#ways ul{list-style:none}
+#ways li{border-top:2px solid var(--color-ink)}
+#ways button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:var(--space-md) 0;font:600 clamp(2rem,4.6vw,4.6rem)/1 var(--font-display);color:var(--color-line);transition:color .3s var(--ease-out)}
+#ways button[aria-pressed="true"]{color:var(--color-ink)}
+#ways button:focus-visible{outline:3px solid var(--color-orange)}
+#ways figure{display:grid;gap:var(--space-md)}
+#ways figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* 5. the price, built in three moves */
+#book{background:var(--color-orange);color:var(--color-ink);padding:var(--space-3xl) var(--gutter)}
+#form{display:grid;gap:var(--space-xl)}
+#form h2{max-width:14ch}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl)}
+#form label{display:grid;gap:var(--space-xs);font-weight:600;font-size:var(--text-small)}
+#form select,#form input{font:500 var(--text-title) var(--font-display);color:var(--color-ink);background:transparent;border:0;border-bottom:2px solid var(--color-ink);border-radius:0;height:56px;width:100%;padding:0}
+#form input[type=range]{border:0;accent-color:var(--color-ink);cursor:pointer}
+#form #total{font:600 var(--text-display)/1 var(--font-display);height:auto;border:0}
+#form input:user-invalid{border-bottom-width:5px}
+#form button{justify-self:start;min-height:60px;padding:0 var(--space-xl);background:var(--color-ink);color:var(--color-chalk);border:0;font:600 var(--text-body) var(--font-body);cursor:pointer;white-space:nowrap}
+#form button:hover{translate:0 -1px}
+.small{font-size:var(--text-small)}
+footer{background:var(--color-orange);color:var(--color-ink);padding:var(--space-xl) var(--gutter) 0;border-top:2px solid var(--color-ink)}
+.meta{display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;font-size:var(--text-small);font-weight:600}
+footer svg{display:block;width:100%;margin-top:var(--space-lg)}
+footer text{font:600 300px var(--font-display);fill:var(--color-ink)}
+#pause{position:fixed;z-index:60;right:var(--space-md);top:var(--space-md);min-height:44px;padding:0 var(--space-md);background:var(--color-ink);color:var(--color-chalk);border:0;font:400 var(--text-small) var(--font-body);cursor:pointer}
+#pause[hidden],html:not(.motion) #pause{display:none}
+
+@media (max-width:860px){
+  :root{--rail:0px}
+  header{inset:auto 0 0;width:auto;height:60px;flex-direction:row;padding:0 var(--space-md);border-right:0;border-top:1px solid var(--color-ink)}
+  .gauge{position:absolute;left:0;right:0;top:-7px;height:7px;width:auto;border:0;background:var(--color-ink)}
+  .gauge::after{left:0;bottom:0;top:0;height:auto;width:calc(var(--page,0) * 100%);background:var(--color-chalk)}
+  body{padding-bottom:67px}
+  #open h1,.after,.say{margin-bottom:67px}
+  .wordmark,nav a{writing-mode:horizontal-tb;rotate:none}
+  nav{flex-direction:row}
+  nav a{padding:var(--space-sm) var(--space-xs)}
+  nav a:first-child{display:none}
+  #pause{top:var(--space-sm);bottom:auto}
+  .sub{display:none}
+  .motion #rise h2{top:0;font-size:2.2rem}
+  .motion #rise .floor img{object-position:66% 50%}
+  .motion .house{width:84vw}
+  .motion .house h3{white-space:normal;font-size:3rem;margin-bottom:var(--space-sm);padding:0;translate:none}
+  #ways{grid-template-columns:minmax(0,1fr)}
+  #ways figure img{aspect-ratio:4/3}
+  .controls{grid-template-columns:minmax(0,1fr)}
+}
+/* how we work: the photograph fills the screen and the chosen line is painted orange */
+#ways{position:relative;min-height:100svh;grid-template-columns:minmax(0,1fr);align-content:center;background:var(--color-deep);color:var(--color-chalk);overflow:hidden}
+#ways figure{position:absolute;inset:0;display:block}
+#ways figure img{height:100%;aspect-ratio:auto}
+.motion #ways figure img{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{scale:1.12}}
+#ways figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--color-veil) 30%,var(--color-clear) 78%),linear-gradient(0deg,var(--color-veil),var(--color-clear) 40%)}
+#ways figcaption{position:absolute;z-index:1;right:var(--gutter);bottom:var(--space-xl);max-width:34ch;font-size:var(--text-title)}
+#ways ul{position:relative;z-index:1;max-width:46rem}
+#ways li{border-color:var(--color-chalk)}
+#ways button{color:var(--color-chalk);padding-inline:var(--space-md);transition:background-color .3s var(--ease-out),color .3s var(--ease-out)}
+#ways button[aria-pressed="true"]{background:var(--color-orange);color:var(--color-ink)}
+@media (max-width:860px){#ways{align-content:start}#ways button{font-size:1.9rem}#ways figcaption{left:var(--gutter);bottom:calc(67px + var(--space-md));font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ways button{transition:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#open" data-s="brand">Ashlar</a>
+  <div class="gauge" aria-hidden="true"></div>
+  <nav aria-label="Main"><a href="#rise">The build</a><a href="#houses">Houses</a><a href="#book">Price it</a></nav>
+</header>
+
+<main>
+<section class="track" id="open">
+  <div class="stage">
+    <video id="loop" class="cover" muted loop playsinline autoplay preload="auto" poster="/templates/ashlar/assets/loop-poster.webp" aria-label="A crane setting a roof truss on a new house at sunrise"><source src="/templates/ashlar/assets/loop.mp4" type="video/mp4"></video>
+    <div class="shade"></div>
+    <svg class="hoard" viewBox="0 150 1000 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs><mask id="letters" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="9000" height="9000">
+        <rect x="-4000" y="-4000" width="9000" height="9000" fill="white"/>
+        <g class="zoom"><text x="30" y="540" textLength="940" lengthAdjust="spacingAndGlyphs" fill="black">ASHLAR</text></g>
+      </mask></defs>
+      <rect x="-4000" y="-4000" width="9000" height="9000" style="fill:var(--color-orange)" mask="url(#letters)"/>
+    </svg>
+    <h1>We build the house you drew.</h1>
+    <p class="sub">New homes, extensions and restorations in Wicklow and south Dublin.</p>
+    <div class="after"><h2>One foreman. First peg to last coat.</h2><p>A written programme, and a photograph from site every Friday.</p></div>
+  </div>
+</section>
+
+<section class="track" id="rise">
+  <div class="stage">
+    <h2>Watch it go up.</h2>
+    <div class="floor"><img src="/templates/ashlar/assets/site.webp" alt="A bare field marked out with survey pegs and string"><div class="say"><b>Week 0</b><p>Pegs and string. You walk the footprint before anything is dug.</p></div></div>
+    <div class="floor"><img src="/templates/ashlar/assets/found.webp" alt="Foundations and the first courses of blockwork" loading="lazy"><div class="say"><b>Week 6</b><p>Foundations poured and inspected. First stage payment.</p></div></div>
+    <div class="floor"><img src="/templates/ashlar/assets/frame.webp" alt="Roof timbers and scaffolding with builders at work" loading="lazy"><div class="say"><b>Week 18</b><p>Roof on and weathertight. You choose the kitchen standing in it.</p></div></div>
+    <div class="floor"><img src="/templates/ashlar/assets/done.webp" alt="The finished granite house with lit windows at evening" loading="lazy"><div class="say"><b>Week 34</b><p>Snag list closed, keys over, stove lit.</p></div></div>
+  </div>
+</section>
+
+<section class="track" id="houses" aria-label="Houses we have built">
+  <div class="stage">
+    <div class="row">
+      <article class="house"><h3>Glencree</h3><img src="/templates/ashlar/assets/kitchen.webp" alt="A double height oak framed kitchen looking out to the hills"><p>New build, 290 square metres, 34 weeks.</p></article>
+      <article class="house"><h3>Rathmines</h3><img src="/templates/ashlar/assets/extension.webp" alt="A glazed oak and zinc extension behind a red brick terrace"><p>A dark galley opened to the garden in 16 weeks.</p></article>
+      <article class="house"><h3>Roundwood</h3><img src="/templates/ashlar/assets/restore.webp" alt="A restored stone farmhouse joined to a barn by a glass link"><p>Old walls kept, new slate, a glass link to the barn.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ways" aria-label="How we work" data-shot>
+  <ul>
+    <li><button type="button" aria-pressed="true" data-img="/templates/ashlar/assets/found.webp" data-say="The price is fixed once drawings and the site visit are done. Changes are priced in writing before we make them.">A fixed price.</button></li>
+    <li><button type="button" aria-pressed="false" data-img="/templates/ashlar/assets/frame.webp" data-say="One person runs your site, answers your calls and is there when the inspector is.">One foreman.</button></li>
+    <li><button type="button" aria-pressed="false" data-img="/templates/ashlar/assets/dawn.webp" data-say="Every Friday: photographs, what was done, what is next and anything we need from you.">Friday photographs.</button></li>
+    <li><button type="button" aria-pressed="false" data-img="/templates/ashlar/assets/done.webp" data-say="We come back after the first winter and put right whatever has settled.">We come back.</button></li>
+  </ul>
+  <figure><img id="way-img" src="/templates/ashlar/assets/found.webp" alt="" loading="lazy"><figcaption id="way-say" aria-live="polite">The price is fixed once drawings and the site visit are done. Changes are priced in writing before we make them.</figcaption></figure>
+</section>
+
+<section id="book" data-shot>
+  <form id="form" data-subject="A building enquiry">
+    <h2>Price it before you ring.</h2>
+    <div class="controls">
+      <label>What are you building<select name="job" id="job"><option data-rate="2400">A new house</option><option data-rate="2900">An extension</option><option data-rate="2100">A restoration</option></select></label>
+      <label>Floor area: <span id="area-say">120 square metres</span><input type="range" id="area" name="area" min="20" max="350" step="5" value="120"></label>
+    </div>
+    <label>Guide price, before design<input id="total" name="guide" readonly value="€288,000"></label>
+    <div class="controls">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Where<input name="town" required></label>
+    </div>
+    <button>Email me this price</button>
+    <p class="small">Sample company and sample rates, for demonstration. A fixed price follows drawings and a site visit. The button opens your email app; nothing is sent until you send it.</p>
+  </form>
+</section>
+</main>
+<footer>
+  <div class="meta"><span><span data-s="brand">Ashlar</span> is a demonstration business. Pictures and film are AI generated.</span><span><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+353 1 000 0000</span></span></div>
+  <svg viewBox="0 0 1000 225" aria-hidden="true"><text x="0" y="222" textLength="1000" lengthAdjust="spacingAndGlyphs">ASHLAR</text></svg>
+</footer>
+<button id="pause" type="button">Pause films</button>
+
+<script src="/templates/ashlar/site.config.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const job = $('#job'), area = $('#area'), total = $('#total');
+  const price = () => {
+    total.value = '€' + (job.selectedOptions[0].dataset.rate * area.value).toLocaleString('en-IE');
+    $('#area-say').textContent = `${area.value} square metres`;
+  };
+  job.addEventListener('change', price); area.addEventListener('input', price); price();
+  const ways = [...document.querySelectorAll('#ways button')];
+  const pick = (b) => { ways.forEach((w) => w.setAttribute('aria-pressed', w === b)); $('#way-img').src = b.dataset.img; $('#way-say').textContent = b.dataset.say; };
+  ways.forEach((b) => ['click', 'pointerenter', 'focus'].forEach((e) => b.addEventListener(e, () => pick(b))));
+
+  const gauge = $('.gauge');
+  addEventListener('scroll', () => gauge.style.setProperty('--page', scrollY / (document.documentElement.scrollHeight - innerHeight)), { passive: true });
+  window.STORY = {
+    open(p, el, { seg, ease }) {
+      const z = seg(p, .03, .34), s = 1 + Math.pow(z, 3) * 18;
+      // grow around the middle of the H crossbar, so the opening swallows the screen
+      const h = el.querySelector('.zoom text').getExtentOfChar(2), cx = h.x + h.width / 2, cy = 540 - 300 * .33;
+      el.querySelector('.zoom').setAttribute('transform', `translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`);
+      el.querySelector('.hoard').style.opacity = 1 - seg(p, .18, .31);
+      for (const t of el.querySelectorAll('h1,.sub')) t.style.opacity = 1 - seg(p, .02, .14);
+      const a = ease(seg(p, .38, .56));
+      el.querySelector('.after').style.cssText = `opacity:${a};translate:0 ${(1 - a) * 50}px`;
+      el.querySelector('.shade').style.opacity = a;
+    },
+    rise(p, el, { seg, ease, between }) {
+      const floors = [...el.querySelectorAll('.floor')], f = seg(p, .06, .94) * (floors.length - .35);
+      floors.forEach((fl, i) => {
+        const o = i ? ease(seg(f - i, -.45, .05)) : 1;
+        fl.style.setProperty('--o', o);
+        fl.style.setProperty('--edge', o > .04 && o < .96 ? 1 : 0);
+        fl.style.setProperty('--z', seg(f - i, -.5, 1));
+        fl.querySelector('.say').style.setProperty('--t', between(f - i, i ? -.14 : -9, i ? 0 : -8, i < 3 ? .52 : 9, i < 3 ? .6 : 10));
+        // the level line rides the top edge of the rising picture
+        fl.style.setProperty('--line', `${(1 - o) * 100}%`);
+      });
+      gauge.style.setProperty('--build', seg(p, .06, .94));
+    },
+    houses(p, el, { seg }) {
+      const row = el.querySelector('.row'), max = Math.max(0, row.scrollWidth - el.querySelector('.stage').clientWidth), x = seg(p, .04, .96) * max;
+      row.style.setProperty('--x', x);
+      el.querySelectorAll('h3').forEach((h) => { const r = h.parentElement.getBoundingClientRect(); h.style.setProperty('--drift', Math.max(-90, Math.min(90, r.left * .12))); });
+    },
+  };
+})();
+</script>
+<script src="/templates/ashlar/assets/story.js"></script>
+</body>
+</html>
