@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Noor Calder | Photographer, Dublin and the west coast</title>
+<meta name="description" content="Weddings, portraits and editorial photography on film and digital, from Dublin to the Atlantic coast.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Hallmark · theme: custom · idea: "a slide-through of one photographer's work as a viewfinder: the frame in the middle, her titles closing like a shutter" · nav: italic name, view switch, a plain 'check a date' link · footer: a strip of film that keeps moving · posture: Restrained · job: check a date */
+:root{
+  --color-ground:#171615;--color-ground-2:#211f1d;--color-cream:#f1e7d3;--color-safe:#e5482d;
+  --color-mute:oklch(0.93 0.03 85 / .66);--color-line:oklch(0.93 0.03 85 / .22);--color-veil:oklch(0.17 0.005 60 / .72);--color-clear:oklch(0.17 0.005 60 / 0);
+  --font-display:"Instrument Serif","Times New Roman",serif;--font-body:"Schibsted Grotesk",system-ui,sans-serif;--font-read:"IBM Plex Mono",ui-monospace,monospace;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:112px;
+  --gutter:clamp(16px,3vw,48px);--text-small:0.875rem;--text-body:1.0625rem;--text-title:clamp(1.5rem,2.4vw,2.3rem);--text-name:clamp(2.4rem,5.2vw,5.6rem);--text-big:clamp(2.8rem,7.4vw,8rem);
+  --fw:clamp(260px,44vw,calc(60svh * 1.7778));--fh:calc(var(--fw) * .5625);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-ground);color:var(--color-cream);font:400 var(--text-body)/1.55 var(--font-body);font-synthesis:none}
+::selection{background:var(--color-cream);color:var(--color-ground)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3{font:italic 400 var(--text-name)/1.02 var(--font-display);letter-spacing:-.01em;text-wrap:balance;min-width:0;overflow-wrap:break-word}
+p{max-width:46ch;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--color-safe);outline-offset:4px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.read{font:400 .875rem/1.4 var(--font-read);color:var(--color-mute);letter-spacing:.01em}
+.btn{display:inline-grid;place-items:center;min-height:48px;padding:0 var(--space-lg);border:1px solid var(--color-cream);border-radius:0;background:var(--color-cream);color:var(--color-ground);font:500 var(--text-small) var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
+.btn:hover{background:transparent;color:var(--color-cream)}
+.btn:active,.pick:active,.switch button:active{translate:0 1px}
+.link{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;min-height:44px;padding:0 var(--space-xs)}
+
+header.plain{background:var(--color-ground)}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-lg);padding:var(--space-md) var(--gutter);background:linear-gradient(var(--color-veil),var(--color-clear))}
+.brand{font:italic 400 1.7rem/1 var(--font-display);text-decoration:none;white-space:nowrap}
+.brand small{display:block;margin-top:var(--space-2xs);font:400 .8125rem/1.3 var(--font-body);font-style:normal;color:var(--color-mute)}
+nav{display:flex;align-items:center;gap:var(--space-md)}
+nav a:not(.btn){display:grid;align-items:center;min-height:44px;font-size:var(--text-small);text-decoration:none}
+nav a:not(.btn):hover{text-decoration:underline}
+nav .btn{min-height:44px}
+html:not(.motion) #hold{display:none}
+
+/* the slider: a stack of frames you scroll through, the middle one large */
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.motion .track{position:relative;height:var(--len,560svh)}
+.motion .stage{position:sticky;top:0;min-height:0}
+.back{position:absolute;inset:-6%;z-index:0}
+.back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(46px) brightness(.42) saturate(1.1);opacity:var(--o,0)}
+.back img:first-child{opacity:1}
+.motion .back img:first-child{opacity:var(--o,1)}
+.reel{position:relative;z-index:1}
+.shot{margin:0}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover}
+.shot figcaption{padding:var(--space-md) var(--gutter) var(--space-xl)}
+.shot figcaption b{display:block;font:italic 400 var(--text-title)/1.1 var(--font-display)}
+.shot figcaption span,.shot figcaption i{display:block;color:var(--color-mute);font-style:normal}
+.shot .frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--color-ground-2)}
+html:not(.motion) .shot .frame{margin-inline:var(--gutter)}
+html:not(.motion) .stage{height:auto;padding-top:96px}
+html:not(.motion) .back,html:not(.motion) .names,html:not(.motion) .titles,html:not(.motion) .bar{display:none}
+.motion .reel{position:absolute;inset:0}
+.motion .shot{position:absolute;left:50%;top:49%;width:var(--fw);translate:-50% -50%;transform:translateY(calc(var(--d,0) * var(--fh) * .76)) scale(var(--s,1));opacity:var(--o,1);visibility:var(--v,visible);will-change:transform,opacity}
+.motion .shot figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+/* viewfinder corners on the frame being looked at */
+.motion .shot .frame::after{content:"";position:absolute;inset:10px;opacity:var(--m,0);background:
+  linear-gradient(var(--color-cream),var(--color-cream)) 0 0/18px 1px no-repeat,linear-gradient(var(--color-cream),var(--color-cream)) 0 0/1px 18px no-repeat,
+  linear-gradient(var(--color-cream),var(--color-cream)) 100% 0/18px 1px no-repeat,linear-gradient(var(--color-cream),var(--color-cream)) 100% 0/1px 18px no-repeat,
+  linear-gradient(var(--color-cream),var(--color-cream)) 0 100%/18px 1px no-repeat,linear-gradient(var(--color-cream),var(--color-cream)) 0 100%/1px 18px no-repeat,
+  linear-gradient(var(--color-cream),var(--color-cream)) 100% 100%/18px 1px no-repeat,linear-gradient(var(--color-cream),var(--color-cream)) 100% 100%/1px 18px no-repeat;pointer-events:none}
+/* names left, titles right; they close like a shutter between frames */
+.names,.titles{position:absolute;z-index:2;top:49%;width:calc(50% - var(--fw) / 2 - var(--space-lg));pointer-events:none}
+.names{left:0;text-align:right}
+.titles{right:0}
+.names h2,.titles h2{position:absolute;top:0;translate:0 -50%;max-width:100%;font-size:var(--text-name);opacity:var(--o,0);clip-path:inset(var(--c,50%) 0 var(--c,50%) 0)}
+.names h2{right:0;padding-left:var(--space-md)}
+.titles h2{left:0;padding-right:var(--space-md)}
+.bar{position:absolute;z-index:3;left:var(--gutter);right:var(--gutter);bottom:var(--space-lg);display:grid;grid-template-columns:1.4fr auto 1fr;align-items:end;gap:var(--space-lg)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-md);list-style:none}
+.filters button{background:none;border:0;padding:0;min-height:32px;color:var(--color-mute);font:inherit;cursor:pointer}
+.filters button:hover,.filters button[aria-current="true"]{color:var(--color-cream);text-decoration:underline;text-underline-offset:.3em}
+.filters button[aria-current="true"]::before{content:"";display:inline-block;width:6px;height:6px;margin-right:var(--space-xs);vertical-align:middle;border-radius:50%;background:var(--color-safe)}
+.switch{display:flex;gap:var(--space-xs);align-items:center}
+.switch button{min-height:44px;padding:0 var(--space-sm);background:none;border:0;color:var(--color-mute);font:inherit;cursor:pointer}
+.switch button[aria-pressed="true"]{color:var(--color-cream);text-decoration:underline;text-underline-offset:.3em}
+.count{text-align:right}
+.count b{font-weight:400;color:var(--color-cream)}
+.count span{display:block;white-space:nowrap}
+.count .ex{display:flex;gap:var(--space-sm);justify-content:flex-end}
+.ex span{display:inline}
+html:not(.motion) .switch{display:none}
+
+/* the index: every series as one line */
+#index{display:none;min-height:100svh;padding:var(--space-3xl) var(--gutter) var(--space-2xl);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-2xl);align-items:start}
+.as-index #work{display:none}
+.as-index #index{display:grid}
+#index ol{list-style:none;border-top:1px solid var(--color-line)}
+#index li a{display:grid;grid-template-columns:3ch minmax(0,1.3fr) minmax(0,1fr) auto;gap:var(--space-md);align-items:baseline;padding:var(--space-md) 0;border-bottom:1px solid var(--color-line);text-decoration:none;transition:translate .35s var(--ease-out)}
+#index li a:hover,#index li a:focus-visible{translate:var(--space-md) 0}
+#index li b{font:italic 400 clamp(1.7rem,3.2vw,3.2rem)/1.05 var(--font-display)}
+#index li .read:last-child{text-align:right}
+.preview{position:sticky;top:112px;aspect-ratio:4/3;overflow:hidden;background:var(--color-ground-2)}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.preview img.on{opacity:1}
+
+/* about */
+#about{padding:var(--space-3xl) var(--gutter) var(--space-2xl);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--space-2xl);align-items:end}
+#about h2{font-size:var(--text-big);grid-column:1/-1;max-width:14ch}
+#about p{font-size:var(--text-title);line-height:1.3;max-width:40ch}
+.facts{list-style:none;margin-top:var(--space-lg);display:grid;gap:var(--space-xs)}
+#about .portrait{aspect-ratio:3/4;width:min(100%,26rem);justify-self:end;object-fit:cover}
+.sheet{position:relative;margin:0 var(--gutter);padding:var(--space-md);background:var(--color-ground-2);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-xs)}
+.sheet figure{position:relative;margin:0;border-top:var(--space-xs) solid var(--color-ground);border-bottom:var(--space-xs) solid var(--color-ground)}
+.sheet img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.sheet figure b{display:block;padding-top:var(--space-2xs);font:400 .75rem/1 var(--font-read);color:var(--color-mute)}
+.sheet svg{position:absolute;pointer-events:none;overflow:visible}
+
+/* book: free days, then the request */
+#book{padding:var(--space-3xl) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:start}
+#book h2{font-size:var(--text-big);grid-column:1/-1}
+.cal{max-width:30rem}
+.cal header{position:static;display:flex;align-items:center;justify-content:space-between;padding:0 0 var(--space-md);background:none}
+.cal h3{font-size:var(--text-title)}
+.cal .nav button{min-width:44px;min-height:44px;padding:0 var(--space-sm);background:none;border:1px solid var(--color-line);color:inherit;cursor:pointer;font:inherit}
+.cal .nav button:disabled{background:var(--color-ground-2);color:var(--color-mute);border-color:transparent;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;list-style:none}
+.days .dow{padding:var(--space-xs) 0;text-align:center;color:var(--color-mute)}
+.pick{min-height:48px;width:100%;background:none;border:1px solid var(--color-mute);color:var(--color-cream);font:400 var(--text-small) var(--font-read);cursor:pointer}
+.pick:hover:not(:disabled){border-color:var(--color-cream)}
+.pick:disabled{background:var(--color-ground-2);color:var(--color-mute);text-decoration:line-through;cursor:not-allowed;border-color:transparent}
+.pick[aria-pressed="true"]{background:var(--color-cream);color:var(--color-ground);border-color:var(--color-cream)}
+.key{margin-top:var(--space-md)}
+#form{display:grid;gap:var(--space-lg)}
+#form label{display:grid;gap:var(--space-2xs);font:400 .8125rem/1.4 var(--font-body);color:var(--color-mute)}
+#form input,#form select{width:100%;min-width:0;height:56px;padding:0;border:0;border-bottom:1px solid var(--color-cream);border-radius:0;background:var(--color-ground);color:var(--color-cream);color-scheme:dark;font:italic 400 1.6rem var(--font-display)}
+#form input:user-invalid{border-bottom:3px solid var(--color-safe)}
+#form .btn{justify-self:start;min-height:56px;padding:0 var(--space-xl)}
+.fees{list-style:none;margin:var(--space-xl) 0 var(--space-sm);border-top:1px solid var(--color-line)}
+.fees li{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-sm) 0;border-bottom:1px solid var(--color-line)}
+.fees b{font:italic 400 1.4rem/1.2 var(--font-display);white-space:nowrap}
+
+/* the film strip */
+footer{padding:var(--space-xl) 0 var(--space-xl);overflow:hidden}
+.strip{display:flex;width:max-content;padding:var(--space-md) 0;background:var(--color-ground-2);background-image:linear-gradient(90deg,var(--color-ground) 0 8px,transparent 8px),linear-gradient(90deg,var(--color-ground) 0 8px,transparent 8px);background-size:28px 10px;background-repeat:repeat-x;background-position:0 4px,0 calc(100% - 4px);animation:run 60s linear infinite}
+.strip img{width:clamp(180px,22vw,320px);aspect-ratio:3/2;object-fit:cover;margin-right:var(--space-md)}
+@keyframes run{to{translate:-50% 0}}
+footer .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-md);padding:var(--space-xl) var(--gutter) 0}
+footer .end p{max-width:none;color:var(--color-cream)}
+
+@media (max-width:860px){
+  :root{--fw:86vw;--text-name:clamp(2.4rem,11vw,3.6rem)}
+  header nav a:not(.btn),#hold{display:none}
+  .names,.titles{left:0;right:0;width:auto;text-align:center}
+  .names{top:calc(52% - var(--fh) / 2 - var(--space-lg))}
+  .titles{top:calc(52% + var(--fh) / 2 + var(--space-lg))}
+  .names h2,.titles h2{left:0;right:0;padding:0 var(--gutter);top:0;translate:0 -100%}
+  .titles h2{translate:0 0}
+  .bar{grid-template-columns:1fr auto;bottom:var(--space-md)}
+  .filters{display:none}
+  .count{grid-column:2}
+  .switch{grid-column:1}
+  #index,#about,#book{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+  #index li a{grid-template-columns:3ch minmax(0,1fr)}
+  #index li a .read:nth-of-type(n+2){grid-column:2}
+  .preview{display:none}
+  #about .portrait{justify-self:start}
+  .sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strip{animation:none}.btn,#index li a{transition:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#work" data-s="brand">Noor Calder<small>Photographer in Dublin and the west coast</small></a>
+  <nav aria-label="Main"><button class="link" id="hold" type="button">Pause films</button><a href="#about">About</a><a class="btn" href="#book">Check a date</a></nav>
+</header>
+
+<main>
+<section class="track" id="work" aria-label="Selected series">
+  <div class="stage">
+    <div class="back" aria-hidden="true"></div>
+    <div class="reel">
+      <figure class="shot" data-cat="Weddings" data-exp="1/250,f/2.8,ISO 400" data-place="Doolin, Clare" data-year="2026">
+        <div class="frame"><video muted loop playsinline preload="auto" poster="/templates/calder/assets/doolin.webp" aria-label="A bride and groom on a Clare clifftop at dusk, her veil lifting in the wind"><source src="/templates/calder/assets/doolin.mp4" type="video/mp4"></video></div>
+        <figcaption><b>Aoife and Tom</b><span>Cliffs at Doolin, Clare</span><i>Wedding</i></figcaption>
+      </figure>
+      <figure class="shot" data-cat="Portraits" data-exp="1/125,f/4,ISO 800" data-place="Sandymount, Dublin" data-year="2026">
+        <div class="frame"><video muted loop playsinline preload="metadata" poster="/templates/calder/assets/salt.webp" aria-label="A woman in a cream wool coat on the wet sand at low tide at blue hour"><source src="/templates/calder/assets/salt.mp4" type="video/mp4"></video></div>
+        <figcaption><b>Sinéad</b><span>Low tide, Sandymount</span><i>Portrait</i></figcaption>
+      </figure>
+      <figure class="shot" data-cat="Portraits" data-exp="1/60,f/2,ISO 1600" data-place="Achill Island" data-year="2025">
+        <div class="frame"><img src="/templates/calder/assets/maeve.webp" alt="An elderly woman at a small kitchen window with a cup of tea, daylight on her face" loading="lazy"></div>
+        <figcaption><b>Maeve, 94</b><span>The kitchen window, Achill</span><i>Portrait</i></figcaption>
+      </figure>
+      <figure class="shot" data-cat="Editorial" data-exp="1/500,f/5.6,ISO 200" data-place="Howth harbour" data-year="2025">
+        <div class="frame"><img src="/templates/calder/assets/harbour.webp" alt="A model in an oatmeal knit looking out to sea from a wet harbour pier at dawn" loading="lazy"></div>
+        <figcaption><b>Slate and Wool</b><span>Howth harbour at dawn</span><i>Editorial</i></figcaption>
+      </figure>
+      <figure class="shot" data-cat="Weddings" data-exp="1/500,f/2.8,ISO 640" data-place="Dublin 2" data-year="2025">
+        <div class="frame"><img src="/templates/calder/assets/registry.webp" alt="A couple laughing under one umbrella in the rain as confetti is thrown" loading="lazy"></div>
+        <figcaption><b>Ciara and Dónal</b><span>One umbrella, Dublin</span><i>Wedding</i></figcaption>
+      </figure>
+      <figure class="shot" data-cat="Family" data-exp="1/80,f/2,ISO 1250" data-place="Wicklow" data-year="2025">
+        <div class="frame"><img src="/templates/calder/assets/winter.webp" alt="A mother holding a sleeping newborn by a frosty kitchen window" loading="lazy"></div>
+        <figcaption><b>The Nolans</b><span>First winter, Wicklow</span><i>Family</i></figcaption>
+      </figure>
+    </div>
+    <div class="names" aria-hidden="true"></div>
+    <div class="titles" aria-hidden="true"></div>
+    <div class="bar">
+      <ul class="filters read" aria-label="Show a kind of work"></ul>
+      <div class="switch read" role="group" aria-label="View"><button type="button" aria-pressed="true" data-view="slider">Slider</button> / <button type="button" aria-pressed="false" data-view="index">Index</button></div>
+      <p class="count read" aria-live="off"><span>Frame <b id="no">01</b> / 06</span><span class="ex" id="exp"></span></p>
+    </div>
+  </div>
+</section>
+
+<section id="index" aria-label="Index of series">
+  <ol></ol>
+  <div class="preview" aria-hidden="true"></div>
+</section>
+
+<section id="about">
+  <h2>I photograph the hour people forget to pose.</h2>
+  <div><p>Twelve years of weddings, portraits and editorial work, on film where the light allows and digital where it does not. You get fewer photographs than most, and each one is finished.</p>
+    <ul class="facts read"><li>Dublin and the west coast, anywhere by arrangement</li><li>Film and digital, delivered as a private online gallery</li><li id="booked">Booking into the next season</li></ul></div>
+  <img class="portrait" src="/templates/calder/assets/noor.webp" alt="Noor Calder holding a medium format film camera in soft window light" loading="lazy">
+</section>
+<div class="sheet" role="img" aria-label="A contact sheet of her series in black and white, with one frame circled in red pencil"></div>
+
+<section id="book" data-shot>
+  <h2>Is your day free?</h2>
+  <div class="cal">
+    <header><h3 id="month" aria-live="polite"></h3><div class="nav"><button type="button" id="prev">Earlier</button><button type="button" id="next">Later</button></div></header>
+    <ol class="days read" id="days"></ol>
+    <p class="key read">Free days can be picked. Crossed days are booked. Sample calendar.</p>
+    <ul class="fees">
+      <li><span>Portrait, 90 minutes, 30 finished photographs</span><b>€320</b></li>
+      <li><span>Family, 2 hours at home or outdoors</span><b>€420</b></li>
+      <li><span>Wedding day, 8 hours, 400 photographs, online gallery</span><b>€2,400</b></li>
+    </ul>
+    <p class="read">Sample photographer and sample fees, for demonstration.</p>
+  </div>
+  <div>
+    <form id="form" data-subject="Photography enquiry">
+      <label>Date<input name="date" id="date" readonly required placeholder="Pick a free day"></label>
+      <label>What for<select name="kind" id="kind"><option>Wedding, €2,400</option><option>Portrait session, €320</option><option>Family session, €420</option><option>Editorial or commercial, €900 a day</option></select></label>
+      <label>Where<input name="place" autocomplete="off" placeholder="Town or venue"></label>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <button class="btn">Email this request</button>
+      <p class="read">Opens your email app with the details filled in. Nothing is held until I reply.</p>
+    </form>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="strip" aria-hidden="true"></div>
+  <div class="end read"><p><span data-s="brand">Noor Calder</span> is a demonstration business. Pictures and films are AI generated.</p><p><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+353 1 000 0000</span></p></div>
+</footer>
+
+<script src="/templates/calder/site.config.js"></script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const root = document.documentElement, motion = root.classList.contains('motion');
+  const shots = $$('.shot'), n = shots.length, track = $('#work');
+  const data = shots.map((s) => ({ name: $('figcaption b', s).textContent, line: $('figcaption span', s).textContent, cat: s.dataset.cat, exp: s.dataset.exp, place: s.dataset.place, year: s.dataset.year, img: ($('img', s) || { }).src, poster: $('video', s)?.poster, video: $('video', s) }));
+  const src = (d) => d.img || d.poster;
+  const line1 = (d) => d.line.split(' · ')[0];
+
+  // blurred light behind the frame, and the names and titles that sit either side of it
+  const back = $('.back'), names = $('.names'), titles = $('.titles');
+  data.forEach((d, i) => {
+    back.appendChild(Object.assign(document.createElement('img'), { src: src(d), alt: '', decoding: 'async' }));
+    const a = names.appendChild(document.createElement('h2')), b = titles.appendChild(document.createElement('h2'));
+    a.textContent = d.name; b.innerHTML = line1(d).replace(', ', ',<br>');
+  });
+
+  // index and filters
+  const list = $('#index ol'), preview = $('.preview'), filters = $('.filters');
+  data.forEach((d, i) => {
+    list.insertAdjacentHTML('beforeend', `<li><a href="#work" data-i="${i}"><span class="read">${String(i + 1).padStart(2, '0')}</span><b>${d.name}</b><span class="read">${d.place}</span><span class="read">${d.cat}, ${d.year}</span></a></li>`);
+    preview.appendChild(Object.assign(document.createElement('img'), { src: src(d), alt: '', loading: i ? 'lazy' : 'eager' }));
+  });
+  const cats = [...new Set(data.map((d) => d.cat))];
+  filters.insertAdjacentHTML('beforeend', [['All', 0, n], ...cats.map((c) => [c, data.findIndex((d) => d.cat === c), data.filter((d) => d.cat === c).length])]
+    .map(([c, i, k]) => `<li><button type="button" data-go="${i}" data-cat="${c}">${c} (${k})</button></li>`).join(''));
+  const show = (i) => $$('img', preview).forEach((im, j) => im.classList.toggle('on', i === j));
+  show(0);
+  $$('#index a').forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => show(+a.dataset.i))));
+
+  // go to a series: the track is n-1 steps long
+  const goTo = (i) => {
+    const top = track.getBoundingClientRect().top + scrollY, run = track.offsetHeight - innerHeight;
+    scrollTo({ top: motion ? top + (run * i) / (n - 1) : $$('.shot')[i].getBoundingClientRect().top + scrollY - 90 });
+  };
+  const view = (v) => {
+    root.classList.toggle('as-index', v === 'index');
+    $$('.switch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v));
+    scrollTo({ top: 0, behavior: 'instant' });
+  };
+  $$('.switch button').forEach((b) => b.addEventListener('click', () => view(b.dataset.view)));
+  list.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); view('slider'); requestAnimationFrame(() => goTo(+a.dataset.i)); });
+  filters.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) goTo(+b.dataset.go); });
+
+  // films play only while their frame is the one being looked at, and only if the visitor has not paused them
+  let paused = false, onScreen = true, active = 0;
+  const play = () => data.forEach((d, i) => { const v = d.video; if (!v) return; const want = motion && !paused && onScreen && i === active; if (want && v.paused) v.play().catch(() => {}); else if (!want && !v.paused) v.pause(); });
+  if (motion) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; play(); }).observe(track);
+  $('#hold').addEventListener('click', (e) => { paused = !paused; e.target.textContent = paused ? 'Play films' : 'Pause films'; play(); });
+
+  const small = () => innerWidth < 861, smooth = (t) => t * t * (3 - 2 * t);
+  const draw = (f, seg) => {
+    const near = Math.round(f), nb = small() ? 0 : .5;
+    shots.forEach((el, i) => {
+      const d = i - f, ad = Math.abs(d);
+      const o = small() ? Math.max(0, 1 - ad * 1.7) : ad <= 1 ? 1 - nb * ad : Math.max(0, nb * (1 - (ad - 1) / .6));
+      el.style.setProperty('--d', d); el.style.setProperty('--s', 1 - (small() ? .1 : .58) * Math.min(1, ad));
+      el.style.setProperty('--o', o); el.style.setProperty('--v', o > .01 ? 'visible' : 'hidden'); el.style.setProperty('--m', Math.max(0, 1 - ad * 3));
+      const c = Math.min(1, Math.max(0, (ad - .1) / .3));
+      for (const g of [names.children[i], titles.children[i]]) { g.style.setProperty('--o', 1 - c); g.style.setProperty('--c', `${c * 50}%`); }
+      back.children[i].style.setProperty('--o', Math.max(0, 1 - ad * 1.3));
+    });
+    $('#no').textContent = String(near + 1).padStart(2, '0'); $('#exp').innerHTML = data[near].exp.split(',').map((x) => `<span>${x}</span>`).join('');
+    $$('.filters button').forEach((b) => b.setAttribute('aria-current', b.dataset.cat === 'All' ? near === -1 : data[near].cat === b.dataset.cat));
+    if (near !== active) { active = near; play(); }
+  };
+  if (motion) { draw(0); window.STORY = { work(p, el, { seg }) { const raw = seg(p, 0, 1) * (n - 1), i = Math.min(n - 2, Math.floor(raw)); draw(Math.min(n - 1, i + smooth(seg(raw - i, .25, .75))), seg); } }; }
+  else $$('.shot video').forEach((v) => v.removeAttribute('autoplay'));
+
+  const bar = $('header'), word = () => bar.classList.toggle('plain', !root.classList.contains('as-index') && track.getBoundingClientRect().bottom < 90);
+  addEventListener('scroll', word, { passive: true }); word();
+
+  // free days
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let at = new Date(today.getFullYear(), today.getMonth(), 1), chosen = '';
+  const taken = (d) => (((d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) * 2654435761) >>> 0) % 100 < ([0, 6].includes(d.getDay()) ? 52 : 20); // sample calendar
+  const last = new Date(today.getFullYear(), today.getMonth() + 11, 1);
+  const fmt = new Intl.DateTimeFormat('en-IE', { month: 'long', year: 'numeric' }), full = new Intl.DateTimeFormat('en-IE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  function calendar() {
+    $('#month').textContent = fmt.format(at);
+    $('#prev').disabled = at <= new Date(today.getFullYear(), today.getMonth(), 1); $('#next').disabled = at >= last;
+    const first = (at.getDay() + 6) % 7, days = new Date(at.getFullYear(), at.getMonth() + 1, 0).getDate();
+    $('#days').innerHTML = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<li class="dow" aria-hidden="true">${d}</li>`).join('') + '<li></li>'.repeat(first)
+      + Array.from({ length: days }, (_, k) => {
+        const d = new Date(at.getFullYear(), at.getMonth(), k + 1), key = d.toLocaleDateString('en-CA'), off = d <= today || taken(d);
+        return `<li><button type="button" class="pick" data-d="${key}" aria-pressed="${key === chosen}" ${off ? 'disabled' : ''} aria-label="${full.format(d)}${off ? ', not available' : ''}">${k + 1}</button></li>`;
+      }).join('');
+  }
+  $('#days').addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (!b) return; chosen = b.dataset.d; $('#date').value = full.format(new Date(chosen + 'T12:00')); $('#date').setCustomValidity(''); calendar(); });
+  $('#prev').addEventListener('click', () => { at = new Date(at.getFullYear(), at.getMonth() - 1, 1); calendar(); });
+  $('#next').addEventListener('click', () => { at = new Date(at.getFullYear(), at.getMonth() + 1, 1); calendar(); });
+  $('#date').addEventListener('invalid', () => $('#date').setCustomValidity('Pick a free day in the calendar.'));
+  calendar();
+  $('#booked').textContent = `${new Date(today.getFullYear(), today.getMonth() + 1).toLocaleString('en-IE', { month: 'long' })} onward is open for bookings`;
+
+  // the contact sheet: her own pictures in black and white, two rows, one frame marked with red pencil
+  const sheet = $('.sheet');
+  [...data, ...data.slice().reverse()].forEach((d, i) => sheet.insertAdjacentHTML('beforeend', `<figure><img src="${src(d)}" alt="" loading="lazy"><b>${String(i + 1).padStart(2, '0')}A</b>${i === 8 ? '<svg viewBox="0 0 100 60" width="130%" height="150%" style="left:-15%;top:-22%" aria-hidden="true"><path d="M52 4C22 2 4 16 6 32c2 18 32 26 60 22 24-4 32-22 24-38C84 6 60 2 38 6" fill="none" stroke="#e5482d" stroke-width="1.8" stroke-linecap="round"/></svg>' : ''}</figure>`));
+
+  // the strip of film under the page, each frame twice so it can loop
+  $('.strip').innerHTML = [...data, ...data].map((d) => `<img src="${src(d)}" alt="" loading="lazy">`).join('');
+})();
+</script>
+<script src="/templates/calder/assets/story.js"></script>
+</body>
+</html>
