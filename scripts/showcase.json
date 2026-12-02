@@ -1,5 +1,20 @@
 [
   {
+    "slug": "opal",
+    "dir": "hair-nail-salon/opal",
+    "name": "Opal",
+    "kind": {
+      "en": "Hair and nail salon",
+      "es": "Peluquería y manicura",
+      "pt": "Cabeleireiro e unhas"
+    },
+    "line": {
+      "en": "A stroke of chrome polish paints the hands into the hair, and the shade you pick follows you into the booking.",
+      "es": "Un trazo de esmalte cromado pinta las manos hasta convertirlas en cabello, y el tono que eliges te sigue hasta la reserva.",
+      "pt": "Um traço de verniz cromado pinta as mãos até se tornarem cabelo, e o tom que escolhe acompanha-o até à marcação."
+    }
+  },
+  {
     "slug": "calder",
     "dir": "photographer/calder",
     "name": "Noor Calder",

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opal | Hair and nails in Cork city</title>
+<meta name="description" content="Cut, colour, gel and nail art in one chair, one visit. Pick your shade, see the afternoon laid out, and book with a deposit.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Hallmark · theme: custom · idea: "one chair, one afternoon: a stroke of chrome polish paints the hands into the hair, and the shade you pick follows you into the booking" · nav: chrome italic name, plain links, one chrome button · footer: a mirror holding the room, hours either side · posture: Committed · job: book with a deposit */
+:root{
+  --color-white:#fcfdff;--color-glint:oklch(1 0 0 / .25);--color-glint-2:oklch(1 0 0 / .28);--color-error:#ff8a7a;--color-error-ink:#ffb3a8;--color-frame:#b9bfd6;--color-night:#0d1122;--color-night-2:#151a31;--color-night-3:#1e2441;--color-pearl:#eef0f7;--color-shade:#d9dce8;
+  --color-mute:oklch(0.94 0.012 270 / .82);--color-line:oklch(0.94 0.012 270 / .22);--color-veil:oklch(0.17 0.04 270 / .7);--color-clear:oklch(0.17 0.04 270 / 0);
+  --chrome:linear-gradient(105deg,#e7eaf5 0%,#8f98b6 26%,#f6f7fc 48%,#a3abc6 70%,#e1e5f2 100%);
+  --font-display:"Bodoni Moda","Didot",serif;--font-body:"Hanken Grotesk",system-ui,sans-serif;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:112px;
+  --gutter:clamp(16px,4vw,64px);--text-small:0.875rem;--text-body:1.0625rem;--text-title:clamp(1.4rem,2.2vw,2.1rem);--text-big:clamp(2.7rem,6.6vw,7rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--color-night);color:var(--color-pearl);font:400 var(--text-body)/1.55 var(--font-body);font-synthesis:none}
+::selection{background:var(--color-shade);color:var(--color-night)}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+h1,h2,h3{font:italic 400 var(--text-big)/1.04 var(--font-display);letter-spacing:-.015em;text-wrap:balance;min-width:0;overflow-wrap:break-word}
+h2{font-size:clamp(2.4rem,5vw,5.2rem)}
+p{max-width:46ch;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--color-shade);outline-offset:4px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-grid;place-items:center;min-height:52px;padding:0 var(--space-xl);border:0;border-radius:99px;background:var(--chrome);color:var(--color-night);font:600 var(--text-small) var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:filter .25s var(--ease-out)}
+.btn:hover{filter:brightness(1.12) saturate(1.2)}
+.btn:active,.chip:active,.sw:active{translate:0 1px}
+.small{font-size:.9375rem;color:var(--color-pearl);opacity:.82}
+.link{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;min-height:44px;padding:0 var(--space-xs)}
+
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:var(--space-lg);padding:var(--space-md) var(--gutter);background:linear-gradient(var(--color-veil),var(--color-clear))}
+header.plain{background:var(--color-night)}
+.brand{font:italic 500 2rem/1 var(--font-display);text-decoration:none;white-space:nowrap}
+nav{display:flex;align-items:center;gap:var(--space-lg)}
+nav a:not(.btn){display:grid;align-items:center;min-height:44px;font-size:var(--text-small);text-decoration:none}
+nav a:not(.btn):hover{text-decoration:underline}
+nav .btn{min-height:44px;padding:0 var(--space-lg)}
+html:not(.motion) #hold{display:none}
+
+.stage{position:relative;height:100svh;min-height:580px;overflow:hidden}
+.motion .track{position:relative;height:var(--len,320svh)}
+.motion .stage{position:sticky;top:0;min-height:0}
+
+/* 1. hands, and a stroke of chrome polish that paints them into the hair */
+#open .hands{position:absolute;inset:0}
+#open .hands video,#open .hands img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.paint{position:absolute;inset:0;width:100%;height:100%}
+.paint .edge,.paint .stroke{fill:none;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--k,0))}
+.paint .edge{stroke:url(#chrome);stroke-width:760;opacity:calc(1 - var(--fin,0))}
+.paint .stroke{stroke:var(--color-white);stroke-width:716}
+.paint .all{opacity:var(--fin,0)}
+.paint image{filter:saturate(1.05)}
+html:not(.motion) .paint{display:none}
+.copy{position:absolute;z-index:3;left:var(--gutter);bottom:var(--space-2xl);display:grid;gap:var(--space-md);justify-items:start;max-width:min(44rem,58vw)}
+.copy h1{font-size:clamp(2.8rem,6.4vw,6.8rem)}
+.copy.t1{opacity:calc(1 - var(--a,0));translate:0 calc(var(--a,0) * -30px)}
+.copy.t2{opacity:var(--b,0);translate:0 calc((1 - var(--b,0)) * 40px)}
+.copy.t2 h2{font-size:clamp(2.6rem,6vw,6.4rem)}
+html:not(.motion) .copy.t2{display:none}
+.shadeup{position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(var(--color-clear),var(--color-veil));pointer-events:none;z-index:2}
+.static-hair{display:none}
+html:not(.motion) .static-hair{display:block;position:relative;aspect-ratio:16/9;margin:var(--space-lg) var(--gutter) 0}
+html:not(.motion) .stage{height:auto;min-height:0;padding-top:0}
+html:not(.motion) #open .hands{position:relative;aspect-ratio:16/9;margin:96px var(--gutter) 0}
+html:not(.motion) .copy{position:static;padding:var(--space-lg) var(--gutter)}
+html:not(.motion) .shadeup{display:none}
+
+/* 2. the shade, which then follows you to the booking */
+#shade{padding:var(--space-3xl) var(--gutter);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--space-2xl);align-items:center;background:var(--color-night-2)}
+#shade h2{margin-bottom:var(--space-lg)}
+.kinds{display:flex;gap:var(--space-xs);margin-bottom:var(--space-lg)}
+.chip{min-height:48px;padding:0 var(--space-lg);border:1px solid var(--color-line);border-radius:99px;background:none;color:inherit;font:500 var(--text-small) var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--color-pearl);color:var(--color-night);border-color:var(--color-pearl)}
+fieldset{border:0;min-width:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sws{display:flex;gap:var(--space-md);flex-wrap:wrap;padding:var(--space-xs)}
+.sw{position:relative;display:block}
+.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.sw span{display:block;width:52px;height:52px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--color-glint),inset 6px 8px 14px var(--color-glint-2);transition:scale .25s var(--ease-out)}
+.sw input:checked + span{scale:1.18;box-shadow:inset 0 0 0 1px var(--color-glint),inset 6px 8px 14px var(--color-glint-2),0 0 0 3px var(--color-night-2),0 0 0 5px var(--color-pearl)}
+.sw input:focus-visible + span{outline:2px solid var(--color-shade);outline-offset:6px}
+#shade .name{margin-top:var(--space-xl);font:italic 400 clamp(2.4rem,5vw,4.6rem)/1.04 var(--font-display);color:var(--color-shade)}
+#shade .desc{margin-top:var(--space-sm);font-size:var(--text-title);line-height:1.3;max-width:28ch}
+#shade .go{margin-top:var(--space-xl)}
+.almond{position:relative;justify-self:center;width:min(100%,32rem);aspect-ratio:3/4;border-radius:50% 50% 46% 46% / 38% 38% 62% 62%;overflow:hidden;background:var(--color-night-3);box-shadow:0 0 0 1px var(--color-line),0 0 0 14px var(--color-night-2),0 0 0 15px var(--shade-line,var(--color-line))}
+.almond img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease-out),scale 1.4s var(--ease-out);scale:1.06}
+.almond img.on{opacity:1;scale:1}
+
+/* 3. one afternoon in the chair */
+#visit{--len:560svh;background:var(--color-night)}
+#visit .stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:var(--space-2xl);align-items:center;padding:var(--space-3xl) var(--gutter) var(--space-2xl)}
+.clock{font:italic 400 clamp(6rem,19vw,19rem)/.86 var(--font-display);font-variant-numeric:tabular-nums}
+.step h3{font:500 var(--text-title)/1.2 var(--font-body);margin-top:var(--space-md)}
+.step p{margin-top:var(--space-xs);font-size:var(--text-title);line-height:1.3;max-width:30ch}
+.tally{margin-top:var(--space-lg);display:flex;gap:var(--space-xl);flex-wrap:wrap;font:500 1rem var(--font-body);color:var(--color-pearl)}
+.tally b{display:block;font:italic 400 1.9rem/1.1 var(--font-display);color:var(--color-pearl)}
+.ticks{display:flex;gap:var(--space-xs);margin-top:var(--space-lg)}
+.ticks i{height:3px;width:44px;background:var(--color-line)}
+.ticks i.on{background:var(--color-shade)}
+.steps{display:grid;gap:var(--space-xl)}
+.pics{position:relative;justify-self:end;margin-right:calc(var(--gutter) * -1);width:min(100%,34rem);aspect-ratio:3/4;border-radius:999px 0 0 999px;overflow:hidden;background:var(--color-night-3);box-shadow:0 0 0 1px var(--color-line)}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--o,0)}
+html:not(.motion) #visit .stage{display:block;height:auto;padding:var(--space-3xl) var(--gutter)}
+html:not(.motion) .pics{display:none}
+html:not(.motion) .step{margin-bottom:var(--space-xl)}
+html:not(.motion) .ticks,html:not(.motion) .tally{display:none}
+html:not(.motion) .step .clock{font-size:4rem}
+
+/* 4. book */
+#book{padding:var(--space-3xl) var(--gutter);background:var(--color-night-2);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--space-2xl);align-items:start}
+#book>h2{grid-column:1/-1}
+.group{margin-bottom:var(--space-xl)}
+.group h3{font-size:var(--text-title);margin-bottom:var(--space-sm)}
+.svc{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:var(--space-md);align-items:center;padding:var(--space-md) 0;border-top:1px solid var(--color-line);cursor:pointer}
+.svc:last-child{border-bottom:1px solid var(--color-line)}
+.svc input{width:24px;height:24px;accent-color:var(--color-shade);margin:0}
+.svc b{font-weight:500}
+.svc small{display:block;color:var(--color-pearl);opacity:.8;font-size:.9375rem}
+.svc em{font:italic 400 1.4rem/1 var(--font-display);white-space:nowrap}
+.sum{position:sticky;top:96px;display:grid;gap:var(--space-lg);padding:var(--space-xl);border-radius:var(--space-lg);background:var(--color-night-3)}
+.sum output{font:italic 400 clamp(4.6rem,8vw,8rem)/.9 var(--font-display);display:block}
+.sum dl{display:grid;gap:var(--space-xs)}
+.sum dl div{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-xs) 0;border-top:1px solid var(--color-line)}
+.sum dd{text-align:right}
+.dots{display:flex;gap:var(--space-xs);justify-content:flex-end}
+.dots i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--color-glint)}
+.cal header{position:static;display:flex;justify-content:space-between;align-items:center;padding:0 0 var(--space-sm);background:none}
+.cal h3{font-size:var(--text-title)}
+.cal .nav{display:flex;gap:var(--space-2xs)}
+.cal .nav button{min-height:44px;padding:0 var(--space-md);background:none;border:1px solid var(--color-line);color:inherit;cursor:pointer;font:inherit}
+.cal .nav button:disabled{background:var(--color-night-3);color:var(--color-mute);border-color:transparent;cursor:not-allowed}
+.days{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.days .dow{padding:var(--space-xs) 0;text-align:center;color:var(--color-mute);font-size:var(--text-small)}
+.pick{min-height:48px;width:100%;background:none;border:1px solid var(--color-mute);color:var(--color-pearl);font:inherit;font-size:var(--text-small);cursor:pointer}
+.pick:hover:not(:disabled){border-color:var(--color-pearl)}
+.pick:disabled{background:var(--color-night-3);color:var(--color-mute);border-color:transparent;text-decoration:line-through;cursor:not-allowed}
+.pick[aria-pressed="true"]{background:var(--color-pearl);color:var(--color-night);border-color:var(--color-pearl)}
+.times{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-md)}
+.times .pick{width:auto;padding:0 var(--space-md)}
+form{display:grid;gap:var(--space-lg);margin-top:var(--space-xl)}
+form label{display:grid;gap:var(--space-2xs);font-size:var(--text-small);color:var(--color-mute)}
+form input:not([type=checkbox]),form select{width:100%;min-width:0;height:56px;padding:0;border:0;border-bottom:1px solid var(--color-pearl);border-radius:0;background:var(--color-night-2);color:var(--color-pearl);color-scheme:dark;font:italic 400 1.5rem var(--font-display)}
+form input:user-invalid{border-bottom:3px solid var(--color-error)}
+form .btn{justify-self:start;min-height:56px}
+#err{min-height:1.5em;color:var(--color-error-ink)}
+
+/* 5. the mirror */
+footer{padding:var(--space-3xl) var(--gutter) var(--space-xl);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:var(--space-xl);align-items:center}
+.mirror{aspect-ratio:3/4;border-radius:999px;overflow:hidden;box-shadow:0 0 0 2px var(--color-frame),0 0 0 10px var(--color-night),0 0 0 11px var(--color-frame)}
+.mirror img{width:100%;height:100%;object-fit:cover}
+footer dl{display:grid;gap:var(--space-xs)}
+footer dl div{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-xs) 0;border-bottom:1px solid var(--color-line)}
+footer h2{font-size:clamp(2rem,3.6vw,3.4rem);margin-bottom:var(--space-md)}
+footer .end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-md);padding-top:var(--space-xl)}
+footer .end p{max-width:none}
+#hold{color:var(--color-pearl)}
+
+@media (max-width:860px){
+  header nav a:not(.btn),#hold{display:none}
+  .copy{right:var(--gutter);bottom:var(--space-xl);max-width:none}
+  .copy h1{font-size:clamp(2.6rem,12vw,3.8rem)}
+  #open .hands video,#open .hands img{object-position:68% 50%}
+  #shade,#book{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+  #visit .stage{grid-template-columns:minmax(0,1fr);gap:var(--space-md);padding:84px var(--gutter) var(--space-lg);align-content:start}
+  .pics{order:-1;width:min(70%,18rem);justify-self:start}
+  .clock{font-size:5rem}
+  .step p{font-size:1.15rem}
+  .sum{position:static}
+  #shade .almond{order:-1;width:min(70%,16rem);justify-self:start}
+  .pics{margin-right:calc(var(--gutter) * -1);width:min(80%,20rem);border-radius:999px 0 0 999px}
+  footer{grid-template-columns:minmax(0,1fr)}
+  .mirror{width:min(70%,18rem)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.sw span,.almond img{transition:none}}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#open" data-s="brand">Opal</a>
+  <nav aria-label="Main"><button class="link" id="hold" type="button">Pause film</button><a href="#shade">Shades</a><a href="#visit">Your visit</a><a class="btn" href="#book">Book a chair</a></nav>
+</header>
+
+<main>
+<section class="track" id="open">
+  <div class="stage">
+    <div class="hands"><video id="hands" muted loop playsinline preload="auto" poster="/templates/opal/assets/hands.webp" aria-label="A woman's hands on dark blue silk, chrome pearl nails catching the light"><source src="/templates/opal/assets/hands.mp4" type="video/mp4"></video></div>
+    <svg class="paint" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7eaf5"/><stop offset=".3" stop-color="#8f98b6"/><stop offset=".5" stop-color="#f6f7fc"/><stop offset=".72" stop-color="#a3abc6"/><stop offset="1" stop-color="#e1e5f2"/></linearGradient>
+        <mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><path class="stroke" pathLength="1" d="M1900 140C1500 -120 1250 760 860 480S320 880 -260 560"/><rect class="all" width="1600" height="900" fill="#fff"/></mask>
+      </defs>
+      <path class="edge" pathLength="1" d="M1900 140C1500 -120 1250 760 860 480S320 880 -260 560"/>
+      <image href="/templates/opal/assets/hair.webp" width="1600" height="900" preserveAspectRatio="xMidYMid slice" mask="url(#reveal)"/>
+    </svg>
+    <div class="shadeup"></div>
+    <div class="copy t1"><h1>Nails and hair, in one chair.</h1><p>Cork city. Cut, colour and nails in one visit, with one deposit.</p><a class="btn" href="#book">Book a chair</a></div>
+    <div class="copy t2"><h2>Colour, cut and gloss. Then nails, without moving seats.</h2></div>
+  </div>
+</section>
+<figure class="static-hair"><img class="cover" src="/templates/opal/assets/hair.webp" alt="A woman from behind with long glossy hair and soft caramel balayage"></figure>
+
+<section id="shade" data-shot>
+  <div>
+    <h2>Pick your shade.</h2>
+    <div class="kinds" role="group" aria-label="What are you choosing"><button class="chip" type="button" aria-pressed="true" data-kind="nails">Nails</button><button class="chip" type="button" aria-pressed="false" data-kind="hair">Hair</button></div>
+    <fieldset data-kind="nails"><legend>Nail shade</legend><div class="sws" id="nails"></div></fieldset>
+    <fieldset data-kind="hair" hidden><legend>Hair colour</legend><div class="sws" id="hair"></div></fieldset>
+    <p class="name" id="name"></p>
+    <p class="desc" id="desc"></p>
+    <a class="btn go" href="#book">Book with these</a>
+  </div>
+  <div class="almond" id="almond" aria-hidden="true"></div>
+</section>
+
+<section class="track" id="visit" aria-label="One afternoon in the chair">
+  <div class="stage">
+    <div class="steps">
+      <div>
+        <p class="clock" id="time">10:00</p>
+        <div class="step"><h3 id="stepName">Consultation</h3><p id="stepText">We look at your hair, your hands and your diary, and agree what fits in the time.</p></div>
+        <div class="tally"><span>So far<b id="sofar">€0</b></span><span>In the chair<b id="mins">0 min</b></span></div>
+        <div class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="list" hidden></div>
+    </div>
+    <div class="pics" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="book" data-shot>
+  <h2>Book your chair.</h2>
+  <div>
+    <div class="group"><h3>Nails</h3><div id="nailsSvc"></div></div>
+    <div class="group"><h3>Hair</h3><div id="hairSvc"></div></div>
+    <div class="cal group">
+      <header><h3 id="month" aria-live="polite"></h3><div class="nav"><button type="button" id="prev">Earlier</button><button type="button" id="next">Later</button></div></header>
+      <ol class="days" id="days"></ol>
+      <div class="times" id="times" role="group" aria-label="Start time"></div>
+      <p class="small" style="margin-top:12px">Open Tuesday to Saturday. Crossed days are full. Sample calendar.</p>
+    </div>
+  </div>
+  <aside class="sum" aria-live="polite">
+    <p class="small">Your visit</p>
+    <output id="total">€0</output>
+    <dl><div><dt>Time in the chair</dt><dd id="sumMins">0 min</dd></div><div><dt>Deposit to hold it, 50%</dt><dd id="sumDep">€0</dd></div><div><dt>Shades</dt><dd id="sumShade" class="dots"></dd></div><div><dt>Day</dt><dd id="sumDay">Not chosen</dd></div></dl>
+    <form id="request" novalidate>
+      <label>Stylist<select id="who"><option>Anyone free</option><option>Ines, colour</option><option>Mara, nails</option><option>Joss, cutting</option></select></label>
+      <label>Your name<input id="nm" autocomplete="name" required></label>
+      <label>Phone<input id="ph" type="tel" autocomplete="tel" required></label>
+      <p id="err" role="alert"></p>
+      <button class="btn">Email this request</button>
+      <p class="small">Opens your email app. A 50% deposit holds the slot once we confirm; on this sample page nothing is charged.</p>
+    </form>
+    <p class="small">Sample salon and sample prices, for demonstration.</p>
+  </aside>
+</section>
+</main>
+
+<footer>
+  <div><h2>Come and sit down.</h2><p class="small">Quay Lane, Cork city. Colour needs a patch test 48 hours before your first visit.</p></div>
+  <div class="mirror"><img src="/templates/opal/assets/interior.webp" alt="The salon at dusk: navy walls, arched mirrors and two styling chairs" loading="lazy"></div>
+  <dl><div><dt>Tuesday to Friday</dt><dd>9:00 to 18:00</dd></div><div><dt>Saturday</dt><dd>9:00 to 17:00</dd></div><div><dt>Sunday and Monday</dt><dd>Closed</dd></div></dl>
+  <div class="end small"><p><span data-s="brand">Opal</span> is a demonstration business. Pictures and film are AI generated.</p><p><a data-s="email" data-href="mailto:" href="mailto:hello@example.com">hello@example.com</a> &nbsp; <span data-s="phone">+353 21 000 0000</span></p></div>
+</footer>
+
+<script src="/templates/opal/site.config.js"></script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const root = document.documentElement, motion = root.classList.contains('motion');
+  const euro = (n) => `€${n.toLocaleString('en-IE')}`;
+
+  // ---- shades
+  const SHADES = {
+    nails: [['n1', 'Chrome pearl', '#d9dce8', 'Mirror finish, lit from inside. Goes over any gel set.'], ['n2', 'Cherry cola', '#6b1020', 'Deep, glossy and a little dangerous.'], ['n3', 'Milk rose', '#e6b8b0', 'A sheer pink that grows out gently.'], ['n4', 'Midnight', '#1c2a5a', 'Navy so dark it reads black until the light moves.'], ['n5', 'Gold leaf', '#c9a24a', 'Real flakes under clear gel, over a nude base.']],
+    hair: [['h1', 'Espresso', '#2b1a14', 'Rich, even brown with a glassy gloss.'], ['h2', 'Honey balayage', '#b98a4f', 'Painted by hand, softly grown out, never stripy.'], ['h3', 'Copper', '#a64b2a', 'Warm and bright, toned to stay that way.'], ['h4', 'Ash blonde', '#c9bda6', 'Cool and creamy, lifted in more than one visit.'], ['h5', 'Plum black', '#2a1626', 'Black with a violet sheen when the sun finds it.']],
+  };
+  const pick = { nails: 'Chrome pearl', hair: 'Honey balayage' };
+  const almond = $('#almond');
+  for (const [kind, list] of Object.entries(SHADES)) {
+    $('#' + kind).innerHTML = list.map(([id, name, hex], i) => `<label class="sw"><input type="radio" name="${kind}" value="${name}" ${(kind === 'nails' && i === 0) || (kind === 'hair' && i === 1) ? 'checked' : ''} aria-label="${name}" data-id="${id}"><span style="--c:${hex}"></span></label>`).join('');
+    list.forEach(([id, name], i) => almond.insertAdjacentHTML('beforeend', `<img data-id="${id}" src="/templates/opal/assets/${id}.webp" alt="" loading="${i ? 'lazy' : 'eager'}">`));
+  }
+  let kind = 'nails';
+  function shade(kindNow) {
+    const [id, name, hex, desc] = SHADES[kindNow].find((s) => s[1] === pick[kindNow]);
+    $('#name').textContent = name; $('#desc').textContent = desc;
+    $$('img', almond).forEach((im) => im.classList.toggle('on', im.dataset.id === id));
+    root.style.setProperty('--color-shade', hex === '#2b1a14' || hex === '#2a1626' || hex === '#6b1020' || hex === '#1c2a5a' ? '#d9dce8' : hex);
+    const col = (k) => SHADES[k].find((x) => x[1] === pick[k])[2]; $('#sumShade').innerHTML = `<i title="${pick.nails}" style="--c:${col('nails')}"></i><i title="${pick.hair}" style="--c:${col('hair')}"></i>`; $('#sumShade').setAttribute('aria-label', `${pick.nails} nails, ${pick.hair} hair`);
+  }
+  $$('.sws input').forEach((r) => r.addEventListener('change', () => { pick[r.name] = r.value; kind = r.name; shade(kind); }));
+  $$('.chip').forEach((c) => c.addEventListener('click', () => {
+    kind = c.dataset.kind; $$('.chip').forEach((o) => o.setAttribute('aria-pressed', o === c));
+    $$('fieldset[data-kind]').forEach((f) => (f.hidden = f.dataset.kind !== kind)); shade(kind);
+  }));
+
+  // ---- the afternoon
+  const STEPS = [['10:00', 'Consultation', 'We look at your hair, your hands and your diary, and agree what fits in the time.', 0, 0, 's1'], ['10:20', 'The colour goes on', 'Caramel painted by hand, sections on foil, while your nails are still bare.', 95, 50, 's2'], ['11:10', 'Nails while it develops', 'Shape, cuticle care and gel colour at the desk beside your chair.', 42, 50, 's3'], ['12:00', 'Cure and rinse', 'Sixty seconds under the lamp for each hand, then your hair is toned and washed.', 0, 40, 's4'], ['12:40', 'Cut, blow-dry, mirror', 'Trimmed, shaped and styled, then the mirror. Out by one.', 48, 50, 's5']];
+  const pics = $('.pics'), ticks = $$('.ticks i'), list = $('#visit .list');
+  STEPS.forEach(([t, n, x, c, m, id], i) => {
+    pics.insertAdjacentHTML('beforeend', `<img data-n="${i}" src="/templates/opal/assets/${id}.webp" alt="" loading="${i ? 'lazy' : 'eager'}" style="--o:${i ? 0 : 1}">`);
+    list.insertAdjacentHTML('beforeend', `<div class="step"><p class="clock">${t}</p><h3>${n}</h3><p>${x}</p></div>`);
+  });
+  if (!motion) { list.hidden = false; $('#visit .steps > div:first-child').hidden = true; }
+  const upto = (i, k) => STEPS.slice(0, i + 1).reduce((a, s) => a + s[k], 0);
+  const smooth = (t) => t * t * (3 - 2 * t);
+  let stepNow = -1;
+  function visit(f) {
+    const i = Math.round(f), s = STEPS[i];
+    $$('img', pics).forEach((im, j) => im.style.setProperty('--o', Math.max(0, 1 - Math.abs(j - f) * 1.8)));
+    if (i === stepNow) return; stepNow = i;
+    $('#time').textContent = s[0]; $('#stepName').textContent = s[1]; $('#stepText').textContent = s[2];
+    $('#sofar').textContent = euro(upto(i, 3)); const [hh, mm] = s[0].split(':').map(Number); $('#mins').textContent = `${hh * 60 + mm - 600} min`;
+    ticks.forEach((t, j) => t.classList.toggle('on', j <= i));
+  }
+
+  // ---- the hero film
+  const hands = $('#hands'); let paused = false, seen = true;
+  const play = () => { if (!motion) return; const want = !paused && seen; if (want && hands.paused) hands.play().catch(() => {}); else if (!want && !hands.paused) hands.pause(); };
+  if (motion) new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }).observe($('#open'));
+  $('#hold').addEventListener('click', (e) => { paused = !paused; e.target.textContent = paused ? 'Play film' : 'Pause film'; play(); });
+  const bar = $('header');
+  addEventListener('scroll', () => bar.classList.toggle('plain', $('#open').getBoundingClientRect().bottom < 90), { passive: true });
+
+  window.STORY = {
+    open(p, el, { seg, ease }) {
+      el.style.setProperty('--k', ease(seg(p, .06, .62)));
+      el.style.setProperty('--fin', seg(p, .6, .72));
+      el.style.setProperty('--a', seg(p, .34, .5));
+      el.style.setProperty('--b', ease(seg(p, .56, .74)));
+    },
+    visit(p, el, { seg }) { const raw = seg(p, .02, .98) * (STEPS.length - 1), i = Math.min(STEPS.length - 2, Math.floor(raw)); visit(Math.min(STEPS.length - 1, i + smooth(seg(raw - i, .25, .75)))); },
+  };
+  shade('nails'); if (motion) visit(0); else $$('img', pics).forEach((im) => (im.style.display = 'none'));
+
+  // ---- the booking
+  const SVC = { nails: [['Gel manicure', 60, 38], ['Chrome or nail art, on top', 30, 18], ['Gel extensions', 90, 58], ['Pedicure with polish', 60, 40]], hair: [['Cut and blow-dry', 60, 48], ['Colour, full head', 120, 95], ['Balayage', 180, 140], ['Gloss and treatment', 45, 35]] };
+  const chosen = new Set();
+  for (const [group, items] of Object.entries(SVC)) $('#' + group + 'Svc').innerHTML = items.map(([n, m, c]) => `<label class="svc"><input type="checkbox" data-n="${n}" data-m="${m}" data-c="${c}"><span><b>${n}</b><small>${m} min</small></span><em>${euro(c)}</em></label>`).join('');
+  let day = '', slot = '';
+  function sum() {
+    const boxes = $$('.svc input:checked'), c = boxes.reduce((a, b) => a + +b.dataset.c, 0), m = boxes.reduce((a, b) => a + +b.dataset.m, 0);
+    $('#total').textContent = euro(c); $('#sumMins').textContent = `${m} min`; $('#sumDep').textContent = euro(Math.round(c / 2));
+    $('#sumDay').textContent = day ? `${new Intl.DateTimeFormat('en-IE', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(day + 'T12:00'))}${slot ? ', ' + slot : ''}` : 'Not chosen';
+    return { boxes, c, m };
+  }
+  $('#book').addEventListener('change', (e) => { if (e.target.matches('.svc input')) { slot = ''; sum(); times(); } });
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let at = new Date(today.getFullYear(), today.getMonth(), 1);
+  const last = new Date(today.getFullYear(), today.getMonth() + 2, 1);
+  const full = new Intl.DateTimeFormat('en-IE', { weekday: 'long', day: 'numeric', month: 'long' }), fmt = new Intl.DateTimeFormat('en-IE', { month: 'long', year: 'numeric' });
+  const hash = (k) => ((k * 2654435761) >>> 0) % 100; // sample availability
+  const closed = (d) => d.getDay() === 0 || d.getDay() === 1 || d <= today;
+  const full_ = (d) => hash(d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) < 26;
+  function calendar() {
+    $('#month').textContent = fmt.format(at);
+    $('#prev').disabled = at <= new Date(today.getFullYear(), today.getMonth(), 1); $('#next').disabled = at >= last;
+    const first = (at.getDay() + 6) % 7, n = new Date(at.getFullYear(), at.getMonth() + 1, 0).getDate();
+    $('#days').innerHTML = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<li class="dow" aria-hidden="true">${d}</li>`).join('') + '<li></li>'.repeat(first)
+      + Array.from({ length: n }, (_, k) => { const d = new Date(at.getFullYear(), at.getMonth(), k + 1), key = d.toLocaleDateString('en-CA'), off = closed(d) || full_(d); return `<li><button type="button" class="pick" data-d="${key}" aria-pressed="${key === day}" ${off ? 'disabled' : ''} aria-label="${full.format(d)}${off ? ', not available' : ''}">${k + 1}</button></li>`; }).join('');
+  }
+  function times() {
+    const { m } = sum(); const box = $('#times');
+    if (!day) { box.innerHTML = ''; return; }
+    if (!m) { box.innerHTML = '<p class="small">Choose what you are booking to see start times.</p>'; return; }
+    const close = new Date(day + 'T12:00').getDay() === 6 ? 17 * 60 : 18 * 60, out = [];
+    for (let t = 9 * 60; t + m <= close; t += 30) if (hash(+day.replaceAll('-', '') + t) > 30) out.push(`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`);
+    box.innerHTML = out.length ? out.map((t) => `<button type="button" class="pick" aria-pressed="${t === slot}" data-t="${t}">${t}</button>`).join('') : '<p class="small">No start time fits that visit on this day. Try another day.</p>';
+  }
+  $('#days').addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (!b) return; day = b.dataset.d; slot = ''; calendar(); times(); });
+  $('#times').addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (!b) return; slot = b.dataset.t; times(); sum(); });
+  $('#prev').addEventListener('click', () => { at = new Date(at.getFullYear(), at.getMonth() - 1, 1); calendar(); });
+  $('#next').addEventListener('click', () => { at = new Date(at.getFullYear(), at.getMonth() + 1, 1); calendar(); });
+  calendar(); sum();
+  $('#request').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { boxes, c, m } = sum(), err = $('#err');
+    const missing = !boxes.length ? 'Choose at least one service.' : !day ? 'Pick a day.' : !slot ? 'Pick a start time.' : !$('#nm').value.trim() ? 'Add your name.' : !$('#ph').value.trim() ? 'Add a phone number.' : '';
+    err.textContent = missing; if (missing) return;
+    const body = [`Services: ${boxes.map((b) => b.dataset.n).join(', ')}`, `Time in the chair: ${m} min`, `Total: ${euro(c)}, deposit ${euro(Math.round(c / 2))}`, `Day: ${full.format(new Date(day + 'T12:00'))}, ${slot}`, `Shades: ${pick.nails} nails, ${pick.hair} hair`, `Stylist: ${$('#who').value}`, `Name: ${$('#nm').value}`, `Phone: ${$('#ph').value}`].join('\n');
+    location.href = `mailto:${window.SITE?.email || 'hello@example.com'}?subject=${encodeURIComponent('Booking request')}&body=${encodeURIComponent(body)}`;
+  });
+})();
+</script>
+<script src="/templates/opal/assets/story.js"></script>
+</body>
+</html>
