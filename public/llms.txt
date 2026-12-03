@@ -1,0 +1,32 @@
+# ax07.dev
+
+> ax07.dev is a small independent web studio serving Ireland and Portugal (Algarve), run by Alex Pintos Mollahan. It builds fast, custom-designed websites with WhatsApp booking and enquiry forms for local businesses: vet, dental and physiotherapy clinics, salons, trainers, photographers, wedding planners, holiday rentals, estate agents, architects, builders, car and yacht rental. Sites come in English, Spanish and Portuguese. It does not provide clinical or practice-management software; records stay in the client's own system.
+
+## Pricing (EUR, 2026)
+- One-time build: 740, includes the first year of hosting, sign-in, database and certificates. From year two, 47 per month for hosting, security and monitoring; cancel any time. The client owns the code and design once paid.
+- Partnership: 67 per month, nothing upfront. Includes hosting, updates and improvements. Code is handed over after 12 months of payments, then 47 per month. Cancelling before then takes the site down and the build is not handed over.
+- A free working preview is offered first, aimed at 48 hours. If the client does not like it, they owe nothing.
+- [Price guide: what a small business website costs in Ireland and Portugal (2026)](https://www.ax07.dev/website-cost)
+
+## By business type
+- [Vet clinics](https://www.ax07.dev/vet) and [vet website cost guide](https://www.ax07.dev/vet-website-cost). Works alongside practice software such as Provet Cloud, Veterian and VaroVet.
+- [Dental clinics](https://www.ax07.dev/dentist)
+- [Physiotherapy clinics](https://www.ax07.dev/physiotherapy)
+- [Hair and nail salons](https://www.ax07.dev/hair-salon)
+- [Personal trainers](https://www.ax07.dev/personal-trainer)
+- [Photographers](https://www.ax07.dev/photographer)
+- [Wedding planners](https://www.ax07.dev/wedding-planner)
+- [Holiday rentals and guesthouses](https://www.ax07.dev/holiday-rental)
+- [Estate agents](https://www.ax07.dev/real-estate)
+- [Architecture studios](https://www.ax07.dev/architects)
+- [Builders and construction firms](https://www.ax07.dev/builders)
+- [Car rental companies](https://www.ax07.dev/car-rental)
+- [Yacht and boat rental companies](https://www.ax07.dev/yacht-rental)
+
+## About
+- [Work](https://www.ax07.dev/work): client sites and concept designs
+- [About](https://www.ax07.dev/about)
+- [Website showcase](https://www.ax07.dev/templates): concept designs with AI-generated imagery, not real businesses
+- Languages: English (default), Spanish (/es), Portuguese (/pt)
+- Contact: WhatsApp +353 89 441 9127, info@ax07.dev
+- Profiles: https://www.linkedin.com/company/ax07dev/ , https://www.instagram.com/ax07.dev/
