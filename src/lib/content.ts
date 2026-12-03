@@ -50,7 +50,7 @@ export function workReturnPath() {
   }
 }
 
-export type ProjectCategory = 'clinics' | 'tours' | 'hospitality' | 'in-house';
+export type ProjectCategory = 'clinics' | 'tours' | 'hospitality' | 'creative' | 'in-house';
 
 const PROJECTS: readonly {
   id: string;
@@ -200,6 +200,21 @@ const PROJECTS: readonly {
     quote: '',
     author: '',
     url: 'https://la-pantera-rosa.vercel.app/',
+  },
+  {
+    id: 'glowideo-ai',
+    category: 'creative',
+    description:
+      'A website preview for an AI music-video studio in Portugal. The page is a video-editor timeline: scrolling moves the playhead, the waveform pulses on a beat, and the studio’s own clips play in the tracks.',
+    shot: '/work/glowideo-ai',
+    title: 'Glowideo.ai',
+    place: 'Portugal & Cabo Verde',
+    kind: 'AI video studio preview',
+    stat: '72h',
+    statLabel: 'promised delivery for every music video',
+    quote: '',
+    author: '',
+    url: 'https://glowideo-ai.vercel.app/',
   },
 ];
 

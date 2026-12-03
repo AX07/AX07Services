@@ -14,6 +14,7 @@ const FILTERS: { id: 'all' | ProjectCategory; label: string }[] = [
   { id: 'clinics', label: 'Clinics' },
   { id: 'tours', label: 'Tours & watersports' },
   { id: 'hospitality', label: 'Hospitality' },
+  { id: 'creative', label: 'Creative studios' },
   { id: 'in-house', label: 'In-house' },
 ];
 
@@ -26,6 +27,7 @@ const PHONE_LAYOUT: Record<string, [number, keyof typeof TIER]> = {
   cryptoax07: [5, 'mid'],
   altura: [6, 'small'],
   albania: [7, 'small'],
+  'glowideo-ai': [8, 'big'],
   templates: [8, 'big'],
   realestate: [9, 'big'],
   'vice-city': [10, 'big'],
