@@ -28,6 +28,8 @@ const PHONE_LAYOUT: Record<string, [number, keyof typeof TIER]> = {
   altura: [6, 'small'],
   albania: [7, 'small'],
   'glowideo-ai': [8, 'big'],
+  'vision-publicidade': [8, 'big'],
+  'studio-gabriele-alves': [8, 'big'],
   templates: [8, 'big'],
   realestate: [9, 'big'],
   'vice-city': [10, 'big'],

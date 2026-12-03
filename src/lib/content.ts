@@ -216,6 +216,36 @@ const PROJECTS: readonly {
     author: '',
     url: 'https://glowideo-ai.vercel.app/',
   },
+  {
+    id: 'vision-publicidade',
+    category: 'creative',
+    description:
+      'A website preview for a printing and advertising shop in Portugal. Visitors pick a T-shirt, hoodie, car or van, drop on a logo, text and decals, and send the finished proof to the shop.',
+    shot: '/work/vision-publicidade',
+    title: 'Vision Publicidade',
+    place: 'Portugal',
+    kind: 'Custom printing preview',
+    stat: '6',
+    statLabel: 'products you can design on screen',
+    quote: '',
+    author: '',
+    url: 'https://vision-publicidade.vercel.app/',
+  },
+  {
+    id: 'studio-gabriele-alves',
+    category: 'hospitality',
+    description:
+      'A website preview for a beauty salon in Tavira. Polish strokes paint her nail photos as you scroll, and booking runs service, professional, time and a 50% deposit. In Portuguese, English and Spanish.',
+    shot: '/work/studio-gabriele-alves',
+    title: 'Studio Gabriele Alves',
+    place: 'Tavira',
+    kind: 'Beauty salon preview',
+    stat: '3',
+    statLabel: 'languages, Portuguese, English and Spanish',
+    quote: '',
+    author: '',
+    url: 'https://studio-gabriele-alves.vercel.app/',
+  },
 ];
 
 // Translated here because tiles join these into longer strings
