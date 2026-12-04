@@ -126,9 +126,9 @@ export function WorkPage() {
                 {/* A static page in public/templates (scripts/add-showcase.mjs), so a plain link */}
                 <WorkTile
                   href={localePath('/templates')}
-                  kind={t('Concept templates · Eleven businesses')}
+                  kind={t('Concept templates · Twelve businesses')}
                   title={t('Website showcase')}
-                  stat={t('Eleven sites that move as you scroll')}
+                  stat={t('Twelve sites that move as you scroll')}
                   art={<ReelVideo id="templates" title={t('Website showcase')} className="absolute inset-0" />}
                   className="h-full"
                 />

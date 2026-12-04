@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halo: Fine jewellery and watches, by appointment</title>
+<meta name="description" content="Halo is a sample fine jewellery and watch house: rings, necklaces, earrings and watches, with private viewings by appointment.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:title" content="Halo: fine jewellery and watches, by appointment">
+<meta property="og:description" content="Halo is a sample fine jewellery and watch house template.">
+<meta property="og:image" content="/templates/halo/assets/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230b0a09%27/%3E%3Cpath d=%27M16 6l7 8-7 12-7-12z%27 fill=%27none%27 stroke=%27%23b89a63%27 stroke-width=%271.6%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Halo (sample)","description":"Fine jewellery and watches by appointment.","priceRange":"€€€€"}</script>
+<style>
+/* Hallmark · theme: custom · idea: "one ring carried from black stage to cream daylight; pieces step out of their arches as you scroll" · nav: thin three-part bar · footer: one line · posture: Restrained · job: book a private viewing */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, pieces sit in plain arches with little between the sections */
+:root{--black:#0b0a09;--cream:#f4ede1;--ink:#1b1814;--gold:#b89a63;--mute:#8a8174;--soft:#b9b0a0;--pale:#d8cfbf;--text2:#4a4339;--line:#2a2520;--veil:rgba(0,0,0,.55);--top:rgba(11,10,9,.67);--gold-line:rgba(184,154,99,.53);--glow:rgba(0,0,0,.65);--shadow:rgba(0,0,0,.6);--mask:#000;--bar-cream:rgba(244,237,225,.94);--tile:#eadfcc;--scrim:rgba(27,24,20,.78);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--g:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{background:var(--black);scroll-behavior:smooth}
+body{font:300 1rem/1.6 var(--sans);color:var(--cream);background:var(--black);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font:300 1em/1 var(--serif);text-wrap:balance}
+
+/* bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px var(--g);color:var(--cream);transition:color .25s,background .25s}
+.bar.on-cream{color:var(--ink);background:var(--bar-cream)}
+.bar b{font:300 1.35rem var(--serif);letter-spacing:.5em;padding-left:.5em}
+.bar nav{display:flex;gap:28px;font-size:.85rem}
+.bar a{text-decoration:none}.bar .cta{justify-self:end;border-bottom:1px solid currentColor;padding-bottom:2px}
+.bar a:hover{opacity:.7}
+.bar .cta{display:inline-flex;align-items:center;min-height:44px}
+.menu{display:none;position:relative}.menu summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:.9rem}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;left:0;top:100%;display:grid;gap:4px;background:var(--black);padding:12px 20px;color:var(--cream)}.menu div a{min-height:44px;display:inline-flex;align-items:center}
+
+/* tracks: tall scenes with a sticky stage */
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.motion .track{height:var(--h,300svh)}
+.track:not(.motion *){}
+html:not(.motion) .track{height:auto}
+html:not(.motion) .stage{position:relative}
+
+/* 1 open */
+#open{--h:320svh;background:var(--black)}
+#open video,#open .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(calc(1 + var(--p,0) * .75));transform-origin:50% 80%;will-change:transform}
+#open .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 30%,var(--veil)),linear-gradient(var(--top),transparent 35%);opacity:calc(1 - var(--p,0) * .7)}
+#open .word{position:absolute;left:0;right:0;top:11svh;text-align:center;opacity:calc(1 - max(0, var(--p,0) - .03) * 7);transform:translateY(calc(var(--p,0) * -80px));padding:0 var(--g)}
+#open h1{font-size:clamp(3.2rem,8.5vw,7.5rem);letter-spacing:.02em;font-weight:300}
+.it{font-style:italic}#open h1 .it,#visit h2 .it{color:var(--gold)}
+#open .sub{margin-top:1.4rem;font-size:.8rem;letter-spacing:.06em;color:var(--pale)}
+#open .go{position:absolute;bottom:32px;left:50%;translate:-50% 0;display:inline-flex;align-items:center;min-height:48px;padding:0 2rem;border:1px solid var(--gold);font-size:.9rem;text-decoration:none;color:var(--cream);opacity:calc(1 - max(0, var(--p,0) - .03) * 7);transition:background .4s,color .4s}
+#open .go:hover{background:var(--gold);color:var(--black)}
+.pause{position:absolute;right:var(--g);bottom:24px;min-width:44px;min-height:44px;background:none;border:0;color:var(--pale);font:400 .8rem var(--sans);letter-spacing:.2em;cursor:pointer}
+
+/* 2 hands */
+#hands{--h:240svh;background:var(--cream);color:var(--ink);position:relative;z-index:2}
+.motion #hands{margin-top:-100svh}
+#hands .stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+#hands img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform-origin:0 50%;transform:scale(calc(1.06 - var(--p,0) * .06))}
+#hands .copy{position:relative;grid-column:2;align-self:center;padding:0 var(--g) 0 0;opacity:calc((var(--p,0) - .1) * 4)}
+#hands h2{font-size:clamp(2.2rem,4.4vw,4.2rem);line-height:1.05}
+
+#hands p{margin-top:1.6rem;max-width:30ch;color:var(--text2)}
+
+/* 3 pieces pop out of their frames */
+#pieces{overflow-x:clip;background:var(--cream);color:var(--ink);padding:18vh var(--g) 14vh}
+#pieces header{max-width:var(--max,1300px);margin:0 auto 14vh;display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+#pieces h2{font-size:clamp(2.2rem,4.6vw,4.4rem);max-width:14ch;line-height:1.02}
+#pieces header p{max-width:32ch;color:var(--text2)}
+.grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10vh 2rem}
+.piece{position:relative}
+.piece:nth-child(1){grid-column:1/6}
+.piece:nth-child(2){grid-column:8/13;margin-top:16vh}
+.piece:nth-child(3){grid-column:2/7}
+.piece:nth-child(4){grid-column:8/12;margin-top:10vh}
+
+/* blended pieces: no frames, pictures dissolve into the page */
+.frame{position:relative;aspect-ratio:4/5;margin:-6% -10%}
+.piece:nth-child(2) .frame,.piece:nth-child(3) .frame{aspect-ratio:1/1}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;transform:translateY(var(--y,0)) scale(var(--s,1.05));will-change:transform;-webkit-mask:radial-gradient(closest-side,var(--mask) 48%,transparent 100%);mask:radial-gradient(closest-side,var(--mask) 48%,transparent 100%)}
+.piece h3{margin-top:1.4rem;font-size:1.7rem}
+.piece span{display:block;color:var(--mute);font-size:.82rem;letter-spacing:.04em;margin-top:.4rem}
+
+/* filmstrip: scroll slides the rail sideways, every clip loops */
+#strip{--h:300svh;background:var(--cream);color:var(--ink)}
+#strip .stage{display:flex;flex-direction:column;justify-content:center;gap:4svh;padding-top:9svh}
+#strip h2{padding:0 var(--g);font-size:clamp(2rem,4vw,3.6rem);max-width:24ch;line-height:1.04}
+.rail{display:flex;gap:2.4vw;padding:0 var(--g);width:max-content;transform:translateX(var(--x,0));will-change:transform}
+.rail figure{flex:none;width:min(30vw,460px)}
+.rail video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--tile);-webkit-mask:linear-gradient(90deg,transparent,var(--mask) 9%,var(--mask) 91%,transparent),linear-gradient(transparent,var(--mask) 9%,var(--mask) 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,var(--mask) 9%,var(--mask) 91%,transparent),linear-gradient(transparent,var(--mask) 9%,var(--mask) 91%,transparent);mask-composite:intersect}
+.rail figcaption{margin-top:1rem;font:300 1.5rem var(--serif);padding:0 9%}
+html:not(.motion) #strip .stage{height:auto;padding:12svh 0}html:not(.motion) .rail{width:auto;overflow-x:auto;transform:none}
+/* reveal: lines rise into place once, when they enter */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:760px){.rail figure{width:72vw}.frame{margin:-4% -6%}}
+/* houses: invented sample wordmarks, one slow ticker */
+#brands{background:var(--cream);color:var(--ink);padding:12vh 0 5vh;border-top:1px solid var(--gold-line);overflow:hidden;display:grid;gap:1.6rem}
+.tk{display:flex;align-items:center;white-space:nowrap}
+.tk ul{list-style:none;padding:0;display:flex;align-items:center;gap:5rem;flex:none;color:var(--text2)}
+.tk li{font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1}
+.w1{font-family:var(--serif);font-weight:500;font-size:1.2em}.w2{font-family:var(--serif);font-style:italic;font-size:1.25em}.w3{font-family:var(--sans);font-weight:500;font-size:.95em}.w4{font-family:var(--serif);font-weight:300;font-size:1.3em}.w5{font-family:var(--sans);font-weight:300;font-size:1.1em}.w6{font-family:var(--serif);font-weight:400;font-size:1.1em}
+.motion .tk ul{animation:tick 60s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tk:hover ul{animation-play-state:paused}
+html:not(.motion) .tk{flex-wrap:wrap;white-space:normal}html:not(.motion) .tk ul{flex-wrap:wrap}
+#brands p{padding:0 var(--g);font-size:.8rem;color:var(--mute)}
+/* 4 closing */
+#visit{background:var(--black);padding:20vh var(--g) 12vh;text-align:center}
+#visit h2{font-size:clamp(2.6rem,6vw,5.6rem);max-width:15ch;margin:1.4rem auto 0;line-height:1.02}
+
+#visit p.lead{margin:1.6rem auto 0;max-width:42ch;color:var(--soft)}
+form{margin:5rem auto 0;max-width:720px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;text-align:left}
+label{display:grid;gap:.5rem;font-size:.85rem;color:var(--gold)}
+input,select{background:none;border:0;border-bottom:1px solid var(--text2);color:var(--cream);font:300 1rem var(--sans);padding:.6rem 0;color-scheme:dark;width:100%}
+select option{background:var(--black)}
+form .full{grid-column:1/-1}
+button.send{grid-column:1/-1;justify-self:center;margin-top:1.4rem;background:none;border:1px solid var(--gold);color:var(--cream);padding:1.1rem 2.8rem;font:400 .78rem var(--sans);letter-spacing:.06em;cursor:pointer;transition:background .4s,color .4s}
+button.send:hover{background:var(--gold);color:var(--black)}
+footer{background:var(--black);border-top:1px solid var(--line);padding:2rem var(--g);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.74rem;letter-spacing:.1em;color:var(--mute)}
+
+@media (max-width:760px){
+ #open .go{bottom:80px}.pause{left:50%;right:auto;translate:-50% 0;bottom:20px}
+ .bar nav{display:none}.menu{display:block}.bar{grid-template-columns:1fr auto 1fr}.bar b{letter-spacing:.4em}.bar .cta{justify-self:end}
+ #open h1{font-size:clamp(3rem,16vw,5rem)}
+ #open .word{top:16svh}
+ #hands .stage{grid-template-columns:minmax(0,1fr);align-items:end}
+ #hands img{object-position:20% 50%}
+ #hands .copy{grid-column:1;align-self:end;padding:24svh var(--g) 10svh;background:linear-gradient(transparent,var(--scrim) 45%);color:var(--cream);text-shadow:0 1px 18px var(--shadow)}
+ #hands p{color:var(--cream)}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12vh}
+ .piece:nth-child(n){grid-column:1;margin-top:0}
+ form{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion','js')}</script>
+
+<div class="bar" id="bar">
+ <details class="menu"><summary>Menu</summary><div><a href="#pieces">Collections</a><a href="#hands">The house</a><a href="#visit">Book a viewing</a></div></details>
+ <nav aria-label="Main"><a href="#pieces">Collections</a><a href="#hands">The house</a></nav>
+ <b>HALO</b>
+ <a class="cta" href="#visit">Book a viewing</a>
+</div>
+
+<main>
+<section class="track" id="open" aria-label="Halo">
+ <div class="stage">
+  <img class="poster" src="/templates/halo/assets/hero.webp" alt="" aria-hidden="true">
+  <video id="loop" src="/templates/halo/assets/loop.mp4" poster="/templates/halo/assets/hero.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="shade"></div>
+  <div class="word">
+   <h1>Light, <span class="it">kept.</span></h1>
+   <p class="sub">Fine jewellery and watches, by appointment</p>
+  </div>
+  <a class="go" href="#pieces">View the collection</a>
+  <button class="pause" id="pause" type="button">Pause film</button>
+ </div>
+</section>
+
+<section class="track" id="hands" aria-labelledby="h-house">
+ <div class="stage">
+  <img src="/templates/halo/assets/hands.webp" alt="Hands resting on linen, one wearing a slim gold band with a small diamond">
+  <div class="copy">
+   <h2 id="h-house">Set by hand, fitted to you.</h2>
+   <p>Three generations of setting stones by hand. Every piece is fitted, adjusted and cared for here, for as long as you own it.</p>
+  </div>
+ </div>
+</section>
+
+<section id="brands" data-shot aria-label="Houses">
+ <div class="tk"><ul><li class="w1">Maison Alba</li><li class="w2">Orfeo</li><li class="w3">Verdi &amp; Co</li><li class="w4">Lumière Paris</li><li class="w5">Norden</li><li class="w6">Cassia</li></ul></div>
+ <p>Sample houses, for layout only. Replace with the shop's real brand logos.</p>
+</section>
+<section class="track" id="strip" aria-labelledby="h-strip">
+ <div class="stage">
+  <h2 id="h-strip">Made slowly, shown quietly.</h2>
+  <div class="rail"><figure><video data-src="/templates/halo/assets/s-watch-movement.mp4" poster="/templates/halo/assets/s-watch-movement.jpg" muted loop playsinline preload="none" aria-label="Watches"></video><figcaption>Watches</figcaption></figure><figure><video data-src="/templates/halo/assets/s-ring-diamond.mp4" poster="/templates/halo/assets/s-ring-diamond.jpg" muted loop playsinline preload="none" aria-label="Diamonds"></video><figcaption>Diamonds</figcaption></figure><figure><video data-src="/templates/halo/assets/s-bracelet.mp4" poster="/templates/halo/assets/s-bracelet.jpg" muted loop playsinline preload="none" aria-label="Bracelets"></video><figcaption>Bracelets</figcaption></figure><figure><video data-src="/templates/halo/assets/s-box-opens.mp4" poster="/templates/halo/assets/s-box-opens.jpg" muted loop playsinline preload="none" aria-label="Engagement"></video><figcaption>Engagement</figcaption></figure><figure><video data-src="/templates/halo/assets/s-rings-stone.mp4" poster="/templates/halo/assets/s-rings-stone.jpg" muted loop playsinline preload="none" aria-label="Wedding bands"></video><figcaption>Wedding bands</figcaption></figure></div>
+ </div>
+</section>
+<section id="pieces" data-shot aria-labelledby="h-col">
+ <header>
+  <h2 id="h-col">Four pieces, one afternoon.</h2>
+  <p>A small selection, shown privately.</p>
+ </header>
+ <div class="grid">
+  <article class="piece" data-speed="1"><div class="frame"><img src="/templates/halo/assets/necklace.webp" alt="Gold necklace with an emerald teardrop" loading="lazy"></div><h3>Verde pendant</h3><span>Gold and emerald, from €4,800</span></article>
+  <article class="piece" data-speed="1.6"><div class="frame"><img src="/templates/halo/assets/earrings.webp" alt="Gold drop earrings with pavé diamonds" loading="lazy"></div><h3>Lumen drops</h3><span>Gold and diamond, from €6,200</span></article>
+  <article class="piece" data-speed="1.3"><div class="frame"><img src="/templates/halo/assets/watch.webp" alt="Round gold dress watch on a leather strap" loading="lazy"></div><h3>Aurum 36</h3><span>Gold, automatic, from €9,500</span></article>
+  <article class="piece" data-speed="1.8"><div class="frame"><img src="/templates/halo/assets/bracelet.webp" alt="Slim gold chain bracelet with a diamond clasp" loading="lazy"></div><h3>Fine chain</h3><span>Gold and diamond, from €2,900</span></article>
+ </div>
+</section>
+
+<section id="visit" data-shot aria-labelledby="h-visit">
+ <h2 id="h-visit">Come and see it <span class="it">in the light.</span></h2>
+ <p class="lead">Tell us what you are looking for. We will set aside an hour, a quiet room and the pieces.</p>
+ <form id="form" data-subject="Viewing request">
+  <label>Name<input name="name" autocomplete="name" required></label>
+  <label>Phone or email<input name="contact" autocomplete="tel" required></label>
+  <label class="full">I am looking for<select name="interest"><option>A ring</option><option>A necklace or earrings</option><option>A watch</option><option>A gift</option><option>Something made for me</option></select></label>
+  <button class="send" type="submit">Request a viewing</button>
+ </form>
+</section>
+</main>
+<footer><span>Halo: a sample template by AX07. Names, prices and pieces are examples.</span><span>Fine jewellery, watches, repairs</span></footer>
+
+<script src="/templates/halo/site.config.js"></script>
+<script>
+(() => {
+ const root = document.documentElement, motion = root.classList.contains('motion');
+ const $ = (s, e = document) => [...e.querySelectorAll(s)];
+ const clamp = (v) => Math.min(1, Math.max(0, v));
+ // form drafts an email
+ const form = document.getElementById('form');
+ form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const body = [...new FormData(form)].map(([k, v]) => `${k}: ${v}`).join('\n');
+  location.href = `mailto:${window.SITE.email}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
+ });
+ const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '0px 30% 0px 30%' });
+ const loop = document.getElementById('loop'), poster = document.querySelector('#open .poster'), pause = document.getElementById('pause');
+ if (!motion) { loop.remove(); pause.remove(); return; }
+ poster.style.visibility = 'hidden'; // the film carries the hero; poster shows before it loads
+ loop.addEventListener('error', () => { poster.style.visibility = 'visible'; loop.remove(); });
+ let paused = false, seen = true;
+ const sync = () => { if (!paused && seen) loop.play().catch(() => {}); else loop.pause(); };
+ new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(loop);
+ pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Play film' : 'Pause film'; sync(); });
+ $('.rail video').forEach((v) => vio.observe(v));
+ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+ $('#pieces h2,#pieces header p,.piece h3,.piece span,#shops h2,#shops h3,#shops p,#visit h2,#visit .lead,#strip h2,#brands h2,#hands .copy > *').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+ const rail = document.querySelector('.rail');
+ $('.tk ul').forEach((u) => { [...u.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); u.append(c); }); });
+ const tracks = $('.track'), pieces = $('.piece'), bar = document.getElementById('bar');
+ let tick = false;
+ const draw = () => {
+  tick = false;
+  const vh = innerHeight;
+  tracks.forEach((t) => { const r = t.getBoundingClientRect(); t.style.setProperty('--p', clamp(-r.top / (r.height - vh)).toFixed(4)); });
+  if (rail) { const t = tracks.find((x) => x.id === 'strip'); rail.style.setProperty('--x', `${-(parseFloat(t.style.getPropertyValue('--p')) || 0) * Math.max(0, rail.scrollWidth - innerWidth)}px`); }
+  pieces.forEach((p) => {
+   const r = p.getBoundingClientRect(), d = (r.top + r.height / 2 - vh / 2) / vh, s = +p.dataset.speed;
+   p.firstElementChild.firstElementChild.style.cssText = `--y:${(-d * 38 * s).toFixed(1)}px;--s:${(1.05 + (1 - Math.min(1, Math.abs(d))) * .07).toFixed(3)}`;
+  });
+  const h = document.getElementById('hands').getBoundingClientRect(), v = document.getElementById('visit').getBoundingClientRect();
+  bar.classList.toggle('on-cream', (h.top < 40 && v.top > 56));
+ };
+ const req = () => { if (!tick) { tick = true; requestAnimationFrame(draw); } };
+ addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
+})();
+</script>
+</body>
+</html>

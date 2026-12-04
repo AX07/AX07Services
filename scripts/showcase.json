@@ -163,5 +163,20 @@
       "es": "El barco zarpa al desplazarte, desde Ibiza hasta la cena de noche.",
       "pt": "O barco parte à medida que desliza, de Ibiza até ao jantar à noite."
     }
+  },
+  {
+    "slug": "halo",
+    "dir": "jeweller/halo",
+    "name": "Halo",
+    "kind": {
+      "en": "Jeweller",
+      "es": "Joyería",
+      "pt": "Joalharia"
+    },
+    "line": {
+      "en": "A ring carries you from a black stage to cream daylight as you scroll.",
+      "es": "Un anillo te lleva de un escenario negro a la luz del día al desplazarte.",
+      "pt": "Um anel leva-o de um palco negro à luz do dia ao deslizar."
+    }
   }
 ]
