@@ -24,22 +24,19 @@ const PALETTE: Record<Theme, Record<string, string>> = {
 export function DashboardCard({ id, lang, theme }: { id: string; lang: Lang; theme: Theme }) {
   // translate="no": the page's own language must not rewrite what the card is showing
   const s = (text: string) => translate(lang, text);
-  const { when, ics } = useMemo(() => {
+  const { when, calendar } = useMemo(() => {
     const day = new Date(loaded + 2 * 864e5);
     day.setHours(10, 30, 0, 0);
     const end = new Date(day.getTime() + 30 * 6e4);
-    // Floating local time: the calendar app puts it at 10:30 wherever the visitor is
     const stamp = (d: Date) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-    const file = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ax07//dashboard//EN', 'BEGIN:VEVENT',
-      `UID:${stamp(day)}@ax07.dev`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(day)}`, `DTEND:${stamp(end)}`,
-      `SUMMARY:${translate(lang, 'Call with ax07: your free website preview')}`,
-      `DESCRIPTION:${translate(lang, 'A quick chat about your free 48-hour website preview.')}`,
-      'END:VEVENT', 'END:VCALENDAR',
-    ].join('\r\n');
     return {
       when: day.toLocaleDateString(LOCALES[lang], { weekday: 'short', day: 'numeric', month: 'long' }) + ', 10:30',
-      ics: 'data:text/calendar;charset=utf-8,' + encodeURIComponent(file),
+      // Google Calendar's "new event" page, filled in; dates without a Z are the visitor's own local time
+      calendar:
+        'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+        `&text=${encodeURIComponent(translate(lang, 'Call with ax07: your free website preview'))}` +
+        `&details=${encodeURIComponent(translate(lang, 'A quick chat about your free 48-hour website preview.'))}` +
+        `&dates=${stamp(day)}/${stamp(end)}`,
     };
   }, [lang]);
   const style = Object.fromEntries(Object.entries(PALETTE[theme]).map(([k, v]) => [`--color-${k}`, v])) as CSSProperties;
@@ -77,7 +74,7 @@ export function DashboardCard({ id, lang, theme }: { id: string; lang: Lang; the
         </span>
         {/* The card sits in a layer that ignores the pointer; its two buttons take it back */}
         <div className="mt-2.5 flex gap-2 text-[13px] font-semibold sm:mt-3">
-          <a data-dot="fill" translate="no" href={ics} download="ax07-call.ics" className="pointer-events-auto rounded-full bg-fg px-4 py-1.5 text-on-fg">
+          <a data-dot="fill" translate="no" href={calendar} target="_blank" rel="noopener noreferrer" className="pointer-events-auto rounded-full bg-fg px-4 py-1.5 text-on-fg">
             {s('Add to calendar')}
           </a>
           <a

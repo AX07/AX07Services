@@ -283,7 +283,7 @@ export function SpeedTest({ demo = 'off' }: { demo?: 'off' | 'type' | 'run' | 'r
               </dl>
               <a
                 href={whatsappLink(
-                  t('Hi ax07, I just tested {host} on your site and scored {n}/100. I’d like my free 48h preview built to your 98/100 standard.', { host, n: result.score }),
+                  t('Hi Alex, I just tested {host} on your site and scored {n}/100. I’d like my free 48h preview built to your 98/100 standard.', { host, n: result.score }),
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

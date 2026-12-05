@@ -4,7 +4,7 @@ export const WHATSAPP_NUMBER = '353894419127';
 export const whatsappLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t(message))}`;
 
-export const DEFAULT_WHATSAPP_MESSAGE = "Hi ax07, I'd like my free 48-hour website preview. My business is: ";
+export const DEFAULT_WHATSAPP_MESSAGE = "Hi Alex, I'd like my free 48-hour website preview. My business is: ";
 
 export const processSteps = [
   {
@@ -277,7 +277,7 @@ export const plans = [
       'Full code handover: host it anywhere you like',
     ],
     cta: 'Choose one-time',
-    message: "Hi ax07, I'm interested in the one-time build (€740).",
+    message: "Hi Alex, I'm interested in the one-time build (€740).",
     featured: false,
   },
   {
@@ -297,7 +297,7 @@ export const plans = [
       'Own the code after 12 months (cancel earlier and we keep hosting it)',
     ],
     cta: 'Start with €0 upfront',
-    message: "Hi ax07, I'd like to start the €67/month partnership with €0 upfront.",
+    message: "Hi Alex, I'd like to start the €67/month partnership with €0 upfront.",
     featured: true,
   },
 ] as const;

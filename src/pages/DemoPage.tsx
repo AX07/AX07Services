@@ -87,7 +87,7 @@ export function DemoPage({ slug }: { slug: string }) {
 
   const host = client.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const approve = project
-    ? whatsappLink(t('Hi ax07, I saw the {title} site in your portfolio and would like something like it for my business.', { title: project.title }))
+    ? whatsappLink(t('Hi Alex, I saw the {title} site in your portfolio and would like something like it for my business.', { title: project.title }))
     : `https://wa.me/${client.phone}?text=${encodeURIComponent(
         t('Hi Alex, I’ve reviewed the preview for {name} at ax07.dev/demo/{slug} and I’d like to talk about launching it.', { name: client.name, slug }),
       )}`;

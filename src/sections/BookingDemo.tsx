@@ -39,7 +39,7 @@ const OPTIONS = [
     extra: 'First year of hosting and care included',
     pitch: 'Your site and booking system, yours from day one.',
     cta: 'Book on WhatsApp',
-    message: "Hi ax07, I'm interested in the full build (€740). Can we talk?",
+    message: "Hi Alex, I'm interested in the full build (€740). Can we talk?",
   },
   {
     id: 'sub',
@@ -50,7 +50,7 @@ const OPTIONS = [
     extra: '€0 upfront, then €47/month after a year',
     pitch: 'Everything included, and the code is yours after 12 months.',
     cta: 'Book on WhatsApp',
-    message: "Hi ax07, I'd like the subscription: €0 upfront and €67/month. Can we talk?",
+    message: "Hi Alex, I'd like the subscription: €0 upfront and €67/month. Can we talk?",
     featured: true,
   },
   {
@@ -61,7 +61,7 @@ const OPTIONS = [
     extra: 'Dashboards, calculators, client portals',
     pitch: 'A bigger system, built around how you already work.',
     cta: 'Get a quote',
-    message: "Hi ax07, I'd like a quote for a custom build. Here's what I have in mind:",
+    message: "Hi Alex, I'd like a quote for a custom build. Here's what I have in mind:",
   },
   {
     id: 'ask',
@@ -71,7 +71,7 @@ const OPTIONS = [
     extra: '',
     pitch: 'Not sure which fits? Ask us anything and a real person replies.',
     cta: 'Ask on WhatsApp',
-    message: 'Hi ax07, I have a question:',
+    message: 'Hi Alex, I have a question:',
   },
 ] as const;
 
@@ -87,7 +87,7 @@ const STEPS = [
 // What every build comes with
 const INCLUDED = ['Website', 'Booking inbox (CRM)', 'User dashboard', 'Preview in 48h'];
 
-const CTA_MESSAGE = "Hi ax07, I'd like a WhatsApp booking system like the one on your site. Can we talk?";
+const CTA_MESSAGE = "Hi Alex, I'd like a WhatsApp booking system like the one on your site. Can we talk?";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const seg = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));
