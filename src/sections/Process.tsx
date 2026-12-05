@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { openQuiz } from '../lib/quiz';
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
 import { Eyebrow, Headline, Reveal, RevealGroup, RevealItem } from '../components/Reveal';
 
@@ -166,7 +167,7 @@ export function Process() {
 function PreviewActions({ className = '' }: { className?: string }) {
   return (
     <div className={`flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 lg:flex-col lg:items-start lg:gap-3 xl:flex-row xl:items-center xl:gap-5 ${className}`}>
-      <a href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+      <a onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
         Get your free 48h preview
       </a>
       <a

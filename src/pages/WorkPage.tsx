@@ -1,4 +1,5 @@
 import { localePath, t } from '../i18n';
+import { openQuiz } from '../lib/quiz';
 import { useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT, Eyebrow, Headline, Reveal } from '../components/Reveal';
@@ -158,7 +159,7 @@ export function WorkPage() {
             We build a working version of your site in 48 hours. If you love it, we launch it. If not, you owe nothing.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+            <a onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-light">
               Get my free preview
             </a>
             <button type="button" onClick={() => goToSection('pricing')} className="btn btn-ghost-light">

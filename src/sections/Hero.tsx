@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { openQuiz } from '../lib/quiz';
 import { useRange } from '../lib/motion';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { DashboardCard } from '../components/DashboardCard';
@@ -51,7 +52,7 @@ export function Hero() {
           />
 
           <a
-            href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
+            onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary mt-8 w-full animate-[hero-in_0.9s_var(--ease-out)_0.4s_both] sm:w-auto"

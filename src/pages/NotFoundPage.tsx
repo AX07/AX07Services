@@ -1,4 +1,5 @@
 import { Eyebrow, Headline, Reveal } from '../components/Reveal';
+import { openQuiz } from '../lib/quiz';
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../lib/content';
 import { linkProps } from '../lib/router';
 import { WaveBackdrop } from '../components/WaveBackdrop';
@@ -33,7 +34,7 @@ export function NotFoundPage() {
           <a {...linkProps('/')} className="btn btn-primary">
             Back to home
           </a>
-          <a href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
+          <a onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
             Message us on WhatsApp
           </a>
         </Reveal>

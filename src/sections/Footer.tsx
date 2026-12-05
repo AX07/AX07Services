@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { openQuiz } from '../lib/quiz';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT } from '../components/Reveal';
@@ -49,7 +50,7 @@ export function Footer() {
               Tavira.
             </p>
             <a
-              href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
+              onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary mt-6 !min-h-[44px] text-[14px]"

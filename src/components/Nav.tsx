@@ -1,4 +1,5 @@
 import { LangToggle } from './LangToggle';
+import { openQuiz } from '../lib/quiz';
 import { LANG, localePath } from '../i18n';
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
@@ -127,7 +128,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <LangToggle />
           <ThemeToggle />
-          <a href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className={`btn btn-primary !min-h-[40px] whitespace-nowrap !px-5 text-sm ${WIDE.button}`}>
+          <a onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className={`btn btn-primary !min-h-[40px] whitespace-nowrap !px-5 text-sm ${WIDE.button}`}>
             Free preview
           </a>
           <button
@@ -185,7 +186,10 @@ export function Nav() {
             href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
+            onClick={(e) => {
+              setOpen(false);
+              openQuiz(e);
+            }}
             className="btn btn-primary mt-2 w-full"
           >
             Get your free preview

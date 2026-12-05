@@ -1,12 +1,12 @@
 import { useMemo, type CSSProperties } from 'react';
 import { t, translate, type Lang } from '../i18n';
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../lib/content';
-import { linkProps } from '../lib/router';
 import type { Theme } from '../lib/theme';
 
 const LOCALES: Record<Lang, string> = { en: 'en-IE', es: 'es-ES', pt: 'pt-PT' };
 /** The sample appointment: two days after the page loaded, so it is never an old date */
 const loaded = Date.now();
+const pad = (n: number) => String(n).padStart(2, '0');
 
 /**
  * The sample user dashboard the particle logo rebuilds itself into (hero beat 2 and "your way").
@@ -24,10 +24,24 @@ const PALETTE: Record<Theme, Record<string, string>> = {
 export function DashboardCard({ id, lang, theme }: { id: string; lang: Lang; theme: Theme }) {
   // translate="no": the page's own language must not rewrite what the card is showing
   const s = (text: string) => translate(lang, text);
-  const when = useMemo(
-    () => new Date(loaded + 2 * 864e5).toLocaleDateString(LOCALES[lang], { weekday: 'short', day: 'numeric', month: 'long' }) + ', 10:30',
-    [lang],
-  );
+  const { when, ics } = useMemo(() => {
+    const day = new Date(loaded + 2 * 864e5);
+    day.setHours(10, 30, 0, 0);
+    const end = new Date(day.getTime() + 30 * 6e4);
+    // Floating local time: the calendar app puts it at 10:30 wherever the visitor is
+    const stamp = (d: Date) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    const file = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ax07//dashboard//EN', 'BEGIN:VEVENT',
+      `UID:${stamp(day)}@ax07.dev`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(day)}`, `DTEND:${stamp(end)}`,
+      `SUMMARY:${translate(lang, 'Call with ax07: your free website preview')}`,
+      `DESCRIPTION:${translate(lang, 'A quick chat about your free 48-hour website preview.')}`,
+      'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n');
+    return {
+      when: day.toLocaleDateString(LOCALES[lang], { weekday: 'short', day: 'numeric', month: 'long' }) + ', 10:30',
+      ics: 'data:text/calendar;charset=utf-8,' + encodeURIComponent(file),
+    };
+  }, [lang]);
   const style = Object.fromEntries(Object.entries(PALETTE[theme]).map(([k, v]) => [`--color-${k}`, v])) as CSSProperties;
 
   return (
@@ -63,17 +77,17 @@ export function DashboardCard({ id, lang, theme }: { id: string; lang: Lang; the
         </span>
         {/* The card sits in a layer that ignores the pointer; its two buttons take it back */}
         <div className="mt-2.5 flex gap-2 text-[13px] font-semibold sm:mt-3">
+          <a data-dot="fill" translate="no" href={ics} download="ax07-call.ics" className="pointer-events-auto rounded-full bg-fg px-4 py-1.5 text-on-fg">
+            {s('Add to calendar')}
+          </a>
           <a
-            data-dot="fill"
+            data-dot="box"
             translate="no"
             href={whatsappLink(t(DEFAULT_WHATSAPP_MESSAGE))}
             target="_blank"
             rel="noopener noreferrer"
-            className="pointer-events-auto rounded-full bg-fg px-4 py-1.5 text-on-fg"
+            className="pointer-events-auto rounded-full border border-line bg-surface px-4 py-1.5"
           >
-            {s('Add to calendar')}
-          </a>
-          <a data-dot="box" translate="no" {...linkProps('/work')} className="pointer-events-auto rounded-full border border-line bg-surface px-4 py-1.5">
             {s('Manage')}
           </a>
         </div>

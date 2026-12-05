@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Nav } from './components/Nav';
+import { PreviewQuiz } from './components/PreviewQuiz';
 import { FooterReveal } from './sections/FooterReveal';
 import { HomePage } from './pages/HomePage';
 import { usePath } from './lib/router';
@@ -83,6 +84,7 @@ export default function App() {
           <HomePage />
         )}
         <FooterReveal />
+        <PreviewQuiz />
       </div>
     </MotionConfig>
   );
