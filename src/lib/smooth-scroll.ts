@@ -74,14 +74,8 @@ function updateScene() {
     ctaProgress = clamp01((vh - r.top) / (vh * 0.85));
   }
 
-  // "Your way": the logo gathers as the section arrives, turns, becomes the dashboard, then lets go
-  const way = document.getElementById('your-way')?.getBoundingClientRect();
-  const wayP = way ? clamp01(-way.top / Math.max(1, way.height - vh)) : 0;
-  const wayIn = way && ctaProgress === 0 ? clamp01((vh - way.top) / vh) : 0;
-  const wayWeight = wayIn * (1 - smoothstep(0.96, 1, wayP));
-  scene.spin = smoothstep(0, 0.22, wayP) * Math.PI * 2;
   // How far the logo has been pulled out of the scattered field into a slot
-  const gather = Math.max(ctaProgress, wayWeight);
+  const gather = ctaProgress;
   scene.cta = gather;
 
   // The CTA reserves a slot in the page for the logo; map that slot into world space every frame,
@@ -103,8 +97,6 @@ function updateScene() {
     scene.beatScale = (Math.min(beatRect.height, beatRect.width) * worldPerPx * 0.82) / LOGO_WORLD_SIZE;
   }
 
-  // Beat 2: the logo turns into the dashboard card sitting in that slot
-  const inWay = wayWeight > 0;
   // "How it fits together": its pinned scroll in five turns, one per card (same split as FitsTogether.tsx)
   const fits = document.getElementById('features')?.getBoundingClientRect();
   const fitsP = fits ? (-fits.top / Math.max(1, fits.height - vh) - 0.1) / 0.8 : -1;
@@ -117,15 +109,13 @@ function updateScene() {
     const r = el.getBoundingClientRect();
     return q > 0 && q < 1 && r.bottom > 0 && r.top < vh;
   });
-  const card = drawing ?? document.getElementById(inFits ? `fit-card-${index}` : inWay ? 'your-way-dash' : 'hero-dash');
+  const card = drawing ?? document.getElementById(inFits ? `fit-card-${index}` : 'hero-dash');
   const cardRect = card?.getBoundingClientRect();
   const [p, from, to, solidFrom, solidTo, out, gone] = drawing
     ? [Number(drawing.dataset.draw), 0.02, 0.55, 0.58, 0.85, 2, 3]
     : inFits
     ? [turn - index, 0.02, 0.55, 0.58, 0.85, 2, 3]
-    : inWay
-      ? [wayP, 0.18, 0.35, 0.36, 0.44, 0.95, 1]
-      : [heroProgress, 0.29, 0.45, 0.47, 0.56, 0.76, 0.9];
+    : [heroProgress, 0.29, 0.45, 0.47, 0.56, 0.76, 0.9];
   scene.dash = cardRect?.height ? smoothstep(from, to, p) * (1 - smoothstep(out + 0.03, gone, p)) : 0;
   scene.dashSolid = smoothstep(solidFrom, solidTo, p) * (1 - smoothstep(out, out + 0.06, p));
   scene.dashShare = drawing ? 0.45 : inFits ? 0.3 : 1;
@@ -159,12 +149,12 @@ function updateScene() {
     }
   }
 
-  const slot = document.getElementById(inWay ? 'your-way-slot' : 'cta-logo-slot');
+  const slot = document.getElementById('cta-logo-slot');
   if (slot) {
     const r = slot.getBoundingClientRect();
     scene.ctaX = (r.left + r.width / 2 - centreX) * worldPerPx;
     scene.ctaY = (centreY - (r.top + r.height / 2)) * worldPerPx;
-    scene.ctaScale = (Math.min(r.height, r.width) * worldPerPx * (inWay ? 0.8 : 0.92)) / LOGO_WORLD_SIZE;
+    scene.ctaScale = (Math.min(r.height, r.width) * worldPerPx * 0.92) / LOGO_WORLD_SIZE;
   }
   // Holds together while beat 2 is read, then bursts as the copy leaves
   const heroDisperse = clamp01((heroProgress - 0.78) / 0.22);

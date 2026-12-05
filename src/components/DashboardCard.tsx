@@ -1,6 +1,12 @@
-import type { CSSProperties } from 'react';
-import { translate, type Lang } from '../i18n';
+import { useMemo, type CSSProperties } from 'react';
+import { t, translate, type Lang } from '../i18n';
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../lib/content';
+import { linkProps } from '../lib/router';
 import type { Theme } from '../lib/theme';
+
+const LOCALES: Record<Lang, string> = { en: 'en-IE', es: 'es-ES', pt: 'pt-PT' };
+/** The sample appointment: two days after the page loaded, so it is never an old date */
+const loaded = Date.now();
 
 /**
  * The sample user dashboard the particle logo rebuilds itself into (hero beat 2 and "your way").
@@ -18,6 +24,10 @@ const PALETTE: Record<Theme, Record<string, string>> = {
 export function DashboardCard({ id, lang, theme }: { id: string; lang: Lang; theme: Theme }) {
   // translate="no": the page's own language must not rewrite what the card is showing
   const s = (text: string) => translate(lang, text);
+  const when = useMemo(
+    () => new Date(loaded + 2 * 864e5).toLocaleDateString(LOCALES[lang], { weekday: 'short', day: 'numeric', month: 'long' }) + ', 10:30',
+    [lang],
+  );
   const style = Object.fromEntries(Object.entries(PALETTE[theme]).map(([k, v]) => [`--color-${k}`, v])) as CSSProperties;
 
   return (
@@ -49,16 +59,23 @@ export function DashboardCard({ id, lang, theme }: { id: string; lang: Lang; the
           {s('Next appointment')}
         </span>
         <span data-dot="text" translate="no" className="mt-1 block w-fit font-display text-[17px] font-semibold sm:text-[20px]">
-          {s('Thursday 3 December, 10:30')}
+          {when}
         </span>
-        {/* A picture of the buttons: nothing to press in a sample */}
-        <div aria-hidden="true" className="mt-2.5 flex gap-2 text-[13px] font-semibold sm:mt-3">
-          <span data-dot="fill" translate="no" className="rounded-full bg-fg px-4 py-1.5 text-on-fg">
-            {s('Rebook')}
-          </span>
-          <span data-dot="box" translate="no" className="rounded-full border border-line bg-surface px-4 py-1.5">
+        {/* The card sits in a layer that ignores the pointer; its two buttons take it back */}
+        <div className="mt-2.5 flex gap-2 text-[13px] font-semibold sm:mt-3">
+          <a
+            data-dot="fill"
+            translate="no"
+            href={whatsappLink(t(DEFAULT_WHATSAPP_MESSAGE))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pointer-events-auto rounded-full bg-fg px-4 py-1.5 text-on-fg"
+          >
+            {s('Add to calendar')}
+          </a>
+          <a data-dot="box" translate="no" {...linkProps('/work')} className="pointer-events-auto rounded-full border border-line bg-surface px-4 py-1.5">
             {s('Manage')}
-          </span>
+          </a>
         </div>
       </div>
 

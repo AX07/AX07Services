@@ -376,7 +376,7 @@ summary {
     border-color: #fff;
     color: #1d1d1f;
   }
-  /* The same hover and press, played by the showcase's scripted cursor (sections/YourWay.tsx) */
+  /* The same hover and press, played by the showcase's scripted cursor (sections/LangThemeEgg.tsx) */
   .btn.is-hover {
     transform: scale(1.04);
   }

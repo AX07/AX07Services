@@ -62,7 +62,7 @@ export function Hero() {
 
         {/* Beat 2: the logo becomes a dashboard in the left half (above on phones) while the problem lands beside it */}
         <div className="pointer-events-none absolute inset-0 z-10 mx-auto grid max-w-6xl grid-rows-[auto_1fr] gutter pt-[12svh] lg:grid-cols-2 lg:grid-rows-1 lg:items-center lg:gap-12 lg:pt-0">
-          <div id="hero-beat-slot" className="flex h-[40svh] items-center justify-center lg:h-[56svh]">
+          <div id="hero-beat-slot" className="flex h-[40svh] items-center justify-center [@media(max-height:760px)]:max-lg:h-[33svh] lg:h-[56svh]">
             <motion.div style={{ opacity: cardOpacity, visibility: cardVisibility }} className="flex w-full justify-center">
               <DashboardCard id="hero-dash" lang={LANG} theme={theme} />
             </motion.div>
@@ -72,8 +72,8 @@ export function Hero() {
               A website isn’t enough. Give clients their own{' '}
               <span className="accent-serif text-accent">user dashboard.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[34rem] text-pretty text-lead text-muted lg:mx-0 [@media(max-height:760px)]:max-lg:mt-3 [@media(max-height:760px)]:max-lg:text-body-sm">
-              Most local businesses stop at a static site and manual messages. We build the site, the booking flow and a user dashboard for each client, so they can rebook in one place while your team sees every request in one inbox.
+            <p className="mx-auto mt-5 max-w-[34rem] text-pretty text-lead text-muted lg:mx-0 max-lg:text-body [@media(max-height:760px)]:max-lg:mt-3">
+              Clients book, fill in forms and rebook in one place. You see every request in one simple CRM.
             </p>
           </motion.div>
         </div>

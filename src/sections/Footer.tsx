@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT } from '../components/Reveal';
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../lib/content';
 import { goToSection, linkProps } from '../lib/router';
+import { LangThemeEgg } from './LangThemeEgg';
 
 type Policy = 'cookies' | 'privacy' | 'terms';
 
@@ -118,8 +119,10 @@ export function Footer() {
         </div>
       </div>
 
+      <LangThemeEgg />
+
       {/* Signature: the brand artwork closes the page */}
-      <div className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-lg border border-line shadow-card">
+      <div className="mx-auto mt-8 max-w-6xl overflow-hidden rounded-lg border border-line shadow-card">
         <img
           src="/brand/footer-banner-1400.webp"
           srcSet="/brand/footer-banner-800.webp 800w, /brand/footer-banner-1400.webp 1400w, /brand/footer-banner-2000.webp 2000w"
