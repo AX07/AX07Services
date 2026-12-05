@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your project | Joist</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c1726;--ink2:#13233a;--paper:#efe9df;--paper2:#e4dccd;--cu:#c9733a;--cu2:#a85a26;--bp:#3f6fa6;--ok:#2f8f5b;--serif:"Fraunces",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--ln:rgba(12,23,38,.12);--pad:clamp(18px,5vw,64px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--bp);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+.top{background:var(--ink);color:var(--paper);padding:20px var(--pad) 0;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(141,184,234,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(141,184,234,.08) 1px,transparent 1px);background-size:40px 40px}
+.top>*{position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;font:500 13px var(--sans)}
+.bar a{color:inherit;border:1px solid rgba(239,233,223,.4);padding:8px 14px;border-radius:99px;text-decoration:none;font-size:14px}
+h1{font:300 clamp(36px,6vw,84px)/1 var(--serif);letter-spacing:-.02em;margin:8vh 0 10px;text-wrap:balance}
+h1 span{color:var(--cu)}
+.addr{opacity:.75;margin-bottom:34px}
+.rail{display:grid;grid-template-columns:repeat(5,1fr)}
+.st{padding:18px 8px 22px 0;border-top:2px solid rgba(239,233,223,.2);position:relative;font-size:13px;opacity:.55}
+.st b{display:block;font:500 14px var(--sans);margin-bottom:2px}
+.st.done,.st.now{opacity:1;border-color:var(--cu)}
+.st.now::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 6px rgba(201,115,58,.25)}
+main{padding:clamp(28px,5vw,64px) var(--pad);max-width:1320px;margin:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.c{background:rgba(255,255,255,.55);border:1px solid var(--ln);border-radius:6px;padding:26px;position:relative;min-width:0}
+.lab{font:500 13px var(--sans);opacity:.65;margin-bottom:10px}
+h2{font:300 clamp(24px,2.6vw,36px)/1.1 var(--serif);margin-bottom:6px}
+.sub{opacity:.7;margin-bottom:18px;max-width:640px}
+.wk{grid-column:span 5;background:var(--ink);color:var(--paper);border:0}
+.wk .n{font:300 clamp(64px,8vw,120px)/.9 var(--serif)}
+.wk .n small{font:400 18px var(--sans);opacity:.7;margin-left:8px}
+.wk .ph{font:400 22px var(--serif);margin-top:8px;color:var(--cu)}
+.prog{height:4px;background:rgba(239,233,223,.2);margin-top:20px}
+.prog i{display:block;height:100%;background:var(--cu);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.ask{grid-column:span 7;background:var(--cu);color:var(--ink);border:0;display:flex;flex-direction:column}
+.ask.clear{background:rgba(47,143,91,.16);color:var(--ink)}
+.ask h2{margin-bottom:10px}
+.ask ul{list-style:none;padding:0;display:grid;gap:10px;margin-top:6px}
+.ask li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:rgba(255,255,255,.28);padding:12px 14px;border-radius:4px}
+.ask li small{display:block;opacity:.8}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:600;border:0;font-size:14px;white-space:nowrap}
+.btn.g{background:none;border:1px solid var(--ink);color:var(--ink)}
+.plan{grid-column:span 12}
+.gx{display:grid;grid-template-columns:200px 1fr;gap:6px 12px;font-size:13px;align-items:center;margin:14px 0 20px;position:relative}
+.gx .tr{position:relative;height:16px;background:repeating-linear-gradient(90deg,rgba(12,23,38,.1) 0 1px,transparent 1px calc(100%/14))}
+.gx .tr i{position:absolute;top:2px;bottom:2px;border-radius:2px;background:rgba(12,23,38,.22)}
+.gx .tr i.done{background:var(--ink)}
+.gx .tr i.now{background:var(--cu)}
+.gx .ax{grid-column:2;display:flex;justify-content:space-between;font-size:11px;opacity:.6}
+.nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--cu);left:calc(212px + var(--nx,0)*(100% - 212px));pointer-events:none}
+.nowline::after{content:"We are here";position:absolute;top:-4px;left:6px;font-size:11px;font-weight:600;color:var(--cu2);white-space:nowrap}
+.ph-list{display:grid}
+.pi{border-top:1px solid var(--ln)}
+.pi>button{width:100%;display:grid;grid-template-columns:30px 1fr auto auto;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:14px 0;color:inherit}
+.pi .ix{font:300 22px var(--serif);color:var(--cu2)}
+.pi .nm{font:400 19px var(--serif)}
+.pi .wks{font-size:13px;opacity:.65}
+.pill{font:600 12px var(--sans);padding:4px 10px;border-radius:99px;background:rgba(47,143,91,.14);color:var(--ok);white-space:nowrap}
+.pill.now{background:rgba(201,115,58,.18);color:var(--cu2)}
+.pill.later{background:rgba(12,23,38,.08);color:rgba(12,23,38,.65)}
+.pill.due{background:rgba(201,115,58,.18);color:var(--cu2)}
+.pi .bd{display:none;padding:0 0 18px 42px;max-width:720px}
+.pi.open .bd{display:block}
+.pi .bd p+p{margin-top:8px}
+.pi .bd b{font-weight:600}
+.feed{grid-column:span 7;display:grid;gap:14px;align-content:start}
+.post{display:grid;grid-template-columns:150px 1fr;gap:16px;border-top:1px solid var(--ln);padding-top:14px}
+.post:first-of-type{border-top:0;padding-top:0}
+.post img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.post time{font:500 13px var(--sans);opacity:.6;display:block;margin-bottom:4px}
+.chg{grid-column:span 5;align-content:start}
+.vr{display:grid;gap:4px 12px;grid-template-columns:1fr auto;border-top:1px solid var(--ln);padding:12px 0;align-items:center}
+.vr:first-of-type{border-top:0}
+.vr small{grid-column:1/3;opacity:.7}
+.ph-c{grid-column:span 12;padding:0;overflow:hidden;background:var(--ink)}
+.cmp{position:relative;aspect-ratio:16/7;overflow:hidden;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .a{clip-path:inset(0 50% 0 0)}
+.cmp .h{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--paper);box-shadow:0 0 18px rgba(5,10,18,.5)}
+.cmp .h::after{content:"";position:absolute;top:50%;left:-16px;width:34px;height:34px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cap{position:absolute;left:18px;bottom:14px;color:var(--paper);font:600 14px var(--sans);text-shadow:0 1px 10px rgba(5,10,18,.8)}
+.cap.r{left:auto;right:18px}
+.scope{grid-column:span 7}.scope h2{margin-bottom:10px}.docs{grid-column:span 12}
+.pay{grid-column:span 5}
+.dr{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--ln);align-items:center}
+.dr:first-of-type{border-top:0}
+.dr small{display:block;opacity:.65}
+.tot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);margin-top:6px;padding-top:12px;font-weight:600}
+.crew{grid-column:span 12;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.crew .tel{font:300 clamp(26px,3vw,40px) var(--serif);text-decoration:none;color:var(--ink)}
+.note{font-size:13px;opacity:.65;text-align:center;padding:0 20px 40px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.rail{grid-template-columns:repeat(5,minmax(80px,1fr));overflow-x:auto}.wk,.ask,.feed,.chg,.docs,.pay,.scope{grid-column:span 12}.cmp{aspect-ratio:4/3}h1{margin-top:6vh}.gx{grid-template-columns:110px 1fr}.nowline{left:calc(122px + var(--nx,0)*(100% - 122px))}.post{grid-template-columns:1fr}.pi>button{grid-template-columns:26px 1fr auto}.pi .wks{display:none}.pi .bd{padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="bar"><span>Joist</span><a id="call" href="tel:+35310000000">Call us</a></div>
+ <h1 id="h"></h1>
+ <div class="addr" id="addr"></div>
+ <div class="rail" id="rail"></div>
+</div>
+<main id="m"></main>
+<p class="note">Preview with sample data. Photos are concept images.</p>
+<div class="toast" id="toast"></div>
+<script src="/templates/joist/data.js"></script>
+<script>
+addEventListener('hashchange',()=>location.reload());
+const D=window.DRE,$=s=>document.querySelector(s),eur=D.eur;
+const id=location.hash.slice(1)||'a2';
+let jobs=D.load(),j=jobs.find(x=>x.id===id)||jobs.find(x=>x.id==='a2');
+const st=j.s,pre=['new','visit','quote'].includes(st);
+const first=/^(The|Mr|Mrs|Ms|Dr) /.test(j.n)?j.n:j.n.split(' and ')[0].split(' ')[0];
+const PH=D.phasesOf(j),TW=D.totalWeeks(j),week=pre?0:(j.week||0),cur=D.phaseAt(week,PH,TW);
+const save=()=>D.save(jobs),toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const wa=t=>'https://wa.me/35310000000?text='+encodeURIComponent(t);
+$('#h').innerHTML=`${first}, <span>here is where we are.</span>`;
+$('#addr').textContent=`${j.p} · ${j.area}`;
+const idx=st==='done'?4:st==='site'?3:st==='won'?2:st==='quote'?1:0;
+const names=[['Scope','Written and drawn'],['Price','Fixed, line by line'],['Programme','Dates agreed'],['Build','On site'],['Handover','Snagging']];
+$('#rail').innerHTML=names.map((n,i)=>`<div class="st ${i<idx?'done':i===idx?'now':''}"><b>${n[0]}</b>${n[1]}</div>`).join('');
+
+const open=(j.decisions||[]).filter(d=>!d.done),pendV=(j.vars||[]).filter(v=>v.s==='pending');
+const approved=(j.vars||[]).filter(v=>v.s==='approved').reduce((a,v)=>a+v.amt,0);
+const pre1={new:['Thank you for your enquiry','We will ring you to arrange a free site visit. Nothing is needed from you yet.'],visit:['Your site visit is booked','We come to the house, measure up and talk through what you want. A written scope and price follow.'],quote:['Your scope and price are with you','Take your time. If anything is unclear, ring us and we will go through it line by line.']}[st];
+const phName=cur<0?'Not started':PH[cur].n;
+let h='';
+h+=`<div class="c wk"><div class="lab">Programme</div><div class="n"><span id="wn">${pre?TW:week}</span><small>${pre?'weeks planned':'of '+TW+' weeks'}</small></div><div class="ph">${pre?'On site, once you sign':st==='won'?'Start date to confirm':phName}</div><div class="prog"><i id="pg"></i></div></div>`;
+if(pre){h+=`<div class="c ask clear"><div class="lab">What happens next</div><h2>${pre1[0]}</h2><p>${pre1[1]}</p><p style="margin-top:auto;padding-top:16px"><a class="btn" href="tel:+35310000000">Ring us</a></p></div>`}
+else if(open.length){h+=`<div class="c ask"><div class="lab">We need ${open.length===1?'a decision':open.length+' decisions'} from you</div><h2>So nothing waits on you</h2><ul>${open.map(d=>`<li><span>${d.t}<small>By ${d.due}</small></span><span style="display:flex;gap:8px"><a class="btn g" href="${wa('Hi, about my project ('+j.p+'): '+d.t+' ')}" target="_blank" rel="noopener">Reply</a><button class="btn" data-d="${d.id}">Done</button></span></li>`).join('')}</ul></div>`}
+else{h+=`<div class="c ask clear"><div class="lab">From you</div><h2>Nothing needed this week</h2><p>${st==='done'?'Your project is finished. Thank you.':'We will tell you here as soon as we need a choice from you.'}</p></div>`}
+// the plan
+h+=`<div class="c plan"><div class="lab">The plan</div><h2>${pre?'The plan we would follow':'The plan we are following'}</h2><p class="sub">${pre?'This is how a job like yours runs. Dates are fixed once the price is signed.':'${PH.length} phases over ${TW} weeks. Open any phase to see what happens and what we need from you.'}</p>
+<div class="gx" id="gx">${PH.map((p,i)=>{const cl=pre?'':cur>i||st==='done'?'done':cur===i?'now':'';return`<span>${i+1}. ${p.n}</span><div class="tr"><i class="${cl}" style="left:${(p.w[0]-1)/TW*100}%;width:${p.w[1]/TW*100}%"></i></div>`}).join('')}<div class="ax">${[1,.25,.5,.75,1].map((f,i)=>`<span>${i?Math.round(f*TW):'Week 1'}</span>`).join('')}</div>${pre||week<=0?'':`<div class="nowline" style="--nx:${Math.min(1,(week-.5)/TW)}"></div>`}</div>
+<div class="ph-list">${PH.map((p,i)=>{const s=pre?'later':cur>i||st==='done'?'done':cur===i?'now':'later',lab={done:'Done',now:'Happening now',later:pre?'Planned':'Coming up'}[s];return`<div class="pi ${s==='now'?'open':''}"><button aria-expanded="${s==='now'}"><span class="ix">${i+1}</span><span class="nm">${p.n}</span><span class="wks">Week${p.w[1]>1?'s '+p.w[0]+'–'+(p.w[0]+p.w[1]-1):' '+p.w[0]}</span><span class="pill ${s}">${lab}</span></button><div class="bd"><p><b>What happens:</b> ${p.what}</p><p><b>What we need from you:</b> ${p.need}</p></div></div>`}).join('')}</div></div>`;
+// updates + changes
+if(!pre){
+ h+=`<div class="c feed"><div class="lab">Latest from site</div><h2>What has been done</h2>${(j.updates||[]).length?(j.updates).map(u=>`<div class="post"><img src="/templates/joist/assets/${u.img||'mid'}.webp" alt="" loading="lazy"><div><time>${u.d}</time><p>${u.t}</p></div></div>`).join(''):'<p class="sub">The first update will appear here on day one.</p>'}</div>`;
+ h+=`<div class="c chg"><div class="lab">Changes to the plan</div><h2>Anything that moves the price</h2><p class="sub">We never add extras quietly. Each one is listed here for you to agree.</p>${(j.vars||[]).length?j.vars.map(v=>`<div class="vr"><span>${v.t}</span><b>${eur(v.amt)}</b><small>${v.s==='approved'?'<span class="pill">Agreed</span>':'<span class="pill due">Waiting for you</span>'}</small>${v.s==='pending'?`<button class="btn" data-v="${v.id}" style="grid-column:1/3;justify-self:start;margin-top:6px">Agree this change</button>`:''}</div>`).join(''):'<p>No changes so far.</p>'}</div>`;
+ if(st==='site'||st==='done')h+=`<div class="c ph-c"><div class="cmp"><img src="/templates/joist/assets/${st==='done'?'after':'mid'}.webp" alt="Now"><img class="a" id="ca" src="/templates/joist/assets/before.webp" alt="Before"><div class="h" id="ch"></div><span class="cap">Before</span><span class="cap r">${st==='done'?'Finished':'Now'}</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and now"></div></div>`;
+}
+// documents and payments
+const base=D.total(j),pays=j.pays||[],items=j.items||[],sub=D.sub(j),cont=D.cont(j);
+h+=`<div class="c scope"><div class="lab">Scope and price</div><h2>${items.length?'What we will do, and what it costs':'Your scope and price'}</h2>${items.length?`<div class="sl">${items.map(i=>`<div class="dr"><span>${i.t}${i.room?`<small>${i.room}</small>`:''}</span><b>${eur(i.p)}</b></div>`).join('')}<div class="dr"><span>Contingency, held and shown<small>${j.contPct}% held for what opening up may reveal</small></span><b>${eur(cont)}</b></div>${(j.vars||[]).filter(v=>v.s==='approved').map(v=>`<div class="dr"><span>Agreed change<small>${v.t}</small></span><b>${eur(v.amt)}</b></div>`).join('')}<div class="tot"><span>Total</span><span>${eur(base+approved)}</span></div></div>`:'<p class="sub">We will write this after the site visit: every job on its own line with its price, so you can read exactly what you are paying for.</p>'}</div>`;
+h+=`<div class="c docs"><div class="lab">Your documents</div><div class="dr"><span>Written scope<small>What is in and what is not</small></span><span class="pill">${pre&&st!=='quote'?'To come':'Ready'}</span></div><div class="dr"><span>Fixed price schedule<small>Every cost on its own line</small></span><span class="pill ${pre&&st!=='quote'?'later':''}">${pre&&st!=='quote'?'To come':st==='quote'?'Awaiting your OK':'Signed'}</span></div><div class="dr"><span>Programme<small>${TW} weeks, week by week</small></span><span class="pill ${pre?'later':''}">${pre?'After signing':'Signed'}</span></div><div class="dr"><span>Snagging list<small>Signed off room by room</small></span><span class="pill later">${st==='done'?'Closed':'At handover'}</span></div></div>`;
+h+=`<div class="c pay"><div class="lab">Payments</div>${pre?`<p class="sub">Five stage payments tied to the plan, not to the calendar. Agreed in your price schedule.</p>`:''}${(pre||!pays.length?D.PAYS.map(([l,p])=>({l,pct:p,s:'later'})):pays).map(p=>`<div class="dr"><span>${p.l}<small>${eur(base*p.pct/100)} · ${p.pct}%</small></span><span class="pill ${p.s==='paid'?'':p.s==='due'?'due':'later'}">${{paid:'Paid',due:'Due soon',later:'Later'}[p.s]}</span></div>`).join('')}${approved?`<div class="dr"><span>Agreed changes<small>Added to the final payment</small></span><b>${eur(approved)}</b></div>`:''}<div class="tot"><span>Total</span><span>${eur(base+approved)}</span></div></div>`;
+h+=`<div class="c crew"><div><div class="lab">Your contact on site</div><div style="font-size:18px">Questions on anything, any day of the week.</div></div><a class="tel" href="tel:+35310000000">+353 1 000 0000</a></div>`;
+$('#m').innerHTML=h;
+setTimeout(()=>{const g=$('#pg');if(g)g.style.width=(pre?0:week/TW*100)+'%'},200);
+$('#m').addEventListener('click',e=>{
+ const pb=e.target.closest('.pi>button');if(pb){const p=pb.parentElement;p.classList.toggle('open');pb.setAttribute('aria-expanded',p.classList.contains('open'))}
+ const d=e.target.closest('[data-d]');if(d){j.decisions.find(x=>x.id===d.dataset.d).done=true;save();toast('Thanks, we have it');location.reload()}
+ const v=e.target.closest('[data-v]');if(v){j.vars.find(x=>x.id===v.dataset.v).s='approved';save();toast('Change agreed');location.reload()}});
+const r=$('.cmp input');if(r){const a=$('#ca'),hd=$('#ch');r.oninput=()=>{a.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;hd.style.left=r.value+'%'};r.oninput()}
+</script>
+</body>
+</html>

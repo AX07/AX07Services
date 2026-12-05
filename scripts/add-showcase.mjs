@@ -16,7 +16,8 @@ let total = 0;
 
 for (const t of list) {
   const from = path.join(STUDIO, t.dir), to = path.join(OUT, t.slug), base = `/templates/${t.slug}/`;
-  const wanted = new Set(['index.html', 'site.config.js']);
+  const wanted = new Set(['index.html', 'site.config.js', ...(t.extra || [])]);
+  for (const d of t.extraDirs || []) for (const f of fs.readdirSync(path.join(from, d))) wanted.add(`${d}/${f}`); // scroll film frames are named in code, not in markup
   const texts = new Map();
   for (const file of wanted) { // grows while it is walked: scripts and styles name further files
     assert(fs.existsSync(path.join(from, file)), `${t.slug}: missing ${file}`);
@@ -33,7 +34,7 @@ for (const t of list) {
     const text = texts.get(file);
     if (text === undefined || file.endsWith('.css')) fs.copyFileSync(path.join(from, file), dest);
     // absolute addresses: the pages are served without a trailing slash, so relative ones would miss
-    else fs.writeFileSync(dest, text.replace(/(["'`(=,]\s*|\s)(assets\/|site\.config\.js)/g, `$1${base}$2`));
+    else fs.writeFileSync(dest, text.replace(/(["'`(=,]\s*|\s)(assets\/|site\.config\.js|project\.html|crm\/index\.html|data\.js)/g, `$1${base}$2`));
     total += fs.statSync(dest).size;
   }
 }
@@ -58,9 +59,9 @@ if (frames) {
 
 // ---------- the showcase page, in the look of /realestate ----------
 const copy = {
-  en: { lang: 'en-IE', title: 'Website showcase', eyebrow: 'Concept templates', lead: 'Twelve kinds of business, twelve different websites. Each one moves as the visitor scrolls. Open any of them and try it.', all: 'All work', open: 'Open the website', ctaH: 'Yours could look like this.', ctaP: 'We start from the one closest to your business and make it yours: your place, your pictures, your prices.', contact: 'Contact', wa: 'Hi ax07, I saw your website showcase.', foot: 'Concept designs by ax07.dev. The businesses, people, prices and results shown are samples, not real offers. Pictures and films are AI-generated and show no real premises, people or vehicles.' },
-  es: { lang: 'es', title: 'Muestra de páginas web', eyebrow: 'Plantillas conceptuales', lead: 'Doce tipos de negocio, doce páginas web distintas. Cada una se mueve cuando el visitante se desplaza. Abre cualquiera y pruébala.', all: 'Todos los trabajos', open: 'Abrir la página web', ctaH: 'La tuya podría verse así.', ctaP: 'Partimos de la más cercana a tu negocio y la hacemos tuya: tu local, tus fotos, tus precios.', contact: 'Contactar', wa: 'Hola ax07, he visto vuestra muestra de páginas web.', foot: 'Diseños conceptuales de ax07.dev. Los negocios, personas, precios y resultados que aparecen son ejemplos, no ofertas reales. Las imágenes y los vídeos se han generado con IA y no muestran locales, personas ni vehículos reales. Las páginas de ejemplo están en inglés.' },
-  pt: { lang: 'pt-PT', title: 'Mostra de websites', eyebrow: 'Modelos conceptuais', lead: 'Doze tipos de negócio, doze websites diferentes. Cada um ganha movimento à medida que o visitante desliza. Abra qualquer um e experimente.', all: 'Todos os trabalhos', open: 'Abrir o website', ctaH: 'O seu pode ficar assim.', ctaP: 'Partimos do mais próximo do seu negócio e tornamo-lo seu: o seu espaço, as suas fotografias, os seus preços.', contact: 'Contactar', wa: 'Olá ax07, vi a vossa mostra de websites.', foot: 'Desenhos conceptuais da ax07.dev. Os negócios, pessoas, preços e resultados apresentados são exemplos, não ofertas reais. As imagens e os vídeos foram gerados por IA e não mostram espaços, pessoas ou veículos reais. As páginas de exemplo estão em inglês.' },
+  en: { lang: 'en-IE', title: 'Website showcase', eyebrow: 'Concept templates', lead: 'Thirteen kinds of business, thirteen different websites. Each one moves as the visitor scrolls. Open any of them and try it.', all: 'All work', open: 'Open the website', ctaH: 'Yours could look like this.', ctaP: 'We start from the one closest to your business and make it yours: your place, your pictures, your prices.', contact: 'Contact', wa: 'Hi ax07, I saw your website showcase.', foot: 'Concept designs by ax07.dev. The businesses, people, prices and results shown are samples, not real offers. Pictures and films are AI-generated and show no real premises, people or vehicles.' },
+  es: { lang: 'es', title: 'Muestra de páginas web', eyebrow: 'Plantillas conceptuales', lead: 'Trece tipos de negocio, trece páginas web distintas. Cada una se mueve cuando el visitante se desplaza. Abre cualquiera y pruébala.', all: 'Todos los trabajos', open: 'Abrir la página web', ctaH: 'La tuya podría verse así.', ctaP: 'Partimos de la más cercana a tu negocio y la hacemos tuya: tu local, tus fotos, tus precios.', contact: 'Contactar', wa: 'Hola ax07, he visto vuestra muestra de páginas web.', foot: 'Diseños conceptuales de ax07.dev. Los negocios, personas, precios y resultados que aparecen son ejemplos, no ofertas reales. Las imágenes y los vídeos se han generado con IA y no muestran locales, personas ni vehículos reales. Las páginas de ejemplo están en inglés.' },
+  pt: { lang: 'pt-PT', title: 'Mostra de websites', eyebrow: 'Modelos conceptuais', lead: 'Treze tipos de negócio, treze websites diferentes. Cada um ganha movimento à medida que o visitante desliza. Abra qualquer um e experimente.', all: 'Todos os trabalhos', open: 'Abrir o website', ctaH: 'O seu pode ficar assim.', ctaP: 'Partimos do mais próximo do seu negócio e tornamo-lo seu: o seu espaço, as suas fotografias, os seus preços.', contact: 'Contactar', wa: 'Olá ax07, vi a vossa mostra de websites.', foot: 'Desenhos conceptuais da ax07.dev. Os negócios, pessoas, preços e resultados apresentados são exemplos, não ofertas reais. As imagens e os vídeos foram gerados por IA e não mostram espaços, pessoas ou veículos reais. As páginas de exemplo estão em inglês.' },
 };
 const re = fs.readFileSync('public/realestate/index.html', 'utf8');
 const style = re.slice(re.indexOf('<style>'), re.indexOf('</style>')) +

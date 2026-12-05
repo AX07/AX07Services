@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jobs and enquiries | Joist</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1320;--panel:#101e31;--panel2:#16283f;--line:rgba(239,233,223,.12);--ink:#efe9df;--mute:rgba(239,233,223,.58);--cu:#c9733a;--bp:#8db8ea;--ok:#5ec28a;--warn:#e3b04b;--bad:#e5665f;--r:18px;
+--serif:"Fraunces",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 8% -5%,rgba(201,115,58,.16),transparent 60%),radial-gradient(800px 500px at 95% 0,rgba(141,184,234,.10),transparent 60%),var(--bg);color:var(--ink);font:14px/1.45 var(--sans);min-height:100vh;display:grid;grid-template-columns:220px 1fr}
+button{font:inherit;color:inherit;cursor:pointer}
+aside{padding:24px 18px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;line-height:1.5;margin-bottom:22px}
+.logo b{display:block;font:400 20px var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--cu)}
+aside a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--mute);text-decoration:none}
+aside a.on{background:var(--panel2);color:var(--ink)}
+aside a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}
+.side-foot{margin-top:auto;font-size:12px;color:var(--mute);line-height:1.5}
+main{padding:24px 28px 60px;max-width:1500px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h1{font:300 clamp(26px,2.6vw,38px)/1.1 var(--serif);letter-spacing:-.01em}
+.sub{color:var(--mute);margin-top:4px}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:9px 16px;min-width:min(320px,100%)}
+.cmd input{background:none;border:0;color:var(--ink);font:inherit;flex:1;outline:0;min-width:0}
+kbd{font:500 11px var(--sans);border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:linear-gradient(180deg,rgb(255 255 255/.05),rgb(255 255 255/.02));border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:inset 0 1px 0 rgb(255 255 255/.06),0 24px 48px -28px rgb(0 0 0/.7)}
+.lab{font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hero{grid-column:span 8;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-10%;bottom:-60%;width:60%;height:100%;background:radial-gradient(closest-side,rgba(201,115,58,.35),transparent);pointer-events:none}
+.big{font:300 clamp(44px,5.4vw,76px)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:10px 0 4px}
+.big sup{font-size:.4em;vertical-align:top;color:var(--mute);margin-right:4px;position:relative;top:.35em}
+.stack{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:22px;background:var(--panel2);position:relative;z-index:1}
+.stack i{display:block;height:100%;transition:width .6s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:12.5px;color:var(--mute);position:relative;z-index:1}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px}
+.side{grid-column:span 4;display:grid;gap:16px}
+.stat b{display:block;font:300 34px/1.1 var(--serif);font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border-top:0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;box-shadow:0 0 0 3px rgb(255 255 255/.06)}
+.board{grid-column:span 12;overflow-x:auto;padding:0;background:none;border:0;box-shadow:none}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(230px,1fr));gap:12px;min-width:1440px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:340px;transition:.2s}
+.col.over{outline:2px dashed var(--cu);outline-offset:-4px}
+.col h3{display:flex;justify-content:space-between;align-items:baseline;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:4px 6px 12px}
+.col h3 b{font:500 13px var(--sans);letter-spacing:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.job{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:grab;transition:transform .2s,border-color .2s;display:block;width:100%;text-align:left}
+.job:hover{transform:translateY(-2px);border-color:rgba(201,115,58,.5)}
+.job.drag{transform:rotate(2.5deg);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 30px rgba(201,115,58,.25);opacity:.9}
+.job b{display:block;font:500 15px var(--sans)}
+.job small{color:var(--mute);display:block;margin-top:2px}
+.job .v{font:400 18px var(--serif);margin-top:10px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(141,184,234,.15);color:var(--bp);margin-left:6px}
+.tag.new{background:rgba(94,194,138,.16);color:var(--ok)}
+.empty{color:var(--mute);font-size:13px;padding:18px 8px;text-align:center}
+/* drawer */
+dialog{margin:0 0 0 auto;height:100vh;max-height:none;width:min(520px,100vw);border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+.dr{padding:28px;display:grid;gap:22px}
+.dr h2{font:300 32px/1.1 var(--serif)}
+.dr .x{position:absolute;right:18px;top:18px;background:var(--panel2);border:1px solid var(--line);width:36px;height:36px;border-radius:50%}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.ql{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.ql i{grid-column:1/3;height:3px;background:var(--panel2);position:relative}
+.ql i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--cu)}
+textarea{width:100%;min-height:90px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;padding:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--cu);border:0;color:#fff;padding:11px 18px;border-radius:99px;font-weight:600;text-decoration:none;display:inline-block}
+.btn.g{background:none;border:1px solid var(--line);color:var(--ink);font-weight:500}
+select.st{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:500;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+.toast.on{opacity:1}
+.banner{background:rgba(227,176,75,.12);border:1px solid rgba(227,176,75,.35);color:var(--warn);border-radius:12px;padding:9px 14px;font-size:12.5px;margin-bottom:18px}
+@media(prefers-reduced-motion:no-preference){.card,.col{animation:in .6s cubic-bezier(.16,1,.3,1) both}.col:nth-child(2){animation-delay:.04s}.col:nth-child(3){animation-delay:.08s}.col:nth-child(4){animation-delay:.12s}.col:nth-child(5){animation-delay:.16s}.col:nth-child(6){animation-delay:.2s}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:1100px){body{grid-template-columns:1fr;padding-bottom:70px}aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;border:0;border-top:1px solid var(--line);background:var(--bg);z-index:30;padding:8px;justify-content:space-around}.logo,.side-foot{display:none}aside a{flex-direction:column;font-size:11px;gap:3px;padding:6px 10px}.hero,.side{grid-column:span 12}main{padding:18px}}
+
+.sec{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:12px}
+.sec h3{font:500 13px var(--sans);color:var(--mute)}
+.step{display:flex;align-items:center;gap:12px}
+.step b{font:300 30px var(--serif);min-width:150px;text-align:center}
+.step button{width:38px;height:38px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:18px}
+.phase{color:var(--cu);font:400 18px var(--serif)}
+.ph-row{display:flex;gap:4px;margin-top:4px}
+.ph-row i{flex:1;height:6px;border-radius:2px;background:var(--panel2)}
+.ph-row i.d{background:var(--ink)}
+.ph-row i.n{background:var(--cu)}
+.fld{display:grid;gap:8px}
+.fld input,.fld select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
+.two{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.li small{color:var(--mute);display:block}
+.mini{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12.5px}
+.badge{display:inline-block;font:600 11px var(--sans);padding:2px 8px;border-radius:99px;background:rgba(227,176,75,.16);color:var(--warn);margin-right:6px}
+dialog{overflow:auto}
+
+dialog#dlg{width:min(700px,100vw)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 110px 92px 32px;gap:6px;margin-bottom:6px;align-items:center}
+.item input,.fld textarea,.fl2 input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;width:100%;min-width:0}
+.item button{background:none;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;color:var(--mute)}
+.item.add input{border-style:dashed}
+.fl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fl2 label{display:grid;gap:4px;font-size:12px;color:var(--mute)}
+.tl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tl b{font-variant-numeric:tabular-nums;font-weight:500}
+.tl.tt{border-top:2px solid var(--ink);font-size:16px}
+.tl.tt b{font:300 26px var(--serif)}
+.tl input{width:64px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit}
+.phe{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;margin-bottom:8px}
+.phe .r1{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 30px;gap:6px;align-items:center}
+.phe input,.phe textarea{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;width:100%;min-width:0}
+.phe textarea{min-height:52px;resize:vertical}
+.phe button{background:none;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;color:var(--mute)}
+.warn{color:var(--warn);font-size:12.5px}
+.danger{background:none;border:1px solid var(--bad);color:var(--bad);border-radius:99px;padding:9px 16px}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) 84px 32px}.item input[data-f=t],.item.add #itxt{grid-column:1/-1}.item input[data-f=room],.item #iroom{grid-column:1}.fl2{grid-template-columns:1fr}.phe .r1{grid-template-columns:minmax(0,1fr) 56px 56px 30px}}
+dialog#ndlg{margin:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;width:min(520px,94vw);padding:0}
+dialog#ndlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+</style>
+</head>
+<body>
+<aside>
+ <div class="logo">Dublin<b>Renovation Experts</b></div>
+ <a class="on" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></svg>Pipeline</a>
+ <a href="../project.html#demo"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Client page</a>
+ <a href="../index.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Website</a>
+ <div class="side-foot">Sample data for the preview, kept in this browser. Real enquiries from the website form land in New enquiry.<br><button class="mini" id="resetd" style="margin-top:10px">Reset sample data</button></div>
+</aside>
+<main>
+ <div class="top">
+  <div><h1 id="hi">Good morning, Joist</h1><p class="sub" id="ctx"></p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="newc" type="button">+ New client</button><label class="cmd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Find a client, area or project" aria-label="Search jobs"><kbd>/</kbd></label></div>
+ </div>
+ <div class="banner">Preview with sample homeowners. Nothing here is a real client.</div>
+ <div class="grid">
+  <div class="card hero"><div class="lab">Open pipeline value</div><div class="big" id="pv"></div><div class="sub" id="pvs"></div><div class="stack" id="stack"></div><div class="legend" id="lg"></div></div>
+  <div class="side">
+   <div class="card stat"><div class="lab">Needs attention</div><b id="nc">0</b><div id="ncl"></div></div>
+   <div class="card stat"><div class="lab">On site now</div><b id="sv">0</b><div id="svl"></div></div>
+  </div>
+  <div class="board"><div class="cols" id="cols"></div></div>
+ </div>
+</main>
+<dialog id="dlg"><div class="dr" id="dr"></div></dialog>
+<div class="toast" id="toast"></div>
+<script src="../data.js"></script>
+<script>
+const D=window.DRE,STAGES=[['new','New enquiry','#8db8ea'],['visit','Site visit','#e3b04b'],['quote','Quote sent','#c9733a'],['won','Won, starting','#5ec28a'],['site','On site','#b48cf0'],['done','Handed over','#6b7d92']];
+const SPLIT=[['Design and planning',8],['Structure and shell',30],['Electrics, plumbing, heating',20],['Finishes and joinery',30],['Contingency, held and shown',7],['Handover and snagging',5]];
+const $=s=>document.querySelector(s),eur=D.eur,esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let jobs=D.load();
+// enquiries from the website form (same browser) join as New enquiry
+try{JSON.parse(localStorage.getItem('joist_leads')||'[]').forEach(l=>{if(!jobs.find(j=>j.id===l.id))jobs.unshift({id:l.id,n:l.name,p:l.project,area:l.area||'Dublin',v:0,s:'new',ph:l.phone,em:l.email,note:(l.message||'')+(l.estimate?'\nEstimate: '+l.estimate:''),age:0,web:true})})}catch(_){}
+const save=()=>D.save(jobs);
+const today=()=>new Date().toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short'});
+const h=new Date().getHours();$('#hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Joist';
+const phaseOf=j=>{const ph=D.phasesOf(j),i=D.phaseAt(j.week||0,ph,D.totalWeeks(j));return i<0?'Not started':ph[i].n};
+const waiting=j=>(j.vars||[]).filter(v=>v.s==='pending').length+(j.decisions||[]).filter(d=>!d.done).length;
+function render(){
+ const q=$('#q').value.toLowerCase(),vis=jobs.filter(j=>!q||(j.n+j.p+j.area).toLowerCase().includes(q));
+ $('#cols').innerHTML=STAGES.map(([k,l])=>{const L=vis.filter(j=>j.s===k),t=L.reduce((a,j)=>a+j.v,0);
+  return `<div class="col" data-s="${k}"><h3><span>${l}</span><b>${t?eur(t):''}</b></h3>${L.map(j=>`<button class="job" draggable="true" data-id="${j.id}"><b>${esc(j.n)}${j.web?'<span class="tag new">Website</span>':''}</b><small>${esc(j.p)} · ${esc(j.area)}</small>${j.s==='site'?`<small style="color:var(--cu);margin-top:6px">Week ${j.week} of ${D.totalWeeks(j)} · ${phaseOf(j)}</small>`:''}<div class="v">${j.v?eur(j.v):'Price to follow'}</div>${waiting(j)?`<span class="badge" style="margin-top:8px">${waiting(j)} waiting on client</span>`:''}</button>`).join('')||'<div class="empty">Nothing here</div>'}</div>`}).join('');
+ const open=jobs.filter(j=>['new','visit','quote'].includes(j.s)),pv=open.reduce((a,j)=>a+j.v,0);
+ count($('#pv'),pv);
+ $('#pvs').textContent=`${open.length} enquiries and quotes still open · ${eur(jobs.filter(j=>['won','site'].includes(j.s)).reduce((a,j)=>a+j.v,0))} confirmed and on the go`;
+ const tot=jobs.reduce((a,j)=>a+j.v,0)||1;
+ $('#stack').innerHTML=STAGES.map(([k,l,c])=>`<i style="background:${c};width:${jobs.filter(j=>j.s===k).reduce((a,j)=>a+j.v,0)/tot*100}%"></i>`).join('');
+ $('#lg').innerHTML=STAGES.map(([k,l,c])=>`<span style="--c:${c}">${l} ${eur(jobs.filter(j=>j.s===k).reduce((a,j)=>a+j.v,0))}</span>`).join('');
+ const items=[];
+ jobs.filter(j=>j.s==='new').forEach(j=>items.push([j,'New enquiry: ring back','#8db8ea']));
+ jobs.filter(j=>j.s==='quote'&&j.age>=7).forEach(j=>items.push([j,'Quote '+j.age+' days old','#e3b04b']));
+ jobs.forEach(j=>{const n=(j.vars||[]).filter(v=>v.s==='pending').length;if(n)items.push([j,n+' change'+(n>1?'s':'')+' awaiting client OK','#c9733a'])});
+ jobs.forEach(j=>{const n=(j.decisions||[]).filter(d=>!d.done).length;if(n)items.push([j,n+' decision'+(n>1?'s':'')+' open with client','#b48cf0'])});
+ $('#nc').textContent=items.length;
+ $('#ncl').innerHTML=items.map(([j,t,c])=>`<div class="row" style="cursor:pointer" data-open="${j.id}"><span><span class="dot" style="background:${c}"></span>${esc(j.n)}</span><span class="sub">${t}</span></div>`).join('')||'<div class="empty">All caught up</div>';
+ const on=jobs.filter(j=>j.s==='site');$('#sv').textContent=on.length;
+ $('#svl').innerHTML=on.map(j=>`<div class="row" style="cursor:pointer" data-open="${j.id}"><span>${esc(j.n)}</span><span class="sub">Week ${j.week} · ${phaseOf(j)}</span></div>`).join('')||'<div class="empty">None on site</div>';
+ $('#ctx').textContent=`${on.length} on site now. ${jobs.filter(j=>j.s==='new').length} new enquiries to answer. ${jobs.filter(j=>j.s==='visit').length} site visits booked.`;
+}
+let cur=0;function count(el,to){const f=cur,t0=performance.now();cur=to;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.innerHTML='<sup>€</sup>'+Math.round(to).toLocaleString('en-IE');return}(function s(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.innerHTML='<sup>€</sup>'+Math.round(f+(to-f)*e).toLocaleString('en-IE');if(k<1)requestAnimationFrame(s);else el.innerHTML='<sup>€</sup>'+Math.round(to).toLocaleString('en-IE')})(t0)}
+/* drag between columns */
+let dragId=null;
+document.addEventListener('dragstart',e=>{const b=e.target.closest('.job');if(!b)return;dragId=b.dataset.id;b.classList.add('drag')});
+document.addEventListener('dragend',()=>{document.querySelectorAll('.drag,.over').forEach(x=>x.classList.remove('drag','over'))});
+document.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(c&&dragId){e.preventDefault();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));c.classList.add('over')}});
+document.addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();move(dragId,c.dataset.s);dragId=null});
+function move(id,s){const j=jobs.find(x=>x.id===id);if(!j||j.s===s)return;j.s=s;if(s==='done')j.week=D.totalWeeks(j);D.fill(j);save();render();toast(`${j.n} moved to ${STAGES.find(x=>x[0]===s)[1]}`);if(dlg.open)openJob(id)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+/* new client */
+const nd=document.createElement('dialog');nd.id='ndlg';
+nd.innerHTML=`<form class="dr" id="nf"><h2>New client</h2><p class="sub" style="color:var(--mute)">Add the details now. You build the work list and price on the next screen.</p>
+ <div class="fl2"><label>Name<input name="n" required placeholder="e.g. The Doyle family"></label><label>Phone<input name="ph" type="tel" placeholder="087 000 0000"></label></div>
+ <div class="fl2"><label>Email<input name="em" type="email"></label><label>Address or area<input name="area" placeholder="e.g. Ranelagh, D6"></label></div>
+ <label class="fl2" style="grid-template-columns:1fr"><span style="font-size:12px;color:var(--mute)">Type of project</span><input name="p" list="types" placeholder="Choose or type your own" value="House extension"></label>
+ <datalist id="types">${D.TYPES.map(t=>`<option value="${t}">`).join('')}</datalist>
+ <div class="btns"><button class="btn" type="submit">Create client</button><button class="btn g" type="button" id="ncancel">Cancel</button></div></form>`;
+document.body.append(nd);
+$('#newc').onclick=()=>{$('#nf').reset();nd.showModal();$('#nf').n.focus()};
+$('#ncancel').onclick=()=>nd.close();
+$('#nf').onsubmit=e=>{e.preventDefault();const f=e.target,n=f.n.value.trim();if(!n)return;
+ const j=D.blank({n,ph:f.ph.value.trim(),em:f.em.value.trim(),area:f.area.value.trim(),p:f.p.value.trim()});
+ jobs.unshift(j);save();render();nd.close();openJob(j.id);toast('Client created. Now add the work and price.')};
+$('#resetd').onclick=()=>{if(confirm('Reset the sample data? Clients you added and every change will be lost.')){D.reset();localStorage.removeItem('joist_leads');location.reload()}};
+nd.addEventListener('click',e=>{if(e.target===nd)nd.close()});
+/* drawer */
+$('#cols').addEventListener('click',e=>{const b=e.target.closest('.job');if(b)openJob(b.dataset.id)});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openJob(o.dataset.open)});
+const num=v=>Math.max(0,Math.round(+v||0));
+function detailsBlock(j){return `<div class="sec"><h3>Client details</h3><div class="fl2"><label>Name<input data-k="n" value="${esc(j.n)}"></label><label>Phone<input data-k="ph" value="${esc(j.ph)}"></label><label>Email<input data-k="em" value="${esc(j.em)}"></label><label>Address or area<input data-k="area" value="${esc(j.area)}"></label></div>
+ <label class="fl2" style="grid-template-columns:1fr"><span style="font-size:12px;color:var(--mute)">Type of project</span><input data-k="p" list="types" value="${esc(j.p)}"></label>
+ <div class="fl2"><label>Stage<select class="st" id="stsel">${STAGES.map(([k,l])=>`<option value="${k}" ${k===j.s?'selected':''}>${l}</option>`).join('')}</select></label></div></div>`}
+function itemsBlock(j){return `<div class="sec"><h3>Work and price: this is the written scope and quote the client sees</h3>
+ <div id="items">${j.items.map(i=>`<div class="item" data-id="${i.id}"><input data-f="t" value="${esc(i.t)}" placeholder="What we will do" aria-label="Work item"><input data-f="room" value="${esc(i.room)}" placeholder="Room" aria-label="Room"><input data-f="p" type="number" min="0" step="100" value="${i.p}" aria-label="Price in euro"><button data-a="deli" aria-label="Remove line">×</button></div>`).join('')||'<div class="empty">No work added yet. Add each job below, or start from a standard list.</div>'}</div>
+ <div class="item add"><input id="itxt" placeholder="New line: what we will do" aria-label="New work item"><input id="iroom" placeholder="Room"><input id="ip" type="number" min="0" step="100" placeholder="€"><button class="mini" data-a="addi" style="border-radius:99px;width:auto;height:auto;padding:6px 10px">Add</button></div>
+ <div><button class="mini" data-a="kit">Fill from the standard ${esc(j.p)} list</button></div>
+ <div class="tl"><span>Subtotal</span><b id="sub">${eur(D.sub(j))}</b></div>
+ <div class="tl"><span>Contingency, shown to the client as its own line <input data-k="contPct" type="number" min="0" max="25" value="${j.contPct}" aria-label="Contingency percent"> %</span><b id="cont">${eur(D.cont(j))}</b></div>
+ <div class="tl tt"><span>Total quoted</span><b id="tot">${eur(D.total(j))}</b></div></div>`}
+function phasesBlock(j){const ph=D.phasesOf(j);return `<div class="sec"><h3>The plan: phases and weeks, shown to the client as the programme (${D.totalWeeks(j)} weeks)</h3>
+ ${ph.map((p,i)=>`<div class="phe" data-i="${i}"><div class="r1"><input data-p="n" value="${esc(p.n)}" aria-label="Phase name"><input data-p="s" type="number" min="1" value="${p.w[0]}" title="Starts in week" aria-label="Starts in week"><input data-p="l" type="number" min="1" value="${p.w[1]}" title="Weeks" aria-label="Number of weeks"><button data-a="delp" aria-label="Remove phase">×</button></div><textarea data-p="what" placeholder="What happens in this phase" aria-label="What happens">${esc(p.what)}</textarea><input data-p="need" value="${esc(p.need)}" placeholder="What we need from the client" aria-label="What we need from the client"></div>`).join('')}
+ <div class="btns"><button class="mini" data-a="addp">Add phase</button><button class="mini" data-a="resetp">Reset to the standard plan</button></div><div class="sub" style="color:var(--mute);font-size:12px">Columns: name, starts in week, number of weeks.</div></div>`}
+function paysBlock(j){const sum=j.pays.reduce((a,p)=>a+(+p.pct||0),0),t=D.total(j)+j.vars.filter(v=>v.s==='approved').reduce((a,v)=>a+v.amt,0);return `<div class="sec"><h3>Stage payments, tied to the plan</h3>
+ ${j.pays.map((p,i)=>`<div class="phe" data-pi="${i}"><div class="r1" style="grid-template-columns:minmax(0,1fr) 64px 100px 30px"><input data-y="l" value="${esc(p.l)}" aria-label="Payment name"><input data-y="pct" type="number" min="0" max="100" value="${p.pct}" aria-label="Percent"><select class="st" data-y="s"><option value="paid" ${p.s==='paid'?'selected':''}>Paid</option><option value="due" ${p.s==='due'?'selected':''}>Due soon</option><option value="later" ${p.s==='later'?'selected':''}>Later</option></select><button data-a="delpay" aria-label="Remove payment">×</button></div><div class="sub" style="font-size:12px;color:var(--mute)">${eur(t*p.pct/100)}</div></div>`).join('')}
+ <div class="btns"><button class="mini" data-a="addpay">Add payment</button></div>${sum!==100?`<div class="warn">These add up to ${sum}%, not 100%.</div>`:''}</div>`}
+function progressBlock(j){
+ const ph=D.phasesOf(j),TW=D.totalWeeks(j),cur=D.phaseAt(j.week,ph,TW),name=cur<0?'Not started':ph[cur].n,next=ph[cur+1];
+ return `<div class="sec"><h3>Progress on site, what the client sees now</h3>
+  <div class="step"><button data-a="wk-" aria-label="Back a week">−</button><b>Week ${j.week} of ${TW}</b><button data-a="wk+" aria-label="Forward a week">+</button></div>
+  <div class="phase">${name}</div>
+  <div class="ph-row">${ph.map((p,i)=>`<i class="${i<cur||j.s==='done'?'d':i===cur?'n':''}" title="${esc(p.n)}"></i>`).join('')}</div>
+  ${next&&j.s!=='done'?`<div><button class="mini" data-a="next">Start next phase: ${esc(next.n)}</button></div>`:''}</div>
+ <div class="sec"><h3>Post an update to the client</h3><div class="fld"><select id="upimg"><option value="">No photo</option><option value="before">Photo: before</option><option value="mid">Photo: mid-works</option><option value="after">Photo: finished</option></select><input id="uptxt" placeholder="What was done this week, in plain words" maxlength="240"><button class="btn" data-a="post">Post to client page</button></div>
+  ${(j.updates||[]).slice(0,3).map(u=>`<div class="li"><span><small>${esc(u.d)}</small>${esc(u.t).slice(0,90)}${u.t.length>90?'…':''}</span></div>`).join('')}</div>
+ <div class="sec"><h3>Ask the client for a decision</h3><div class="two fld"><input id="dtxt" placeholder="e.g. Choose the bathroom tile" maxlength="120"><input id="ddue" placeholder="By when"></div><button class="mini" data-a="ask" style="justify-self:start">Ask</button>
+  ${(j.decisions||[]).map(d=>`<div class="li"><span>${esc(d.t)}<small>By ${esc(d.due)}</small></span>${d.done?'<span class="mini">Answered</span>':`<button class="mini" data-a="dd" data-i="${d.id}">Mark answered</button>`}</div>`).join('')}</div>
+ <div class="sec"><h3>Changes that move the price</h3><div class="two fld"><input id="vtxt" placeholder="What changed and why" maxlength="140"><input id="vamt" type="number" min="0" placeholder="€"></div><button class="mini" data-a="var" style="justify-self:start">Send to client to agree</button>
+  ${(j.vars||[]).map(v=>`<div class="li"><span>${esc(v.t)}<small>${eur(v.amt)} · ${v.s==='approved'?'Agreed by client':'Waiting for client'}</small></span>${v.s==='approved'?'':`<button class="mini" data-a="va" data-i="${v.id}">Mark agreed</button>`}</div>`).join('')}</div>`;
+}
+function openJob(id){const j=jobs.find(x=>x.id===id);if(!j)return;
+ j.pays=j.pays||D.PAYS.map(([l,pct])=>({l,pct,s:'later'}));j.vars=j.vars||[];
+ const planned=['won','site','done'].includes(j.s);
+ const keep=dlg.open?$('#dlg').scrollTop:0;
+ $('#dr').innerHTML=`<button class="x" aria-label="Close" onclick="dlg.close()">×</button><div><div class="lab" id="dtype">${esc(j.p)}</div><h2 id="dname">${esc(j.n)}</h2></div>
+ ${detailsBlock(j)}${itemsBlock(j)}${phasesBlock(j)}${paysBlock(j)}${planned?progressBlock(j):'<div class="sec"><h3>Progress on site</h3><div class="sub" style="color:var(--mute)">Progress, updates, decisions and price changes appear here once the job is Won, starting.</div></div>'}
+ <div><div class="lab" style="margin-bottom:6px">Private notes (client cannot see)</div><textarea id="nt">${esc(j.note)}</textarea></div>
+ <div class="btns"><a class="btn" href="../project.html#${j.id}" target="_blank" rel="noopener">Open client page</a><button class="btn g" id="cp">Copy client link</button><a class="btn g" href="https://wa.me/${String(j.ph||'').replace(/\D/g,'').replace(/^0/,'353')}" target="_blank" rel="noopener">WhatsApp</a><button class="danger" data-a="delc">Delete client</button></div>`;
+ const R=()=>{save();render();openJob(id)};
+ const money=()=>{j.v=D.total(j);save();render();$('#sub').textContent=eur(D.sub(j));$('#cont').textContent=eur(D.cont(j));$('#tot').textContent=eur(D.total(j))};
+ $('#stsel').onchange=e=>move(id,e.target.value);
+ $('#nt').onchange=e=>{j.note=e.target.value;save();toast('Note saved')};
+ $('#cp').onclick=()=>{navigator.clipboard?.writeText(new URL('../project.html#'+j.id,location.href).href);toast('Client link copied')};
+ const dr=$('#dr');
+ dr.onchange=e=>{const t=e.target;
+  if(t.dataset.k){if(t.dataset.k==='contPct'){j.contPct=Math.min(25,num(t.value));money();return}j[t.dataset.k]=t.value.trim();save();render();$('#dname').textContent=j.n;$('#dtype').textContent=j.p;return}
+  const it=t.closest('.item[data-id]');if(it&&t.dataset.f){const x=j.items.find(i=>i.id===it.dataset.id);x[t.dataset.f]=t.dataset.f==='p'?num(t.value):t.value.trim();money();return}
+  const pe=t.closest('.phe[data-i]');if(pe&&t.dataset.p){const x=D.phasesOf(j)[+pe.dataset.i];if(!j.phases)j.phases=D.clone(D.PLAN);const q=j.phases[+pe.dataset.i];
+   if(t.dataset.p==='s')q.w[0]=Math.max(1,num(t.value));else if(t.dataset.p==='l')q.w[1]=Math.max(1,num(t.value));else q[t.dataset.p]=t.value.trim();j.phases.sort((a,b)=>a.w[0]-b.w[0]);if(j.week>D.totalWeeks(j))j.week=D.totalWeeks(j);R();return}
+  const ye=t.closest('.phe[data-pi]');if(ye&&t.dataset.y){const q=j.pays[+ye.dataset.pi];q[t.dataset.y]=t.dataset.y==='pct'?Math.min(100,num(t.value)):t.dataset.y==='s'?t.value:t.value.trim();R()}};
+ dr.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='addi'){const t=$('#itxt').value.trim();if(!t)return toast('Say what the work is');j.items.push({id:'i'+Date.now(),t,room:$('#iroom').value.trim(),p:num($('#ip').value)});j.v=D.total(j);R();setTimeout(()=>$('#itxt')?.focus(),50)}
+  else if(a==='deli'){j.items=j.items.filter(i=>i.id!==b.closest('.item').dataset.id);j.v=D.total(j);R()}
+  else if(a==='kit'){if(j.items.length&&!confirm('Replace the current work list with the standard '+j.p+' list, priced to the current total?'))return;const base=D.total(j)||({'House extension':120000,'Full home renovation':160000,'Interior renovation':55000,'Kitchen and bathroom':35000,'Attic conversion':45000}[j.p]||50000);j.items=D.kitItems(j.p,base);j.v=D.total(j);R();toast('Standard list added: now change every line and price to fit this job')}
+  else if(a==='addp'){const ph=D.phasesOf(j),end=D.totalWeeks(j);if(!j.phases)j.phases=D.clone(D.PLAN);j.phases.push({k:'p'+Date.now(),n:'New phase',w:[end+1,1],what:'',need:''});R()}
+  else if(a==='delp'){const i=+b.closest('.phe').dataset.i;if(D.phasesOf(j).length<2)return toast('Keep at least one phase');if(!j.phases)j.phases=D.clone(D.PLAN);j.phases.splice(i,1);if(j.week>D.totalWeeks(j))j.week=D.totalWeeks(j);R()}
+  else if(a==='resetp'){if(confirm('Reset this job to the standard 14-week plan?')){j.phases=D.clone(D.PLAN);R()}}
+  else if(a==='addpay'){j.pays.push({l:'New payment',pct:0,s:'later'});R()}
+  else if(a==='delpay'){j.pays.splice(+b.closest('.phe').dataset.pi,1);R()}
+  else if(a==='wk+'||a==='wk-'){const TW=D.totalWeeks(j);j.week=Math.max(0,Math.min(TW,j.week+(a==='wk+'?1:-1)));if(j.week===TW)j.s='done';else if(j.s==='done')j.s='site';else if(j.week>0&&j.s==='won')j.s='site';R()}
+  else if(a==='next'){const ph=D.phasesOf(j),i=D.phaseAt(j.week,ph,D.totalWeeks(j));j.week=ph[i+1].w[0];R();toast('Phase started: '+ph[i+1].n)}
+  else if(a==='post'){const t=$('#uptxt').value.trim();if(!t)return toast('Write a line first');j.updates.unshift({id:'u'+Date.now(),d:today(),t,img:$('#upimg').value||''});R();toast('Posted to the client page')}
+  else if(a==='ask'){const t=$('#dtxt').value.trim();if(!t)return toast('Say what you need');j.decisions.unshift({id:'d'+Date.now(),t,due:$('#ddue').value.trim()||'this week',done:false});R();toast('Client will see it on their page')}
+  else if(a==='dd'){j.decisions.find(x=>x.id===b.dataset.i).done=true;R()}
+  else if(a==='var'){const t=$('#vtxt').value.trim(),n=+$('#vamt').value;if(!t||!(n>0))return toast('Add what changed and the amount');j.vars.unshift({id:'v'+Date.now(),t,amt:n,s:'pending'});R();toast('Sent to the client to agree')}
+  else if(a==='va'){j.vars.find(x=>x.id===b.dataset.i).s='approved';R()}
+  else if(a==='delc'){if(confirm('Delete '+j.n+' and everything on their page? This cannot be undone.')){jobs=jobs.filter(x=>x.id!==id);try{localStorage.setItem('joist_leads',JSON.stringify(JSON.parse(localStorage.getItem('joist_leads')||'[]').filter(l=>l.id!==id)))}catch(_){}save();dlg.close();render();toast('Client deleted')}}};
+ dr.onkeydown=e=>{if(e.key==='Enter'&&e.target.closest('.item.add')){e.preventDefault();dr.querySelector('[data-a=addi]').click()}};
+ if(!dlg.open)dlg.showModal();else $('#dlg').scrollTop=keep}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#q').oninput=render;addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+render();
+</script>
+</body>
+</html>

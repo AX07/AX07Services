@@ -178,5 +178,28 @@
       "es": "Un anillo te lleva de un escenario negro a la luz del día al desplazarte.",
       "pt": "Um anel leva-o de um palco negro à luz do dia ao deslizar."
     }
+  },
+  {
+    "slug": "joist",
+    "dir": "renovation/joist",
+    "extra": [
+      "project.html",
+      "data.js",
+      "crm/index.html"
+    ],
+    "name": "Joist",
+    "kind": {
+      "en": "Renovation and extensions",
+      "es": "Reformas y ampliaciones",
+      "pt": "Remodelações e ampliações"
+    },
+    "line": {
+      "en": "A floor plan draws itself into a room, the price is written line by line, and the client follows the build on their phone.",
+      "es": "Un plano se dibuja hasta convertirse en una habitación, el precio se escribe línea a línea y el cliente sigue la obra desde el móvil.",
+      "pt": "Uma planta desenha-se até se tornar numa divisão, o preço escreve-se linha a linha e o cliente acompanha a obra no telemóvel."
+    },
+    "extraDirs": [
+      "assets/walk"
+    ]
   }
 ]
