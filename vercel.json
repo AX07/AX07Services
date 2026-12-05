@@ -10,6 +10,7 @@
     { "source": "/cipla", "destination": "/demo/cipla?url=https%3A%2F%2Fax07-cipla-preview.vercel.app%2F", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/o/:t", "destination": "https://ax07-clients.vercel.app/o/:t" },
     { "source": "/c/:slug", "destination": "https://ax07-clients.vercel.app/c/:slug" },
     { "source": "/(es|pt)/c-app/:path*", "destination": "https://ax07-clients.vercel.app/c-app/:path*" },
     { "source": "/(es|pt)/c/:slug", "destination": "https://ax07-clients.vercel.app/c/:slug" },
