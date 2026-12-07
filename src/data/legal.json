@@ -1,0 +1,323 @@
+{
+ "en": {
+  "updated": "Last updated 7 December 2026",
+  "privacy": {
+   "title": "Privacy policy",
+   "sections": [
+    [
+     "Who we are",
+     "ax07 is run by Alex Pintos Mollahan, a sole trader based in Tavira, Portugal, who is the controller of your personal data. Contact: info@ax07.dev or WhatsApp +353 89 441 9127.",
+     "NIF (tax number): 305417622. Address: Rua das Giestas, Golden Club Cabanas, Bloco Q 210, 8800-591 Tavira, Portugal."
+    ],
+    [
+     "What we collect",
+     "What you send us by WhatsApp, email or the buttons on this site: your name, business, contact details and anything you share about your project.",
+     "If you are a client or have a preview: the details in your client dashboard, such as your sign-in email, messages, booked call times and payment status.",
+     "When you open a tracked preview link we send you, we count that it was opened.",
+     "Business contact details that are publicly available, when we get in touch with a business about its website.",
+     "Visit and speed statistics without cookies, and standard server logs such as IP address and time of request."
+    ],
+    [
+     "Why we use it",
+     "To answer you, build your preview and website and run your account (steps towards, or performance of, a contract). To keep accounting records (legal obligation). To measure and protect the site and to contact businesses (our legitimate interest, which you can object to at any time).",
+     "We never sell or rent your details, and we do not share them with advertisers."
+    ],
+    [
+     "Who processes it for us",
+     "Vercel (hosting and statistics), Google (database, sign-in, and the speed test), Meta (WhatsApp) and our email provider. Some of them process data outside the EU, under the European Commission's standard contractual clauses or the EU-US Data Privacy Framework."
+    ],
+    [
+     "How long we keep it",
+     "Project conversations and dashboard data while we work together, then until you ask us to delete them. Invoices and accounting records for as long as tax law requires."
+    ],
+    [
+     "Websites we build for clients",
+     "When a client's website collects data from its own visitors, the client is the controller and we process it only on their instructions."
+    ],
+    [
+     "Your rights",
+     "You can ask to see, correct, erase, restrict or receive a copy of your data, or object to its use. Email info@ax07.dev and we will reply within 30 days. You can also complain to the Portuguese data protection authority, the CNPD (cnpd.pt), or the one where you live."
+    ]
+   ]
+  },
+  "terms": {
+   "title": "Terms of service",
+   "sections": [
+    [
+     "Who we are",
+     "These terms are between you and Alex Pintos Mollahan, a sole trader based in Tavira, Portugal, trading as ax07. Contact: info@ax07.dev.",
+     "NIF (tax number): 305417622. Address: Rua das Giestas, Golden Club Cabanas, Bloco Q 210, 8800-591 Tavira, Portugal."
+    ],
+    [
+     "Free preview",
+     "We aim to build a working preview of your website within 48 hours, at no cost and with no deposit. If you do not approve it, you owe nothing and we delete it."
+    ],
+    [
+     "One-time plan: €740",
+     "€740 once, including the first year of hosting, sign-in, database and certificates. After the first year it is €47 a month for hosting, security and monitoring, which you can cancel at any time. The code and design are yours once the €740 is paid, and you can host the site yourself."
+    ],
+    [
+     "Monthly plan: €67 a month",
+     "€67 a month with nothing upfront, hosting included, with updates and ongoing improvements. After 12 months of payments the code is yours and the price drops to €47 a month for hosting, security and monitoring, or you can host it yourself. You can cancel at any time. If you cancel before 12 payments, the site comes down and the code is not handed over."
+    ],
+    [
+     "Prices",
+     "No VAT is charged: the price shown is the price you pay. These are launch prices for plans started before February 2027."
+    ],
+    [
+     "Refunds",
+     "If you paid the €740 and change your mind, you can have a full refund at any time before your site goes live. Monthly payments already made are not refunded. Your statutory rights are not affected."
+    ],
+    [
+     "Your domain and content",
+     "Your domain name always belongs to you. You keep the rights to your text, photos and logo, and confirm you are allowed to use what you give us."
+    ],
+    [
+     "Our responsibility",
+     "We take care to keep your site online and secure, but cannot promise it will never be interrupted, or promise any number of visitors or bookings. As far as the law allows, our total liability is limited to what you paid us in the previous 12 months."
+    ],
+    [
+     "Law",
+     "Portuguese law applies. If you are a consumer, you also keep the protections and courts of the country where you live."
+    ]
+   ]
+  },
+  "cookies": {
+   "title": "Cookies and storage",
+   "sections": [
+    [
+     "No tracking cookies",
+     "This website sets no advertising or tracking cookies, so there is no cookie banner. Visit and speed statistics (Vercel) work without cookies."
+    ],
+    [
+     "Stored on your device",
+     "Your light or dark theme choice, and the page to return to after viewing a demo. These stay in your browser, are only used to make the site work as you chose, and you can clear them in your browser settings.",
+     "Signing in to a dashboard stores what is needed to keep you signed in."
+    ],
+    [
+     "Other services",
+     "If you use the speed test, the address you enter is sent to Google PageSpeed Insights. If Google is unavailable, your browser requests that address directly.",
+     "Links to WhatsApp, Instagram and other services, and demo sites shown inside our pages, follow their own cookie policies."
+    ],
+    [
+     "Questions",
+     "Email info@ax07.dev."
+    ]
+   ]
+  }
+ },
+ "es": {
+  "updated": "Última actualización: 7 de diciembre de 2026",
+  "privacy": {
+   "title": "Política de privacidad",
+   "sections": [
+    [
+     "Quiénes somos",
+     "ax07 está gestionado por Alex Pintos Mollahan, profesional autónomo con base en Tavira (Portugal), responsable del tratamiento de tus datos personales. Contacto: info@ax07.dev o WhatsApp +353 89 441 9127.",
+     "NIF: 305417622. Dirección: Rua das Giestas, Golden Club Cabanas, Bloco Q 210, 8800-591 Tavira, Portugal."
+    ],
+    [
+     "Qué recogemos",
+     "Lo que nos envías por WhatsApp, correo o los botones de esta web: tu nombre, negocio, datos de contacto y lo que compartas sobre tu proyecto.",
+     "Si eres cliente o tienes una vista previa: los datos de tu panel de cliente, como el correo de acceso, mensajes, llamadas reservadas y estado de pago.",
+     "Cuando abres un enlace de vista previa con seguimiento que te enviamos, contamos que se ha abierto.",
+     "Datos de contacto profesionales de acceso público, cuando contactamos con un negocio sobre su web.",
+     "Estadísticas de visitas y velocidad sin cookies, y registros habituales del servidor, como la dirección IP y la hora de la petición."
+    ],
+    [
+     "Para qué los usamos",
+     "Para responderte, crear tu vista previa y tu web y gestionar tu cuenta (medidas precontractuales o ejecución de un contrato). Para llevar la contabilidad (obligación legal). Para medir y proteger la web y contactar con negocios (interés legítimo, al que puedes oponerte en cualquier momento).",
+     "Nunca vendemos ni alquilamos tus datos, ni los compartimos con anunciantes."
+    ],
+    [
+     "Quién los trata por nosotros",
+     "Vercel (alojamiento y estadísticas), Google (base de datos, acceso y prueba de velocidad), Meta (WhatsApp) y nuestro proveedor de correo. Algunos tratan datos fuera de la UE, con las cláusulas contractuales tipo de la Comisión Europea o el Marco de Privacidad de Datos UE-EE. UU."
+    ],
+    [
+     "Cuánto tiempo los guardamos",
+     "Las conversaciones del proyecto y los datos del panel mientras trabajamos juntos, y después hasta que pidas borrarlos. Las facturas y la contabilidad, el tiempo que exija la ley fiscal."
+    ],
+    [
+     "Webs que creamos para clientes",
+     "Cuando la web de un cliente recoge datos de sus visitantes, el responsable es el cliente y nosotros solo los tratamos siguiendo sus instrucciones."
+    ],
+    [
+     "Tus derechos",
+     "Puedes pedir ver, corregir, borrar, limitar o recibir una copia de tus datos, u oponerte a su uso. Escribe a info@ax07.dev y responderemos en 30 días. También puedes reclamar ante la autoridad portuguesa de protección de datos, la CNPD (cnpd.pt), o la de tu país."
+    ]
+   ]
+  },
+  "terms": {
+   "title": "Condiciones del servicio",
+   "sections": [
+    [
+     "Quiénes somos",
+     "Estas condiciones son entre tú y Alex Pintos Mollahan, profesional autónomo con base en Tavira (Portugal), que opera como ax07. Contacto: info@ax07.dev.",
+     "NIF: 305417622. Dirección: Rua das Giestas, Golden Club Cabanas, Bloco Q 210, 8800-591 Tavira, Portugal."
+    ],
+    [
+     "Vista previa gratis",
+     "Intentamos crear una vista previa funcional de tu web en 48 horas, sin coste ni depósito. Si no la apruebas, no debes nada y la borramos."
+    ],
+    [
+     "Plan de pago único: 740 €",
+     "740 € una sola vez, con el primer año de alojamiento, acceso, base de datos y certificados. Después del primer año son 47 € al mes por alojamiento, seguridad y supervisión, y puedes cancelar cuando quieras. El código y el diseño son tuyos al pagar los 740 €, y puedes alojar la web tú mismo."
+    ],
+    [
+     "Plan mensual: 67 € al mes",
+     "67 € al mes sin pago inicial, con alojamiento, actualizaciones y mejoras continuas. Tras 12 meses de pagos el código es tuyo y el precio baja a 47 € al mes por alojamiento, seguridad y supervisión, o puedes alojarla tú mismo. Puedes cancelar cuando quieras. Si cancelas antes de 12 pagos, la web se retira y el código no se entrega."
+    ],
+    [
+     "Precios",
+     "No se cobra IVA: el precio que ves es el que pagas. Son precios de lanzamiento para planes iniciados antes de febrero de 2027."
+    ],
+    [
+     "Reembolsos",
+     "Si pagaste los 740 € y cambias de opinión, te devolvemos todo en cualquier momento antes de que la web se publique. Las mensualidades ya pagadas no se devuelven. Tus derechos legales no se ven afectados."
+    ],
+    [
+     "Tu dominio y contenido",
+     "Tu dominio es siempre tuyo. Conservas los derechos sobre tus textos, fotos y logotipo, y confirmas que puedes usar lo que nos entregas."
+    ],
+    [
+     "Nuestra responsabilidad",
+     "Cuidamos que tu web esté en línea y segura, pero no podemos garantizar que nunca se interrumpa, ni un número de visitas o reservas. En la medida que permita la ley, nuestra responsabilidad total se limita a lo que nos pagaste en los 12 meses anteriores."
+    ],
+    [
+     "Ley aplicable",
+     "Se aplica la ley portuguesa. Si eres consumidor, conservas además las protecciones y los tribunales del país donde vives."
+    ]
+   ]
+  },
+  "cookies": {
+   "title": "Cookies y almacenamiento",
+   "sections": [
+    [
+     "Sin cookies de seguimiento",
+     "Esta web no usa cookies publicitarias ni de seguimiento, por eso no hay aviso de cookies. Las estadísticas de visitas y velocidad (Vercel) funcionan sin cookies."
+    ],
+    [
+     "Guardado en tu dispositivo",
+     "Tu elección de tema claro u oscuro y la página a la que volver tras ver una demo. Se quedan en tu navegador, solo sirven para que la web funcione como elegiste y puedes borrarlos en los ajustes del navegador.",
+     "Al acceder a un panel se guarda lo necesario para mantener la sesión."
+    ],
+    [
+     "Otros servicios",
+     "Si usas la prueba de velocidad, la dirección que escribes se envía a Google PageSpeed Insights. Si Google no está disponible, tu navegador pide esa dirección directamente.",
+     "Los enlaces a WhatsApp, Instagram y otros servicios, y las demos mostradas dentro de nuestras páginas, siguen sus propias políticas de cookies."
+    ],
+    [
+     "Preguntas",
+     "Escribe a info@ax07.dev."
+    ]
+   ]
+  }
+ },
+ "pt": {
+  "updated": "Última atualização: 7 de dezembro de 2026",
+  "privacy": {
+   "title": "Política de privacidade",
+   "sections": [
+    [
+     "Quem somos",
+     "A ax07 é gerida por Alex Pintos Mollahan, empresário em nome individual sediado em Tavira (Portugal), responsável pelo tratamento dos seus dados pessoais. Contacto: info@ax07.dev ou WhatsApp +353 89 441 9127.",
+     "NIF: 305417622. Morada: Rua das Giestas, Golden Club Cabanas, Bloco Q 210, 8800-591 Tavira, Portugal."
+    ],
+    [
+     "O que recolhemos",
+     "O que nos envia por WhatsApp, email ou pelos botões deste site: nome, negócio, contactos e o que partilhar sobre o seu projeto.",
+     "Se for cliente ou tiver uma pré-visualização: os dados do seu painel de cliente, como o email de acesso, mensagens, chamadas marcadas e estado do pagamento.",
+     "Quando abre um link de pré-visualização com registo que lhe enviamos, contamos que foi aberto.",
+     "Contactos profissionais publicamente disponíveis, quando contactamos um negócio sobre o seu site.",
+     "Estatísticas de visitas e velocidade sem cookies, e registos normais do servidor, como o endereço IP e a hora do pedido."
+    ],
+    [
+     "Para que os usamos",
+     "Para responder, criar a pré-visualização e o site e gerir a sua conta (diligências pré-contratuais ou execução de contrato). Para a contabilidade (obrigação legal). Para medir e proteger o site e contactar empresas (interesse legítimo, ao qual se pode opor a qualquer momento).",
+     "Nunca vendemos nem alugamos os seus dados, nem os partilhamos com anunciantes."
+    ],
+    [
+     "Quem os trata por nós",
+     "Vercel (alojamento e estatísticas), Google (base de dados, acesso e teste de velocidade), Meta (WhatsApp) e o nosso fornecedor de email. Alguns tratam dados fora da UE, ao abrigo das cláusulas contratuais-tipo da Comissão Europeia ou do Quadro de Privacidade de Dados UE-EUA."
+    ],
+    [
+     "Durante quanto tempo",
+     "As conversas do projeto e os dados do painel enquanto trabalhamos juntos, e depois até pedir que os apaguemos. As faturas e a contabilidade, pelo prazo exigido pela lei fiscal."
+    ],
+    [
+     "Sites que criamos para clientes",
+     "Quando o site de um cliente recolhe dados dos seus visitantes, o responsável é o cliente e nós apenas os tratamos segundo as suas instruções."
+    ],
+    [
+     "Os seus direitos",
+     "Pode pedir para ver, corrigir, apagar, limitar ou receber uma cópia dos seus dados, ou opor-se ao seu uso. Escreva para info@ax07.dev e respondemos em 30 dias. Também pode reclamar junto da CNPD (cnpd.pt) ou da autoridade do seu país."
+    ]
+   ]
+  },
+  "terms": {
+   "title": "Termos do serviço",
+   "sections": [
+    [
+     "Quem somos",
+     "Estes termos são entre si e Alex Pintos Mollahan, empresário em nome individual sediado em Tavira (Portugal), que opera como ax07. Contacto: info@ax07.dev.",
+     "NIF: 305417622. Morada: Rua das Giestas, Golden Club Cabanas, Bloco Q 210, 8800-591 Tavira, Portugal."
+    ],
+    [
+     "Pré-visualização grátis",
+     "Procuramos criar uma pré-visualização funcional do seu site em 48 horas, sem custos nem sinal. Se não a aprovar, não deve nada e apagamo-la."
+    ],
+    [
+     "Plano de pagamento único: 740 €",
+     "740 € uma vez, com o primeiro ano de alojamento, acesso, base de dados e certificados. Depois do primeiro ano são 47 € por mês de alojamento, segurança e monitorização, que pode cancelar quando quiser. O código e o design são seus depois de pagos os 740 €, e pode alojar o site por sua conta."
+    ],
+    [
+     "Plano mensal: 67 € por mês",
+     "67 € por mês sem pagamento inicial, com alojamento, atualizações e melhorias contínuas. Após 12 meses de pagamentos o código é seu e o preço passa a 47 € por mês de alojamento, segurança e monitorização, ou pode alojá-lo por sua conta. Pode cancelar quando quiser. Se cancelar antes dos 12 pagamentos, o site é retirado e o código não é entregue."
+    ],
+    [
+     "Preços",
+     "Não é cobrado IVA: o preço indicado é o que paga. São preços de lançamento para planos iniciados antes de fevereiro de 2027."
+    ],
+    [
+     "Reembolsos",
+     "Se pagou os 740 € e mudar de ideias, devolvemos o valor total em qualquer momento antes de o site ser publicado. As mensalidades já pagas não são devolvidas. Os seus direitos legais não são afetados."
+    ],
+    [
+     "O seu domínio e conteúdos",
+     "O seu domínio é sempre seu. Mantém os direitos sobre os seus textos, fotos e logótipo, e confirma que pode usar o que nos entrega."
+    ],
+    [
+     "A nossa responsabilidade",
+     "Cuidamos para que o site esteja online e seguro, mas não podemos garantir que nunca haja interrupções, nem um número de visitas ou marcações. Na medida permitida por lei, a nossa responsabilidade total limita-se ao que nos pagou nos 12 meses anteriores."
+    ],
+    [
+     "Lei aplicável",
+     "Aplica-se a lei portuguesa. Se for consumidor, mantém ainda as proteções e os tribunais do país onde vive."
+    ]
+   ]
+  },
+  "cookies": {
+   "title": "Cookies e armazenamento",
+   "sections": [
+    [
+     "Sem cookies de rastreio",
+     "Este site não usa cookies de publicidade nem de rastreio, por isso não há aviso de cookies. As estatísticas de visitas e velocidade (Vercel) funcionam sem cookies."
+    ],
+    [
+     "Guardado no seu dispositivo",
+     "A sua escolha de tema claro ou escuro e a página à qual voltar depois de ver uma demonstração. Ficam no seu navegador, servem apenas para o site funcionar como escolheu e pode apagá-los nas definições do navegador.",
+     "Ao entrar num painel é guardado o necessário para manter a sessão iniciada."
+    ],
+    [
+     "Outros serviços",
+     "Se usar o teste de velocidade, o endereço que escrever é enviado ao Google PageSpeed Insights. Se o Google não estiver disponível, o seu navegador pede esse endereço diretamente.",
+     "Os links para o WhatsApp, Instagram e outros serviços, e as demonstrações mostradas nas nossas páginas, seguem as respetivas políticas de cookies."
+    ],
+    [
+     "Dúvidas",
+     "Escreva para info@ax07.dev."
+    ]
+   ]
+  }
+ }
+}

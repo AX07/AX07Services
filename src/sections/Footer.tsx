@@ -1,13 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { openQuiz } from '../lib/quiz';
-import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'motion/react';
-import { EASE_OUT } from '../components/Reveal';
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../lib/content';
 import { goToSection, linkProps } from '../lib/router';
 import { LangThemeEgg } from './LangThemeEgg';
-
-type Policy = 'cookies' | 'privacy' | 'terms';
 
 const EMAIL = 'info@ax07.dev';
 
@@ -33,8 +28,6 @@ const pages = [
 ];
 
 export function Footer() {
-  const [policy, setPolicy] = useState<Policy | null>(null);
-
   return (
     <footer className="relative overflow-hidden border-t border-line px-5 pb-8 pt-16 sm:px-6 sm:pt-20">
       <div className="mx-auto max-w-6xl">
@@ -107,10 +100,10 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-[13px] text-subtle sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} ax07. All rights reserved.</span>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
-            {(['cookies', 'privacy', 'terms'] as const).map((p) => (
-              <button key={p} type="button" onClick={() => setPolicy(p)} className="cursor-pointer transition-colors hover:text-fg">
-                {POLICIES[p].label}
-              </button>
+            {(['Cookies', 'Privacy', 'Terms'] as const).map((label) => (
+              <a key={label} {...linkProps(`/${label.toLowerCase()}`)} className="transition-colors hover:text-fg">
+                {label}
+              </a>
             ))}
             {/* Private: demo links for clients (password-protected, kept out of search) */}
             <a {...linkProps('/admin')} rel="nofollow" className="transition-colors hover:text-fg">
@@ -137,7 +130,6 @@ export function Footer() {
         />
       </div>
 
-      <PolicyDialog policy={policy} onClose={() => setPolicy(null)} />
     </footer>
   );
 }
@@ -162,136 +154,6 @@ function FooterLink({ href, external, children }: { href: string; external?: boo
         {children}
       </a>
     </li>
-  );
-}
-
-/* ---------------------------------------------------------------- Policies */
-
-const POLICIES: Record<Policy, { label: string; title: string; body: ReactNode }> = {
-  cookies: {
-    label: 'Cookies',
-    title: 'Cookies & storage',
-    body: (
-      <>
-        <p>This website sets no cookies and stores nothing on your device. There are no analytics, advertising trackers or fingerprinting scripts.</p>
-        <p>
-          To show the page, a few things are fetched from other services: fonts from <strong>Google Fonts</strong> and, in the work and showcase
-          sections, images we host ourselves. Google receives your IP address to deliver the fonts.
-        </p>
-        <p>
-          If you use the speed test, the website address you enter is sent to <strong>Google PageSpeed Insights</strong>. If Google is unavailable,
-          your browser requests that address directly to estimate its speed.
-        </p>
-        <p>Our host (Vercel) keeps standard server logs, such as IP address and time of request, for security and reliability.</p>
-      </>
-    ),
-  },
-  privacy: {
-    label: 'Privacy',
-    title: 'Privacy policy',
-    body: (
-      <>
-        <p>
-          We only collect what you choose to send us, usually by WhatsApp or email: your name, your business, your contact details and anything
-          you share about the project. We use it to reply to you and to build your preview and website.
-        </p>
-        <p>We never sell, rent or share your details with advertisers or marketing lists.</p>
-        <p>
-          WhatsApp is operated by Meta and email by your provider; their own terms apply to messages sent through them. We keep project
-          conversations while we work together and delete them on request.
-        </p>
-        <p>
-          Under the GDPR you can ask to see, correct or erase your data at any time. Email <strong>{EMAIL}</strong> and we’ll reply within 30 days.
-        </p>
-      </>
-    ),
-  },
-  terms: {
-    label: 'Terms',
-    title: 'Terms of service',
-    body: (
-      <>
-        <p>
-          <strong>Free preview.</strong> We build a working preview of your website within 48 hours at no cost and with no deposit. If you don’t
-          approve it, you owe nothing and we delete it.
-        </p>
-        <p>
-          <strong>One-time build.</strong> €740 once, including the first year of hosting, sign-in, database and certificates. From the second year, hosting, security and monitoring are €47 per month, cancellable at any time. You own the code and design once the build is paid, and you can host it yourself if you prefer.
-        </p>
-        <p>
-          <strong>Partnership.</strong> €67 per month with €0 upfront for the first year, including hosting, updates and ongoing improvements. After 12 months of payments the code is yours, and it is €47 per month for hosting, security and monitoring, or you can host it yourself. You can cancel at any time before then; the site comes down and the build is not handed over.
-        </p>
-        <p>
-          <strong>Launch prices.</strong> The prices above apply until February 2027.
-        </p>
-        <p>
-          <strong>Your domain.</strong> Your domain name always belongs to you, on either plan.
-        </p>
-        <p className="text-subtle">These summaries describe how we work; your written project agreement sets out the full terms.</p>
-      </>
-    ),
-  },
-};
-
-function PolicyDialog({ policy, onClose }: { policy: Policy | null; onClose: () => void }) {
-  useEffect(() => {
-    if (!policy) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [policy, onClose]);
-
-  // Portal to <body> so the dialog sits above the fixed nav, outside the page's stacking layers
-  return createPortal(
-    <AnimatePresence>
-      {policy && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center p-3 sm:items-center sm:p-6">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-black/30 backdrop-blur-sm"
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="policy-title"
-            data-lenis-prevent
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: EASE_OUT }}
-            className="card relative max-h-[85svh] w-full max-w-lg overflow-y-auto !bg-surface/95 p-7 sm:p-9"
-          >
-            <div className="flex items-start justify-between gap-6">
-              <div>
-                <span className="eyebrow">Last updated November 2026</span>
-                <h3 id="policy-title" className="display mt-2 text-title-lg">
-                  {POLICIES[policy].title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close"
-                autoFocus
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-raised text-muted transition-colors hover:text-fg"
-              >
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-                  <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
-            <div className="mt-6 space-y-4 text-body-sm text-muted [&_strong]:font-semibold [&_strong]:text-fg">
-              {POLICIES[policy].body}
-            </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>,
-    document.body,
   );
 }
 

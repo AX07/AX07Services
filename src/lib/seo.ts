@@ -34,6 +34,9 @@ export const PAGES: Record<string, PageMeta> = {
     description:
       'ax07 is an independent web studio in Ireland and the Algarve. One small team designs and engineers fast, custom websites with a booking inbox and a user dashboard for every client.',
   },
+  '/privacy': { title: 'Privacy policy | ax07.dev', description: 'What data ax07 collects, why, and your rights.' },
+  '/terms': { title: 'Terms of service | ax07.dev', description: 'Prices, plans, refunds and ownership for ax07 websites.' },
+  '/cookies': { title: 'Cookies and storage | ax07.dev', description: 'No tracking cookies: what this site stores on your device.' },
 };
 
 /** Point the head's title, description, canonical and social tags at the current page. */

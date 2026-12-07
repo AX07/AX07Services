@@ -15,6 +15,7 @@ const WorkPage = lazy(() => import('./pages/WorkPage').then((m) => ({ default: m
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 const DemoPage = lazy(() => import('./pages/DemoPage').then((m) => ({ default: m.DemoPage })));
 
 
@@ -29,7 +30,8 @@ export default function App() {
   }, []);
   const demoSlug = path.startsWith('/demo/') ? decodeURIComponent(path.slice(6).split('/')[0]) : null;
   const isPrivate = path === '/admin' || !!demoSlug;
-  const notFound = !demoSlug && !['/', '/work', '/about', '/admin'].includes(path);
+  const legal = (['privacy', 'terms', 'cookies'] as const).find((s) => path === `/${s}`);
+  const notFound = !demoSlug && !legal && !['/', '/work', '/about', '/admin'].includes(path);
 
   useEffect(() => {
     applyPageMeta(path);
@@ -75,6 +77,10 @@ export default function App() {
         {notFound ? (
           <Suspense fallback={<div className="min-h-[100svh]" />}>
             <NotFoundPage />
+          </Suspense>
+        ) : legal ? (
+          <Suspense fallback={<div className="min-h-[100svh]" />}>
+            <LegalPage slug={legal} />
           </Suspense>
         ) : path === '/work' || path === '/about' ? (
           <Suspense fallback={<div className="min-h-[100svh]" />}>

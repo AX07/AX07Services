@@ -486,4 +486,67 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/website-cost" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/website-cost" />
   </url>
+  <url>
+    <loc>https://www.ax07.dev/privacy</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/privacy" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/privacy</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/privacy" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/privacy</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/privacy" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/terms</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/terms" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/terms" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/terms</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/terms" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/terms" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/terms</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/terms" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/terms" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/cookies</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/cookies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/cookies" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/cookies" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/cookies</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/cookies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/cookies" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/cookies" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/cookies</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/cookies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/cookies" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/cookies" />
+  </url>
 </urlset>
