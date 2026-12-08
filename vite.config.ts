@@ -39,7 +39,7 @@ function pageText(path: string, lang: Lang) {
           faqs.map((f) => h(2, t(f.q)) + p(t(f.a)) + (f.parts ?? []).map((x) => p(`${t(x.lead)} ${t(x.text)}`)).join('')).join('') +
           `<ul>${NICHES.map(([slug, name]) => `<li><a href="/${slug}">${t(name)}</a></li>`).join('')}</ul>`
         : '');
-  const links = ['/', '/work', '/about'].map((to) => `<a href="${localePath(to, lang)}">${escape(metaFor(to, lang).title)}</a>`).join(' · ');
+  const links = ['/', '/work', '/about', '/privacy', '/terms'].map((to) => `<a href="${localePath(to, lang)}">${escape(metaFor(to, lang).title)}</a>`).join(' · ');
   const contact = p(`WhatsApp: <a href="https://wa.me/${WHATSAPP_NUMBER}">+353 89 441 9127</a>. Email: <a href="mailto:info@ax07.dev">info@ax07.dev</a>`);
   return `<main id="prerender">${body}${contact}<nav>${links}</nav></main>
     <style>#prerender{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>

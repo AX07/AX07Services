@@ -133,7 +133,7 @@ export async function check(input) {
   add('Access', 'Images described (alt text)', imgs.length ? noAlt / imgs.length <= 0.1 : seen(false) === null ? null : true, 5, `${noAlt} of ${imgs.length} without`, 'Screen-reader users and image search get nothing.');
   add('Access', 'Page language declared', !!tags(html, 'html')[0]?.lang, 2, tags(html, 'html')[0]?.lang || 'missing', 'Translation and screen readers may guess wrong.');
   add('Leads', 'Tap to call or WhatsApp', seen(phones.length || whatsapp), 9, [phones.length && 'phone', whatsapp && 'WhatsApp'].filter(Boolean).join(', ') || 'neither', 'Phone visitors cannot contact the business in one tap.');
-  add('Leads', 'Way to enquire or book online', seen(forms || extras.includes('Online booking') || hrefs.some(h => /book|appointment|contact|reserv|apply|quote/i.test(h))), 8, forms ? `${forms} form(s)` : '', 'Enquiries are lost outside opening hours.');
+  add('Leads', 'Way to enquire or book online', seen(forms || whatsapp || extras.includes('Online booking') || hrefs.some(h => /book|appointment|contact|reserv|apply|quote/i.test(h))), 8, forms ? `${forms} form(s)` : '', 'Enquiries are lost outside opening hours.');
   add('Trust', 'Privacy page linked', seen(hrefs.some(h => /priva|gdpr|datenschutz/i.test(h))), 4, '', 'A legal risk wherever visitor data is collected (GDPR).');
   add('Trust', 'Looks maintained', year ? year >= new Date().getFullYear() - 1 : null, 4, year ? `© ${year}` : 'no date shown', 'An old copyright year makes the business look inactive.');
 
