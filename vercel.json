@@ -19,6 +19,8 @@
     { "source": "/(es|pt)/(vet|vet-website-cost|website-cost|hair-salon|photographer|car-rental|personal-trainer|holiday-rental|architects|builders|physiotherapy|wedding-planner|yacht-rental|dentist|real-estate)", "destination": "/$2" },
     { "source": "/demo/:path*", "destination": "/" },
     { "source": "/admin", "destination": "/" },
+    { "source": "/report", "destination": "/" },
+    { "source": "/(es|pt)/report", "destination": "/" },
     { "source": "/ie", "destination": "/" },
     { "source": "/ie/(work|about)", "destination": "/$1" },
     { "source": "/(ie|es|pt)/(demo/.*|admin)", "destination": "/" }

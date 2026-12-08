@@ -96,7 +96,7 @@
     ],
     [
      "Other services",
-     "If you use the speed test, the address you enter is sent to Google PageSpeed Insights. If Google is unavailable, your browser requests that address directly.",
+     "If you use the speed test, the address you enter is sent to Google PageSpeed Insights, and to our own server, which reads that public page to list problems with it. If Google is unavailable, your browser requests that address directly.",
      "Links to WhatsApp, Instagram and other services, and demo sites shown inside our pages, follow their own cookie policies."
     ],
     [
@@ -203,7 +203,7 @@
     ],
     [
      "Otros servicios",
-     "Si usas la prueba de velocidad, la dirección que escribes se envía a Google PageSpeed Insights. Si Google no está disponible, tu navegador pide esa dirección directamente.",
+     "Si usas la prueba de velocidad, la dirección que escribes se envía a Google PageSpeed Insights y a nuestro propio servidor, que lee esa página pública para señalar sus problemas. Si Google no está disponible, tu navegador pide esa dirección directamente.",
      "Los enlaces a WhatsApp, Instagram y otros servicios, y las demos mostradas dentro de nuestras páginas, siguen sus propias políticas de cookies."
     ],
     [
@@ -310,7 +310,7 @@
     ],
     [
      "Outros serviços",
-     "Se usar o teste de velocidade, o endereço que escrever é enviado ao Google PageSpeed Insights. Se o Google não estiver disponível, o seu navegador pede esse endereço diretamente.",
+     "Se usar o teste de velocidade, o endereço que escrever é enviado ao Google PageSpeed Insights e ao nosso próprio servidor, que lê essa página pública para indicar os seus problemas. Se o Google não estiver disponível, o seu navegador pede esse endereço diretamente.",
      "Os links para o WhatsApp, Instagram e outros serviços, e as demonstrações mostradas nas nossas páginas, seguem as respetivas políticas de cookies."
     ],
     [

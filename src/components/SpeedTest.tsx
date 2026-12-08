@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT } from './Reveal';
 import { Gauge } from './Gauge';
 import { QuotaError, quickEstimate, runSpeedTest, scoreTone, type SpeedResult } from '../lib/pagespeed';
-import { whatsappLink } from '../lib/content';
+import { linkProps } from '../lib/router';
 import { railPulse } from '../lib/rail';
 
 const OUR_SCORE = 98;
@@ -42,6 +42,8 @@ export function SpeedTest({ demo = 'off' }: { demo?: 'off' | 'type' | 'run' | 'r
   const [state, setState] = useState<State>({ kind: 'idle' });
   const abortRef = useRef<AbortController | null>(null);
   const [touched, setTouched] = useState(false);
+  // What else is wrong with their site, from our own checker (api/check.js). Optional: the speed test stands alone.
+  const [issues, setIssues] = useState<string[]>([]);
 
   useEffect(() => {
     if (touched) return;
@@ -101,6 +103,15 @@ export function SpeedTest({ demo = 'off' }: { demo?: 'off' | 'type' | 'run' | 'r
     const controller = new AbortController();
     abortRef.current = controller;
     setState({ kind: 'running', step: 0 });
+    setIssues([]);
+    fetch(`/api/check?url=${encodeURIComponent(url.trim())}`, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((r: { checks: { ok: boolean | null; area: string; weight: number; pain: string }[] } | null) => {
+        if (!r || controller.signal.aborted) return;
+        const failed = r.checks.filter((c) => c.ok === false && c.area !== 'Speed').sort((a, b) => b.weight - a.weight);
+        setIssues(failed.slice(0, 3).map((c) => c.pain));
+      })
+      .catch(() => {});
     try {
       let result: SpeedResult;
       try {
@@ -281,15 +292,20 @@ export function SpeedTest({ demo = 'off' }: { demo?: 'off' | 'type' | 'run' | 'r
                   </div>
                 ))}
               </dl>
-              <a
-                href={whatsappLink(
-                  t('Hi Alex, I just tested {host} on your site and scored {n}/100. I’d like my free 48h preview built to your 98/100 standard.', { host, n: result.score }),
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary mt-5 w-full"
-              >
-                {result.score >= 90 ? 'Fast already. Let’s make it unforgettable' : t('Fix my {n}/100, free preview', { n: result.score })}
+              {issues.length > 0 && (
+                <div className="mt-5">
+                  <p className="text-[13px] font-semibold">Also costing this site visitors</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {issues.map((pain) => (
+                      <li key={pain} className="rounded-sm bg-raised px-3 py-2 text-[13px] leading-snug text-muted">
+                        {t(pain)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <a {...linkProps(`/report?url=${encodeURIComponent(new URL(result.url).host)}`)} className="btn btn-primary mt-5 w-full">
+                Get my full report
               </a>
             </motion.div>
           )}

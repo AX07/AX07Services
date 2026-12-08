@@ -16,6 +16,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default:
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
+const ReportPage = lazy(() => import('./pages/ReportPage').then((m) => ({ default: m.ReportPage })));
 const DemoPage = lazy(() => import('./pages/DemoPage').then((m) => ({ default: m.DemoPage })));
 
 
@@ -31,7 +32,7 @@ export default function App() {
   const demoSlug = path.startsWith('/demo/') ? decodeURIComponent(path.slice(6).split('/')[0]) : null;
   const isPrivate = path === '/admin' || !!demoSlug;
   const legal = (['privacy', 'terms', 'cookies'] as const).find((s) => path === `/${s}`);
-  const notFound = !demoSlug && !legal && !['/', '/work', '/about', '/admin'].includes(path);
+  const notFound = !demoSlug && !legal && !['/', '/work', '/about', '/admin', '/report'].includes(path);
 
   useEffect(() => {
     applyPageMeta(path);
@@ -39,10 +40,11 @@ export default function App() {
     if (work) document.title = `${work.title}, built by ax07 | ax07.dev`;
     else if (demoSlug) document.title = demoPreviews.find((d) => d.slug === demoSlug)?.title ?? `Preview — ${demoSlug} | ax07.dev`;
     else if (path === '/admin') document.title = 'Admin | ax07.dev';
+    else if (path === '/report') document.title = 'Website report | ax07.dev';
     else if (notFound) document.title = 'Page not found | ax07.dev';
     // Admin and client previews stay out of search results
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    if (isPrivate || notFound) {
+    if (isPrivate || notFound || path === '/report') {
       if (!robots) {
         robots = document.createElement('meta');
         robots.name = 'robots';
@@ -81,6 +83,10 @@ export default function App() {
         ) : legal ? (
           <Suspense fallback={<div className="min-h-[100svh]" />}>
             <LegalPage slug={legal} />
+          </Suspense>
+        ) : path === '/report' ? (
+          <Suspense fallback={<div className="min-h-[100svh]" />}>
+            <ReportPage />
           </Suspense>
         ) : path === '/work' || path === '/about' ? (
           <Suspense fallback={<div className="min-h-[100svh]" />}>

@@ -1,13 +1,50 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { HTML_LANG, metaFor, PAGES, pageUrl, SITE_URL } from './src/lib/seo';
-import { LANGS } from './src/i18n';
+import { LANGS, localePath, translate, type Lang } from './src/i18n';
+import { faqs, plans, processSteps, projects, WHATSAPP_NUMBER } from './src/lib/content';
+import legal from './src/data/legal.json';
 import demoPreviews from './src/data/demo-previews.json';
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+const NICHES = [['vet', 'Vet clinics'], ['dentist', 'Dental clinics'], ['physiotherapy', 'Physiotherapy clinics'], ['hair-salon', 'Hair and nail salons'], ['personal-trainer', 'Personal trainers'], ['photographer', 'Photographers'], ['wedding-planner', 'Wedding planners'], ['holiday-rental', 'Holiday rentals and guesthouses'], ['real-estate', 'Estate agents'], ['architects', 'Architecture studios'], ['builders', 'Builders'], ['car-rental', 'Car rental'], ['yacht-rental', 'Yacht rental'], ['website-cost', 'Price guide for 2026']];
+
+/**
+ * The page's words as plain HTML inside #root, for AI assistants and crawlers that do not run
+ * JavaScript. Built from the same data the app renders; React replaces it when it mounts.
+ * Hidden until then so visitors see no unstyled flash; shown if JavaScript is off.
+ */
+function pageText(path: string, lang: Lang) {
+  const t = (s: string) => escape(translate(lang, s));
+  const h = (level: number, s: string) => `<h${level}>${s}</h${level}>`;
+  const p = (s: string) => `<p>${s}</p>`;
+  const meta = metaFor(path, lang);
+  const page = path.slice(1) as 'privacy' | 'terms' | 'cookies';
+  const doc = legal[lang][page];
+  const work = () => projects.map((x) => h(3, t(x.title)) + p(`${t(x.kind)}, ${t(x.place)}. ${t(x.description)}`)).join('');
+  const body = doc
+    ? h(1, escape(doc.title)) + doc.sections.map(([head, ...ps]) => h(2, escape(head)) + ps.map((s) => p(escape(s))).join('')).join('')
+    : h(1, path === '/' ? `${t('Websites that turn visitors')} ${t('into booked clients.')}` : escape(meta.title)) +
+      p(escape(meta.description)) +
+      (path === '/work' ? work() : '') +
+      (path === '/'
+        ? processSteps.map((s) => h(2, t(s.title)) + p(t(s.body))).join('') +
+          plans.map((x) => h(2, `${t(x.name)}: ${x.price} ${t(x.cadence)}`) + p(t(x.extra)) + `<ul>${x.features.map((f) => `<li>${t(f)}</li>`).join('')}</ul>`).join('') +
+          work() +
+          faqs.map((f) => h(2, t(f.q)) + p(t(f.a)) + (f.parts ?? []).map((x) => p(`${t(x.lead)} ${t(x.text)}`)).join('')).join('') +
+          `<ul>${NICHES.map(([slug, name]) => `<li><a href="/${slug}">${t(name)}</a></li>`).join('')}</ul>`
+        : '');
+  const links = ['/', '/work', '/about'].map((to) => `<a href="${localePath(to, lang)}">${escape(metaFor(to, lang).title)}</a>`).join(' · ');
+  const contact = p(`WhatsApp: <a href="https://wa.me/${WHATSAPP_NUMBER}">+353 89 441 9127</a>. Email: <a href="mailto:info@ax07.dev">info@ax07.dev</a>`);
+  return `<main id="prerender">${body}${contact}<nav>${links}</nav></main>
+    <style>#prerender{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+    <noscript><style>#prerender{position:relative;z-index:2;width:auto;height:auto;overflow:visible;clip-path:none;max-width:720px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,sans-serif}</style></noscript>`;
+}
 
 /**
  * Writes dist/<page>/index.html for every public page with its own title, description and
@@ -42,7 +79,9 @@ function pageHtml(): Plugin {
           .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${escape(meta.title)}$2`)
           .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${escape(meta.description)}$2`)
           .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${url}$2`)
-          .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`);
+          .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`)
+          .replace(/<noscript>[\s\S]*?<\/noscript>/, '')
+          .replace('<div id="root"></div>', () => `<div id="root">${pageText(path, lang)}</div>`);
         const file = resolve(outDir, `.${new URL(url).pathname.replace(/\/$/, '')}/index.html`);
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, html);
@@ -81,9 +120,17 @@ function pageHtml(): Plugin {
   };
 }
 
+/** Vercel runs api/ in production; this runs the site check in `npm run dev` and `preview` too. */
+function siteCheckDev(): Plugin {
+  const use = async (server: { middlewares: { use: (path: string, fn: unknown) => void } }) => {
+    server.middlewares.use('/api/check', (await import(pathToFileURL(resolve(__dirname, 'api/check.js')).href)).default);
+  };
+  return { name: 'ax07-site-check-dev', configureServer: use, configurePreviewServer: use };
+}
+
 export default defineConfig({
   // Our JSX runtime translates text as it renders (src/i18n)
-  plugins: [react({ jsxImportSource: '@i18n' }), tailwindcss(), pageHtml()],
+  plugins: [react({ jsxImportSource: '@i18n' }), tailwindcss(), pageHtml(), siteCheckDev()],
   resolve: { alias: { '@i18n': resolve(__dirname, 'src/i18n') } },
   build: {
     target: 'es2022',
