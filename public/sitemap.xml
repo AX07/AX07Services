@@ -549,4 +549,112 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/cookies" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/cookies" />
   </url>
+  <url>
+    <loc>https://www.ax07.dev/templates</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/templates" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/templates" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/templates" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/templates</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/templates" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/templates" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/templates" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/templates</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/templates" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/templates" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/templates" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/showcase</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/showcase" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/showcase" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/showcase" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/showcase</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/showcase" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/showcase" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/showcase" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/showcase</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/showcase" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/showcase" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/showcase" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/jeweller</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/jeweller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/jeweller" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/jeweller" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/jeweller</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/jeweller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/jeweller" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/jeweller" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/jeweller</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/jeweller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/jeweller" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/jeweller" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/renovation</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/renovation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/renovation" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/renovation" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/es/renovation</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/renovation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/renovation" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/renovation" />
+  </url>
+  <url>
+    <loc>https://www.ax07.dev/pt/renovation</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.ax07.dev/renovation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ax07.dev/es/renovation" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.ax07.dev/pt/renovation" />
+  </url>
 </urlset>

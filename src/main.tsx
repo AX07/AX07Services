@@ -23,3 +23,16 @@ createRoot(document.getElementById('root')!).render(
     <SpeedInsights beforeSend={(event) => (isPrivate(event.url) ? null : event)} />
   </StrictMode>,
 );
+
+// the main button's highlight follows the pointer
+addEventListener(
+  'pointermove',
+  (e) => {
+    const b = (e.target as Element).closest?.<HTMLElement>('.btn-primary, .btn-light');
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--x', `${e.clientX - r.left}px`);
+    b.style.setProperty('--y', `${e.clientY - r.top}px`);
+  },
+  { passive: true },
+);

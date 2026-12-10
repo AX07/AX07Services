@@ -9,7 +9,7 @@ export function Faq() {
           <Eyebrow index="07" className="mb-5">
             Questions
           </Eyebrow>
-          <Headline text="Good questions, straight answers." className="display text-display-2" />
+          <Headline text="What owners ask before they start." className="display text-display-2" />
         </div>
 
         <RevealGroup stagger={0.05} as="div" className="border-t border-line">

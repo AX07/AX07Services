@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Animated elements (copy of studio/library/elements). A layer below utilities, so Tailwind classes still win. */
+@import "./ax-elements.css" layer(components);
 
 /* Dark theme: <html data-theme="dark">. Use dark: only for the rare thing tokens can't express. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -127,8 +129,11 @@
 }
 
 /* ── Dark theme: same roles, night values. Contrast kept ≥ 4.5:1 for text on ink. ── */
-:root[data-theme="dark"] {
+/* the recommended plan card is dark in both themes */
+:root[data-theme="dark"],
+#pricing .ax-card {
   color-scheme: dark;
+  --btn-fill: color-mix(in srgb, #34d399 76%, transparent);
   --color-ink: #0a0a0c;
   --color-surface: #141417;
   --color-raised: #1d1d21;
@@ -327,14 +332,32 @@ summary {
     transform: scale(1.06);
     transition-duration: var(--duration-fast);
   }
-  /* Tinted matte glass: the ink colour, slightly see-through and frosted */
-  .btn-primary {
-    background-color: color-mix(in srgb, var(--color-fg) 94%, transparent);
-    color: var(--color-on-fg);
-    box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.35);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    backdrop-filter: blur(24px) saturate(160%);
+  /* The main button everywhere: rim-lit accent, the highlight follows the pointer (main.tsx) */
+  .btn-primary,
+  .btn-light {
+    --x: 50%;
+    --y: 0%;
+    color: var(--color-on-accent);
+    /* see-through, with a deeper green underneath so white text stays readable */
+    background: radial-gradient(90px circle at var(--x) var(--y), rgb(255 255 255 / 0.35), transparent 70%), var(--btn-fill, color-mix(in srgb, #065f46 80%, transparent));
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    box-shadow:
+      inset 0 0 16px -2px var(--color-accent-bright),
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 12px 28px -14px var(--color-accent-bright);
+    transition:
+      transform 0.3s var(--ease-out),
+      box-shadow 0.4s;
   }
+  .btn-primary:hover,
+  .btn-light:hover {
+    box-shadow:
+      inset 0 0 26px 0 var(--color-accent-bright),
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      0 18px 36px -14px var(--color-accent-bright);
+  }
+
   .btn-quiet {
     color: var(--color-fg);
     background: var(--glass-bg);
@@ -345,10 +368,6 @@ summary {
   }
   /* On dark panels: a white button and an outlined one */
   /* Fixed ink, not a theme colour: in dark mode the theme's foreground is white too */
-  .btn-light {
-    background: #fff;
-    color: #1d1d1f;
-  }
   .btn-ghost-light {
     color: #fff;
     background: rgb(255 255 255 / 0.05);
@@ -477,6 +496,12 @@ summary {
 }
 
 /* Hero scroll cue: a short line travels down its track */
+@keyframes roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes cue {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }

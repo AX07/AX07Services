@@ -1,0 +1,38 @@
+/* Marea Homes: their logo's three waves (land green, shallows, sea blue) and Poppins. 60 sand/white, 30 deep sea, 10 green and blue. */
+:root {
+  --sand: #f6f3ec; --white: #fff; --deep: #0d2c46; --deep-2: #184c72; --sea: #1c9ad6; --sea-ink: #0b6f9f; --shallow: #a9d8ec; --land: #6cbf3a; --land-ink: #2f6a12;
+  --ink: #12222f; --mute: #52636f; --line: #12222f1f; --r: 18px; --pad: clamp(1.1rem, 5vw, 5rem); --ease: cubic-bezier(.16, 1, .3, 1);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cg fill='none' stroke-width='3.5'%3E%3Cpath stroke='%236cbf3a' d='M0 8q15-9 30 0t30 0 30 0 30 0'/%3E%3Cpath stroke='%23a9d8ec' d='M0 20q15-9 30 0t30 0 30 0 30 0'/%3E%3Cpath stroke='%231c9ad6' d='M0 32q15-9 30 0t30 0 30 0 30 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; font: 400 1rem/1.65 Poppins, system-ui, sans-serif; color: var(--ink); background: var(--sand); }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -.025em; font-weight: 300; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }
+.skip { position: fixed; top: -4rem; left: 1rem; z-index: 99; background: var(--white); padding: .6rem 1rem; } .skip:focus { top: 1rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .6rem 1.5rem; border: 1px solid transparent; border-radius: 99px; background: var(--sea-ink); color: var(--white); font-weight: 500; font-size: .95rem; text-decoration: none; transition: background-color .25s, translate .25s var(--ease), scale .15s; }
+.btn:hover { background: var(--deep-2); translate: 0 -2px; } .btn:active { scale: .98; }
+.btn--sm { min-height: 40px; padding: .3rem 1.1rem; font-size: .85rem; }
+.btn--line { background: transparent; border-color: currentColor; color: var(--deep); } .btn--line:hover { background: #0d2c4612; }
+.btn--glass { background: #ffffff1f; border-color: #ffffff66; color: var(--white); backdrop-filter: blur(10px); } .btn--glass:hover { background: #ffffff38; }
+.btn--land { background: var(--land-ink); } .btn--land:hover { background: #24530d; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.lang { display: inline-flex; padding: 3px; border-radius: 99px; background: #0d2c4612; }
+.lang button { border: 0; background: none; border-radius: 99px; min-width: 40px; min-height: 34px; font-size: .78rem; font-weight: 600; }
+.lang button[aria-pressed="true"] { background: var(--deep); color: var(--white); }
+.media { position: relative; display: block; overflow: hidden; background: var(--deep-2); }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media video { opacity: 0; transition: opacity .5s; } .media video.on { opacity: 1; }
+.card { background: var(--white); border-radius: var(--r); padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 0 30px 60px -35px #0d2c4666; }
+label > span:first-child { display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); margin-bottom: .3rem; }
+input:not([type=radio]), select, textarea { width: 100%; min-height: 48px; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 1rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; } .two > * { min-width: 0; }
+.toast { position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom)); translate: -50% 12px; z-index: 90; max-width: min(92vw, 30rem); padding: .75rem 1.2rem; border-radius: 14px; background: var(--deep); color: var(--white); font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .3s, translate .3s var(--ease); }
+.toast.show { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

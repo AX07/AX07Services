@@ -3,6 +3,7 @@ import { WaveBackdrop } from '../components/WaveBackdrop';
 import { lazy, startTransition, Suspense, useEffect, useState } from 'react';
 import { Hero } from '../sections/Hero';
 import { BookingDemo } from '../sections/BookingDemo';
+import { Niches } from '../sections/Niches';
 import { FitsTogether } from '../sections/FitsTogether';
 import { initSmoothScroll, scrollToId } from '../lib/smooth-scroll';
 
@@ -78,7 +79,7 @@ export function HomePage() {
     <>
       {/* Hero backdrop: the silver waves from pricing, pinned for the length of the hero. Below the
           particle layer, so the logo assembles over the glass rather than behind it */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[300vh]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[250vh]">
         <div className="sticky top-0 isolate h-[100svh]">
           <WaveBackdrop eager className="inset-y-0" />
         </div>
@@ -96,6 +97,7 @@ export function HomePage() {
       <main className="relative z-10">
         <Hero />
         {/* The offer first: the patient system, then a booking played out on a phone */}
+        <Niches />
         <FitsTogether />
         <BookingDemo />
         {showRest && (

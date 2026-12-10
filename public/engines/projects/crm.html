@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRM</title><link rel="stylesheet" href="engine.css"></head>
+<body class="crm"><div id="app"></div><script type="module">
+import { crm } from './engine.js';
+const t = new URLSearchParams(location.search).get('t') || 'architect';
+const cfg = (await import('./configs/' + t + '.js').catch(() => import('./configs/architect.js'))).default;
+crm(cfg, document.getElementById('app'));
+</script></body></html>

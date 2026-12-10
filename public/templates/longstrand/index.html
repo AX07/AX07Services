@@ -143,6 +143,38 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.65}
 #night h2{font-size:clamp(2.6rem,4.6vw,4.6rem)}
 #night .number{font:700 clamp(2.2rem,3.8vw,3.8rem)/1 var(--font-display);color:var(--color-accent);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 
+/* 5b. your pet's page: the owner's private passport, drawn as you scroll. A mock: the engines have no vet config yet (see library/engines) */
+#pet{--len:380svh;z-index:4}
+#pet .stage{background:var(--color-sea-deep);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:center;padding:var(--space-4xl) var(--gutter) var(--space-2xl)}
+#pet h2{max-width:11ch;margin-bottom:var(--space-md)}
+.pnotes{list-style:none;display:grid;margin-top:var(--space-xl)}
+.pnotes li{border-top:1px solid var(--color-rule);padding-top:var(--space-md)}
+.pnotes h3{font-size:var(--text-title);color:var(--color-accent);margin-bottom:var(--space-2xs)}
+.plinks{margin-top:var(--space-lg)}
+.motion .pnotes li{grid-area:1/1;align-self:start;opacity:var(--o,0);translate:0 calc((1 - var(--o,0)) * 30px)}
+.pass{justify-self:center;width:min(30rem,100%);background:var(--color-paper);color:var(--color-ink);border-radius:28px;padding:var(--space-lg);display:grid;gap:var(--space-sm);font-size:var(--text-small)}
+.pid{display:flex;gap:var(--space-md);align-items:center}
+.pid i{flex:none;width:72px;height:72px;border-radius:50%;background:url(/templates/longstrand/assets/petdog.webp) 72% 40%/cover}
+.pid b{display:block;font:700 1.9rem/1 var(--font-display)}.pid span{opacity:.7}
+.pvac{background:var(--color-accent);color:var(--color-accent-ink);border-radius:18px;padding:var(--space-md)}
+.pvac small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.pvac strong{display:block;font:700 2.2rem/1.05 var(--font-display)}
+.pwt{display:grid;grid-template-columns:1fr auto;gap:0 var(--space-md);align-items:center}
+.pwt svg{grid-column:1/-1;width:100%;height:64px}
+.pwt polyline{fill:none;stroke:var(--color-moss);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--w,1))}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);padding:var(--space-sm) 0;border-top:1px solid var(--color-rule-ink)}
+.prow b{display:block;font-weight:600}
+.ptag{flex:none;padding:6px 14px;border-radius:99px;border:1px solid var(--color-ink);font-weight:600;white-space:nowrap}
+.ptag.act{background:var(--color-ink);color:var(--color-foam)}
+.ptag .t2,.ok .ptag .t1{display:none}.ok .ptag .t2{display:inline}
+.ok .ptag{background:var(--color-moss);border-color:var(--color-moss);color:var(--color-foam)}
+.motion .ptag{transition:background .3s,color .3s}
+@media (max-width:860px){
+  #pet .stage{grid-template-columns:minmax(0,1fr);gap:var(--space-md);padding:84px var(--gutter) var(--space-md);align-content:start}
+  #pet h2{font-size:2.3rem;margin-bottom:0}
+  .pcopy>.lede,.pnotes p,.plinks{display:none}.pnotes{margin-top:var(--space-sm)}.pnotes h3{margin:0;font-size:1.15rem}
+  .pass{padding:var(--space-md);gap:var(--space-2xs)}.pid i{width:52px;height:52px}.pid b{font-size:1.5rem}.pvac strong{font-size:1.7rem}.pwt svg{height:44px}
+}
 /* 6. fees, hours and booking drift over the walk home */
 .visit{position:relative;z-index:5}
 .backdrop{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -316,6 +348,28 @@ html:not(.motion) #room img{mask-image:none}
   </div>
 </section>
 
+<section class="track" id="pet" aria-label="Your pet's page">
+  <div class="stage">
+    <div class="pcopy">
+      <h2>Biscuit’s whole file, in one link.</h2>
+      <p class="lede">After the first visit every pet gets a private page. No app, no password.</p>
+      <ol class="pnotes">
+        <li><h3>Every jab written down</h3><p>Vaccines, weight and the next date, in the one place you will actually look.</p></li>
+        <li><h3>Medicines you will not forget</h3><p>The monthly tablet is on the page, and ticked off when it is given.</p></li>
+        <li><h3>Repeat prescriptions without a phone call</h3><p>Ask from the page. The vet checks the file and replies the same day.</p></li>
+      </ol>
+      <p class="plinks" id="plinks" hidden><a id="pdemo" href="#">Open a live page &rarr;</a></p>
+    </div>
+    <div class="pass" aria-hidden="true">
+      <div class="pid"><i></i><div><b>Biscuit</b><span>Golden retriever &middot; 3 years &middot; demo pet</span></div></div>
+      <div class="pvac"><small>Next vaccine</small><strong>Booster due 12 January</strong></div>
+      <div class="pwt"><div><b>Weight</b></div><span>14.2 kg</span><svg viewBox="0 0 300 64" preserveAspectRatio="none"><polyline pathLength="1" points="0,52 40,46 80,48 120,36 160,38 200,26 240,22 300,12"/></svg></div>
+      <div class="prow m1"><div><b>Heartworm tablet</b><span>Monthly</span></div><span class="ptag"><span class="t1">Due 1 Dec</span><span class="t2">Given &#10003;</span></span></div>
+      <div class="prow m2"><div><b>Repeat prescription</b><span>Joint supplement</span></div><span class="ptag act"><span class="t1">Request</span><span class="t2">Requested</span></span></div>
+    </div>
+  </div>
+</section>
+
 <div class="visit">
   <div class="backdrop"><img class="cover" src="/templates/longstrand/assets/walk.webp" alt="An owner and the retriever walking along the headland toward the sea at golden hour" loading="lazy"></div>
   <section class="book" id="book">
@@ -373,6 +427,11 @@ html:not(.motion) #room img{mask-image:none}
     const body = `Hello, my name is ${f.get('name')}. I would like to bring ${f.get('petname')} (${f.get('pet').toLowerCase()}) on ${f.get('date')}. Reason: ${f.get('why').toLowerCase()}.`;
     location.href = `mailto:${window.SITE?.email || 'hello@example.com'}?subject=${encodeURIComponent('Appointment request')}&body=${encodeURIComponent(body)}`;
   });
+  // the passport in #pet is a pure function of scroll progress, so scrubbing back undoes it
+  const pass = $('#pet .pass');
+  const setPet = (p) => { pass.style.setProperty('--w', seg(p, .08, .4)); $('.m1', pass).classList.toggle('ok', p > .5); $('.m2', pass).classList.toggle('ok', p > .75); };
+  if (window.SITE?.dashboardUrl) { $('#pdemo').href = window.SITE.dashboardUrl; $('#plinks').hidden = false; } // no live vet demo yet: the link shows only when a deployment exists
+  if (!motion) setPet(1);
   if (!motion) { const v = $('#loop'); v.autoplay = false; v.pause(); return; } // reduced motion: the still frame
 
   /* ---------- films ---------- */
@@ -425,6 +484,11 @@ html:not(.motion) #room img{mask-image:none}
       el.querySelector('.stage').style.setProperty('--edge', `${(1 - seg(p, 0, .14)) * 55}%`);
       el.style.setProperty('--z', ease(seg(p, 0, .8)));
       $$('li', el).forEach((li, i) => li.style.setProperty('--say', ease(seg(p, .24 + i * .13, .34 + i * .13))));
+    },
+    pet(p, el) {
+      setPet(p);
+      const notes = $$('.pnotes li', el), f = seg(p, .06, .94) * notes.length, i = Math.min(notes.length - 1, Math.floor(f));
+      notes.forEach((n, j) => n.style.setProperty('--o', j === i ? seg(f - j, .1, .35) * (j === notes.length - 1 ? 1 : 1 - seg(f - j, .85, 1)) : 0));
     },
     night(p, el) {
       // a small pool of light at the door grows until the whole street is there

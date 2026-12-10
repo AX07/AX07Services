@@ -27,7 +27,7 @@ export function Hero() {
   const cueOpacity = useRange(scrollYProgress, [0, 0.06], [1, 0]);
 
   return (
-    <section ref={ref} id="hero" className="relative h-[250vh]">
+    <section ref={ref} id="hero" className="relative h-[200vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Soft scrim so type stays crisp over the particles */}
         <div
@@ -40,7 +40,7 @@ export function Hero() {
           className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 pt-[9svh] text-center sm:pt-[10svh]"
         >
           {/* The one big moment: the particle logo assembles large in this slot, above a single line and a single button */}
-          <div id="hero-logo-slot" aria-hidden="true" className="h-[38svh] w-full sm:h-[44svh] lg:h-[50svh]" />
+          <div id="hero-logo-slot" aria-hidden="true" className="h-[20svh] w-full sm:h-[32svh] lg:h-[36svh]" />
 
           {/* Intro copy rises in with CSS, so it plays from first paint even while scripts are still busy */}
           <Headline
@@ -51,13 +51,25 @@ export function Hero() {
             className="display text-balance text-display-1"
           />
 
+          <p className="mt-4 max-w-xl text-pretty text-body text-muted">
+            Websites with booking built in, for clinics, cafés, tour operators and local businesses. See yours working in 48 hours.
+          </p>
+
           <a
             onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary mt-8 w-full animate-[hero-in_0.9s_var(--ease-out)_0.4s_both] sm:w-auto"
+            className="btn btn-primary mt-6 w-full animate-[hero-in_0.9s_var(--ease-out)_0.4s_both] sm:w-auto"
           >
-            Get your free preview
+            Show me my site
+          </a>
+          <p className="mt-3 text-[13px] text-muted">Free. No deposit. If you don’t approve it, you owe nothing.</p>
+
+          {/* A real Google review, in the client's words */}
+          <a href="https://share.google/1em5V7FtwTtUx9awY" target="_blank" rel="noopener noreferrer" className="mt-4 block max-w-md text-[13px] text-muted hover:text-fg">
+            <span aria-label="5 out of 5 stars" role="img" className="text-accent">★★★★★</span>
+            <span className="mt-1 block text-pretty text-fg">“Fast and professional service, and very attentive to your preferences.”</span>
+            <span className="mt-1 block">Alejandro Mena Gómez, Google review</span>
           </a>
         </motion.div>
 
@@ -83,7 +95,7 @@ export function Hero() {
         <motion.div
           style={{ opacity: cueOpacity }}
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-7 z-10 hidden flex-col items-center gap-3 text-[12px] tracking-[0.18em] text-subtle uppercase lg:flex [@media(max-height:820px)]:!hidden"
+          className="absolute inset-x-0 bottom-7 z-10 hidden flex-col items-center gap-3 text-[12px] tracking-[0.18em] text-subtle uppercase lg:flex [@media(max-height:960px)]:!hidden"
         >
           <span>Scroll</span>
           <span className="relative h-10 w-px overflow-hidden bg-line">

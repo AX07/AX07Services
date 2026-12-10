@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Agent CRM | Marea Homes</title>
+<meta name="theme-color" content="#0d2c46">
+<link rel="icon" href="/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/engines/estate/assets/base.css"><link rel="stylesheet" href="/engines/estate/assets/app.css">
+</head>
+<body class="crm">
+<aside class="side">
+  <a class="brand" href="/real-estate"><b class="mark">Marea Homes</b></a>
+  <nav aria-label="CRM">
+    <a href="#today"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span data-pt="Hoje">Today</span></a>
+    <a href="#visits"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-pt="Visitas">Visits</span></a>
+    <a href="#pipeline"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z"/></svg><span data-pt="Negócios">Pipeline</span></a>
+    <a href="#clients"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0"/></svg><span data-pt="Clientes">Clients</span></a>
+    <a href="#homes"><svg viewBox="0 0 24 24"><path d="M3 18q4.500-4 9 0t9 0M3 13q4.500-4 9 0t9 0M3 8q4.500-4 9 0t9 0"/></svg><span data-pt="Imóveis">Homes</span></a>
+  </nav>
+  <button class="reset" id="reset" data-pt="Repor dados de exemplo">Reset sample data</button>
+</aside>
+<div class="app">
+  <header class="top">
+    <div><h1 id="title"></h1><p id="sub"></p></div>
+    <span class="sample" data-pt="Demonstração · dados de exemplo">Demo · sample data</span>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="pt">PT</button></div>
+    <button class="btn btn--land" id="new" data-pt="+ Marcar visita">+ Book a visit</button>
+  </header>
+  <main id="view"></main>
+</div>
+<dialog id="book" closedby="closerequest" aria-labelledby="book-title"><div id="book-body"></div></dialog>
+<script src="/engines/estate/assets/data.js"></script><script src="/engines/estate/assets/common.js"></script><script src="/engines/estate/assets/admin.js"></script>
+</body>
+</html>

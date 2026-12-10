@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { writeCardPage } from './card-page.mjs';
 
 const STUDIO = path.resolve('../../studio/library/templates');
 const OUT = 'public/templates';
@@ -59,56 +60,17 @@ if (frames) {
 
 // ---------- the showcase page, in the look of /realestate ----------
 const copy = {
-  en: { lang: 'en-IE', title: 'Website showcase', eyebrow: 'Concept templates', lead: 'Thirteen kinds of business, thirteen different websites. Each one moves as the visitor scrolls. Open any of them and try it.', all: 'All work', open: 'Open the website', ctaH: 'Yours could look like this.', ctaP: 'We start from the one closest to your business and make it yours: your place, your pictures, your prices.', contact: 'Contact', wa: 'Hi ax07, I saw your website showcase.', foot: 'Concept designs by ax07.dev. The businesses, people, prices and results shown are samples, not real offers. Pictures and films are AI-generated and show no real premises, people or vehicles.' },
-  es: { lang: 'es', title: 'Muestra de páginas web', eyebrow: 'Plantillas conceptuales', lead: 'Trece tipos de negocio, trece páginas web distintas. Cada una se mueve cuando el visitante se desplaza. Abre cualquiera y pruébala.', all: 'Todos los trabajos', open: 'Abrir la página web', ctaH: 'La tuya podría verse así.', ctaP: 'Partimos de la más cercana a tu negocio y la hacemos tuya: tu local, tus fotos, tus precios.', contact: 'Contactar', wa: 'Hola ax07, he visto vuestra muestra de páginas web.', foot: 'Diseños conceptuales de ax07.dev. Los negocios, personas, precios y resultados que aparecen son ejemplos, no ofertas reales. Las imágenes y los vídeos se han generado con IA y no muestran locales, personas ni vehículos reales. Las páginas de ejemplo están en inglés.' },
-  pt: { lang: 'pt-PT', title: 'Mostra de websites', eyebrow: 'Modelos conceptuais', lead: 'Treze tipos de negócio, treze websites diferentes. Cada um ganha movimento à medida que o visitante desliza. Abra qualquer um e experimente.', all: 'Todos os trabalhos', open: 'Abrir o website', ctaH: 'O seu pode ficar assim.', ctaP: 'Partimos do mais próximo do seu negócio e tornamo-lo seu: o seu espaço, as suas fotografias, os seus preços.', contact: 'Contactar', wa: 'Olá ax07, vi a vossa mostra de websites.', foot: 'Desenhos conceptuais da ax07.dev. Os negócios, pessoas, preços e resultados apresentados são exemplos, não ofertas reais. As imagens e os vídeos foram gerados por IA e não mostram espaços, pessoas ou veículos reais. As páginas de exemplo estão em inglês.' },
+  en: { lang: 'en-IE', title: 'Website showcase', eyebrow: 'Concept templates', lead: 'Fifteen kinds of business, fifteen different websites. Each one moves as the visitor scrolls. Open any of them and try it.', all: 'All work', open: 'Open the website', how: 'How it works for you', cost: 'What a website costs', ctaH: 'Yours could look like this.', ctaP: 'We start from the one closest to your business and make it yours: your place, your pictures, your prices.', contact: 'Contact', wa: 'Hi ax07, I saw your website showcase.', foot: 'Concept designs by ax07.dev. The businesses, people, prices and results shown are samples, not real offers. Pictures and films are AI-generated and show no real premises, people or vehicles, except the video and before and after photos in the dental sample.' },
+  es: { lang: 'es', title: 'Muestra de páginas web', eyebrow: 'Plantillas conceptuales', lead: 'Quince tipos de negocio, quince páginas web distintas. Cada una se mueve cuando el visitante se desplaza. Abre cualquiera y pruébala.', all: 'Todos los trabajos', open: 'Abrir la página web', how: 'Cómo funciona para ti', cost: 'Cuánto cuesta una web', ctaH: 'La tuya podría verse así.', ctaP: 'Partimos de la más cercana a tu negocio y la hacemos tuya: tu local, tus fotos, tus precios.', contact: 'Contactar', wa: 'Hola ax07, he visto vuestra muestra de páginas web.', foot: 'Diseños conceptuales de ax07.dev. Los negocios, personas, precios y resultados que aparecen son ejemplos, no ofertas reales. Las imágenes y los vídeos se han generado con IA y no muestran locales, personas ni vehículos reales, salvo el vídeo y las fotos de antes y después del ejemplo dental. Las páginas de ejemplo están en inglés.' },
+  pt: { lang: 'pt-PT', title: 'Mostra de websites', eyebrow: 'Modelos conceptuais', lead: 'Quinze tipos de negócio, quinze websites diferentes. Cada um ganha movimento à medida que o visitante desliza. Abra qualquer um e experimente.', all: 'Todos os trabalhos', open: 'Abrir o website', how: 'Como funciona para si', cost: 'Quanto custa um website', ctaH: 'O seu pode ficar assim.', ctaP: 'Partimos do mais próximo do seu negócio e tornamo-lo seu: o seu espaço, as suas fotografias, os seus preços.', contact: 'Contactar', wa: 'Olá ax07, vi a vossa mostra de websites.', foot: 'Desenhos conceptuais da ax07.dev. Os negócios, pessoas, preços e resultados apresentados são exemplos, não ofertas reais. As imagens e os vídeos foram gerados por IA e não mostram espaços, pessoas ou veículos reais, exceto o vídeo e as fotografias de antes e depois do exemplo dentário. As páginas de exemplo estão em inglês.' },
 };
-const re = fs.readFileSync('public/realestate/index.html', 'utf8');
-const style = re.slice(re.indexOf('<style>'), re.indexOf('</style>')) +
-  '.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:18px}.card{display:block;padding:12px;transition:transform .25s var(--ease)}.card:hover{transform:translateY(-3px)}.card video{border-radius:22px}.card .info{padding:16px 10px 8px}.card h3{font-size:24px}.card .micro{margin-bottom:6px}.card p{max-width:46ch}</style>';
-const fonts = re.slice(re.indexOf('<link rel="preconnect"'), re.indexOf('<style>'));
-const t0 = copy.en;
-const card = (t) => `<a class="card glass" href="/templates/${t.slug}"><video muted loop playsinline preload="none" poster="/templates/media/${t.slug}.jpg" src="/templates/media/${t.slug}.mp4" aria-label="${t.name} website, scrolling"></video><div class="info"><div><span class="micro" data-t="kind.${t.slug}">${t.kind.en}</span><h3>${t.name}</h3><p data-t="line.${t.slug}">${t.line.en}</p></div><span class="btn" data-t="open">${t0.open}</span></div></a>`;
-for (const l of ['es', 'pt']) for (const t of list) Object.assign(copy[l], { [`kind.${t.slug}`]: t.kind[l], [`line.${t.slug}`]: t.line[l] });
-for (const l of ['es', 'pt']) for (const k of Object.keys(copy.en)) assert(copy[l][k], `${l} is missing ${k}`);
-
-fs.writeFileSync(`${OUT}/index.html`, `<!doctype html>
-<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${t0.title} | ax07.dev</title>
-<meta name="description" content="${t0.lead}">
-<meta property="og:title" content="${t0.title} | ax07.dev"><meta property="og:image" content="https://ax07.dev/templates/media/${list[0].slug}.jpg">
-<link rel="icon" href="/realestate/media/logo.png">
-${fonts}${style}</head>
-<body>
-<div class="waves" aria-hidden="true"><img src="/realestate/media/waves-1376.webp" srcset="/realestate/media/waves-768.webp 768w, /realestate/media/waves-1376.webp 1376w, /realestate/media/waves-1920.webp 1920w" sizes="100vw" alt="" width="1376" height="768"></div>
-<main class="wrap">
-  <header class="top"><a class="brand" href="/" data-home aria-label="ax07.dev home page"><img src="/realestate/media/logo.png" alt=""><b>ax07<span>.dev</span></b></a><a class="btn" href="/work" data-work data-t="all">${t0.all}</a></header>
-  <div class="hero"><span class="micro" data-t="eyebrow">${t0.eyebrow}</span><h1 data-t="title">${t0.title}</h1><p class="lead" data-t="lead">${t0.lead}</p></div>
-  <div class="cards">
-    ${list.map(card).join('\n    ')}
-  </div>
-  <div class="cta glass"><span class="micro">ax07.dev</span><h2 data-t="ctaH">${t0.ctaH}</h2><p class="lead" data-t="ctaP">${t0.ctaP}</p><div class="row"><a class="btn btn-primary" href="/work" data-work data-t="all">${t0.all}</a><a class="btn" data-wa data-t="contact">${t0.contact}</a></div></div>
-  <footer data-t="foot">${t0.foot}</footer>
-</main>
-<script>
-// /es/templates and /pt/templates serve this same file
-const COPY = ${JSON.stringify({ es: copy.es, pt: copy.pt })};
-const lang = (location.pathname.match(/^\\/(es|pt)\\//) || [])[1];
-let wa = ${JSON.stringify(t0.wa)};
-if (lang) {
-  const c = COPY[lang]; document.documentElement.lang = c.lang; document.title = c.title + ' | ax07.dev'; wa = c.wa;
-  for (const el of document.querySelectorAll('[data-t]')) el.textContent = c[el.dataset.t];
-  for (const a of document.querySelectorAll('[data-work]')) a.href = '/' + lang + '/work';
-  document.querySelector('[data-home]').href = '/' + lang;
-}
-for (const a of document.querySelectorAll('[data-wa]')) { a.href = 'https://wa.me/353894419127?text=' + encodeURIComponent(wa); a.target = '_blank'; a.rel = 'noopener'; }
-const videos = document.querySelectorAll('video');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) videos.forEach((v) => (v.preload = 'none'));
-else {
-  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: .25 });
-  videos.forEach((v) => io.observe(v));
-}
-</script>
-</body></html>
-`);
+// trades with a card but no studio template: their example lives elsewhere
+const extras = [
+  { slug: 'dentist', name: 'Harbour Dental', page: 'dentist', site: '/templates/harbour-dental', video: '/templates/media/harbour-dental.mp4', poster: '/templates/media/harbour-dental.jpg',
+    kind: { en: 'Dental clinic', es: 'Clínica dental', pt: 'Clínica dentária' }, line: { en: 'Treatments, prices and booking on one page that moves as you scroll.', es: 'Tratamientos, precios y reservas en una página que se mueve al desplazarse.', pt: 'Tratamentos, preços e marcações numa página que ganha movimento ao deslizar.' } },
+  { slug: 'real-estate', name: 'Property showcase', page: 'real-estate', site: '/realestate', video: '/realestate/media/hero-beach.mp4', poster: '/realestate/media/hero-beach.jpg',
+    kind: { en: 'Estate agent', es: 'Inmobiliaria', pt: 'Imobiliária' }, line: { en: 'Three ways to arrive at a property, and listings that move.', es: 'Tres formas de llegar a una propiedad, y anuncios en movimiento.', pt: 'Três formas de chegar a um imóvel, e anúncios em movimento.' } },
+];
+const cards = [...extras, ...list.map((t) => ({ ...t, site: `/templates/${t.slug}`, video: `/templates/media/${t.slug}.mp4`, poster: `/templates/media/${t.slug}.jpg` }))];
+writeCardPage({ file: `${OUT}/index.html`, image: `https://ax07.dev/templates/media/${list[0].slug}.jpg`, copy, cards });
 console.log(list.length, 'templates,', (total / 1048576).toFixed(1), 'MB of template files');

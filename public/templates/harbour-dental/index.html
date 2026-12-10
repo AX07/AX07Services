@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="pt-PT" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-en="Harbour Dental · Implants and digital dentistry · Howth">Harbour Dental · Implantes e medicina dentária digital · Howth</title>
+  <meta name="description" content="A demo dental website by ax07.dev. Harbour Dental is a made-up clinic." />
+  <meta name="robots" content="noindex" />   
+  <meta name="theme-color" content="#0E1825" />
+  <script>
+    // Portuguese by default; ?lang=en (or the PT/EN switch, remembered on this device) shows the English text
+    (function () {
+      var d = document.documentElement, q = /[?&]lang=(pt|en)\b/.exec(location.search), l = q && q[1];
+      try { if (l) localStorage.setItem('hd-lang', l); else l = localStorage.getItem('hd-lang'); } catch (e) {}
+      if (l !== 'pt') d.lang = 'en';
+      d.classList.replace('no-js', 'js');
+    })();
+  </script>
+  <script src="/templates/harbour-dental/clinic.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
+  <style>
+    /* BRAND: the shopfronts. Brushed aluminium (ground, --metal), blue-tinted glass (steel blue accent), the
+       graphite of the sign's lettering (ink), and a deep navy graphite for the dark sections. --c-alt: ice steel on dark. */
+    :root {
+      --c-ink: 17 25 35; --c-ink-soft: 80 91 104; --c-deep: 14 24 37;
+      --c-ground: 241 243 245; --c-surface: 255 255 255; --c-surface-2: 226 231 237;
+      --c-accent: 43 86 130; --c-accent-deep: 28 62 98; --c-accent-soft: 223 232 242; --c-on-accent: 255 255 255;
+      --c-alt: 182 204 225; --c-alt-soft: 228 237 246; --c-scan: 150 190 226;
+      --metal: linear-gradient(115deg, #f5f7f9 0%, #cfd6dd 34%, #f1f4f6 52%, #b5bfc9 78%, #e3e8ec 100%);   /* taste-skill-ignore: brushed aluminium, the material of the shopfront panel */
+      --font-display: "Sora", "Segoe UI", system-ui, sans-serif; --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+      --display-tracking: -0.035em; --display-leading: 1.02;
+      --radius-btn: 999px; --radius-card: 22px; --radius-field: 14px;
+      --sx-bottom: 84px;
+    }
+    .display { font-weight: 600; }
+    .eyebrow { font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }   /* taste-skill-ignore: only for where the clinics are, which is information */
+
+    /* header: the white logo over the dark hero, the ink logo once the bar turns light */
+    .nav .logo-ink { display: none; }
+    .nav.is-scrolled .logo-ink { display: block; }
+    .nav.is-scrolled .logo-white { display: none; }
+    .nav:not(.is-scrolled) { color: #fff; }
+    .nav:not(.is-scrolled) .nav-link { color: rgb(255 255 255 / .78); }
+    .nav:not(.is-scrolled) .nav-link:hover { color: #fff; }
+    .nav:not(.is-scrolled) .btn-line { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .35); }   /* taste-skill-ignore: an outline drawn inside the element (button or panel edge), not a drop shadow */
+    /* the main action on dark grounds: a brushed-aluminium button, like the shopfront panel; the sheen moves on hover */
+    .btn-alt { background: var(--metal); background-size: 220% 100%; background-position: 0 0; color: rgb(var(--c-ink)); transition: transform .4s var(--ease-spring), background-position .9s var(--ease-out); }   /* taste-skill-ignore: brushed metal is the brand's material, taken from the shopfront */
+    @media (hover: hover) { .btn-alt:hover { background-position: 100% 0; transform: translateY(-2px); } }
+    .btn-ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .35); }   /* taste-skill-ignore: an outline drawn inside the element (button or panel edge), not a drop shadow */
+    @media (hover: hover) { .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px #fff; transform: translateY(-2px); } }   /* taste-skill-ignore: an outline drawn inside the element (button or panel edge), not a drop shadow */
+
+    /* hero: the shopfront, the logo lifting off the sign (shared scene "logo-dock") */
+    .hero > .sx-stage { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; }
+    .sx-dock-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgb(var(--c-deep) / .72) 0, rgb(var(--c-deep) / .12) 24%, rgb(var(--c-deep) / 0) 46%, rgb(var(--c-deep) / .55) 66%, rgb(var(--c-deep) / .94) 100%); }   /* taste-skill-ignore: neutral scrim under text on a photograph */
+    .sx-dock-photo { object-position: 50% 50%; }
+    .hero-ui { position: relative; z-index: 4; }
+    /* without motion the shopfront becomes a quiet background behind the words */
+    .sx-dock:not(.is-live) .sx-dock-photo { opacity: .3; }
+    .sx-dock:not(.is-live) > .sx-stage { padding-top: 140px; }
+    .hero-side { position: absolute; z-index: 4; top: 40%; translate: 0 -50%; max-width: 15rem; text-shadow: 0 1px 14px rgb(var(--c-deep) / .55); }   /* taste-skill-ignore: keeps white words legible over the bright panel and sky */
+    /* a dark fade at the left and right edges, under the side words, while the photograph is on */
+    .sx-dock-shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--c-deep) / .82) 0, rgb(var(--c-deep) / .5) 18%, rgb(var(--c-deep) / 0) 34%, rgb(var(--c-deep) / 0) 66%, rgb(var(--c-deep) / .5) 82%, rgb(var(--c-deep) / .82) 100%); }   /* taste-skill-ignore: neutral scrim under text on a photograph */
+    @media (max-width: 1023px) { .sx-dock-shade::after { display: none; } }
+
+    /* the branded background that draws itself once the photograph has gone: the logo's ring, implant and circuits */
+    .brand-bg { position: absolute; inset: 0; z-index: 2; pointer-events: none; --draw: 1; }
+    .sx-dock.is-live .brand-bg { --draw: 0; }
+    .brand-bg > div, .brand-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .brand-bg-tall { display: none; }
+    @media (max-aspect-ratio: 1/1) { .brand-bg-wide { display: none; } .brand-bg-tall { display: block; } }
+    .bb-line { fill: none; stroke: rgb(var(--c-alt) / .26); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); }
+    .bb-faint { stroke: rgb(var(--c-alt) / .13); }
+    .bb-traces .bb-line { stroke-dashoffset: calc(1 - clamp(0, var(--draw) * 1.6 - .6, 1)); }
+    .bb-nodes circle { fill: none; stroke: rgb(var(--c-alt) / .45); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: clamp(0, var(--draw) * 3 - 2, 1); }
+    /* a faint signal keeps running along the traces once they are drawn */
+    .bb-pulse { fill: none; stroke: rgb(var(--c-alt) / .8); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: .05 .95; stroke-dashoffset: 1; opacity: clamp(0, var(--draw) * 4 - 3, 1); animation: bb-run 4s linear infinite; animation-delay: var(--d, 0s); }
+    @keyframes bb-run { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .bb-pulse { display: none; } }
+    /* the hero's treatment list: each word with its drawing in a small brushed-metal badge */
+    .hero-ico { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--metal); color: rgb(var(--c-ink)); }   /* taste-skill-ignore: brushed metal, the brand's material */
+    .hero-ico svg { width: 22px; height: 22px; }
+    .stars { display: inline-flex; gap: 2px; color: rgb(var(--c-alt)); }
+    .stars svg { width: 15px; height: 15px; }
+    .hero-more { margin-top: 28px; }
+    .sx-dock.is-live .hero-more { position: absolute; left: 0; right: 0; top: 100%; }
+    /* the header logo lands here; until then the flying logo stands in for it */
+    [data-dock-target] { display: inline-block; }
+    .hero-fact { border-top: 1px solid rgb(255 255 255 / .16); padding-top: 14px; }   /* taste-skill-ignore: a short rule above each fact, like a spec sheet */
+
+    /* before / after slider */
+    .ba { position: relative; overflow: hidden; border-radius: var(--radius-card); aspect-ratio: 8 / 3; background: rgb(var(--c-ink)); touch-action: pan-y; }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ba .ba-after { clip-path: inset(0 0 0 var(--x, 50%)); }
+    .ba .ba-line { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+    .ba .ba-knob { position: absolute; top: 50%; left: var(--x, 50%); width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: #fff; color: rgb(var(--c-ink)); display: grid; place-items: center; pointer-events: none; }
+    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .ba:has(input:focus-visible) { outline: 3px solid rgb(var(--c-accent)); outline-offset: 3px; }
+    .ba .tag { position: absolute; top: 12px; padding: 6px 11px; border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+
+    /* treatments: each card fills with the dark ground from below on hover, its drawing lifts, the arrow moves */
+    .tcard { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: 100%; padding: 28px; border-radius: var(--radius-card); background: rgb(var(--c-surface)); color: rgb(var(--c-ink)); transition: transform .55s var(--ease-spring), color .35s ease; -webkit-tap-highlight-color: transparent; }
+    .tcard p { color: rgb(var(--c-ink-soft)); transition: color .35s ease; }
+    .tcard-fill { position: absolute; inset: 0; z-index: -1; background: rgb(var(--c-deep)); transform: translateY(101%); transition: transform .65s var(--ease-out); }
+    .tcard::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), rgb(182 204 225 / .22), transparent 65%); }   /* taste-skill-ignore: the light that follows the pointer, not a fill */
+    .tcard-icon { width: 44px; height: 44px; color: rgb(var(--c-accent)); transition: transform .6s var(--ease-spring), color .35s ease; }
+    .tcard-icon path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-out); }
+    .is-in .tcard-icon path, .no-js .tcard-icon path { stroke-dashoffset: 0; }
+    .tcard-go { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 26px; font-weight: 700; color: rgb(var(--c-accent)); transition: color .35s ease; }
+    .tcard-go svg { transition: transform .45s var(--ease-spring); }
+    @media (hover: hover) {
+      .tcard:hover { transform: translateY(-6px); color: #fff; }
+      .tcard:hover .tcard-fill { transform: none; }
+      .tcard:hover::after { opacity: 1; }
+      .tcard:hover p { color: rgb(255 255 255 / .72); }
+      .tcard:hover .tcard-icon { transform: translateY(-4px) rotate(-8deg) scale(1.08); color: rgb(var(--c-alt)); }
+      .tcard:hover .tcard-go { color: rgb(var(--c-alt)); }
+      .tcard:hover .tcard-go svg { transform: translateX(5px); }
+    }
+    .tcard:active { transform: scale(.98); }
+    .tcard:focus-visible .tcard-fill { transform: none; }
+    .tcard:focus-visible { color: #fff; }
+    .tcard:focus-visible p { color: rgb(255 255 255 / .72); }
+
+    /* reading progress: a brushed-metal line under the header */
+    .read-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--metal); transform-origin: left; transform: scaleX(0); pointer-events: none; }   /* taste-skill-ignore: brushed metal, the brand's material */
+
+    /* approach: three cards, each with a drawing that draws itself, then keeps a quiet motion */
+    .ap-card { border-radius: var(--radius-card); background: rgb(var(--c-ground)); padding: 14px 14px 28px; transition: transform .55s var(--ease-spring); }
+    .ap-card > h3, .ap-card > p { padding-inline: 14px; }
+    .ap-art { display: grid; place-items: center; height: 190px; border-radius: calc(var(--radius-card) - 6px); background: rgb(var(--c-deep)); color: rgb(var(--c-alt)); overflow: hidden; }
+    .ap-art svg { width: min(78%, 260px); height: auto; overflow: visible; transition: transform .7s var(--ease-spring); }
+    .ap-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-out) calc(var(--i, 0) * 120ms + 200ms); }
+    .ap-faint { opacity: .45; }
+    .is-in .ap-draw, .no-js .ap-draw { stroke-dashoffset: 0; }
+    .ap-lens { transform-origin: 80px 92px; animation: ap-sweep 5s ease-in-out infinite alternate; }
+    @keyframes ap-sweep { from { transform: rotate(-38deg); } to { transform: rotate(38deg); } }
+    .ap-scan { animation: ap-scan 3.2s ease-in-out infinite alternate; }
+    .ap-scan path { stroke: #fff; filter: drop-shadow(0 0 4px rgb(var(--c-alt))); }   /* taste-skill-ignore: the scanner light itself */
+    @keyframes ap-scan { from { transform: translateY(24px); } to { transform: translateY(80px); } }
+    .ap-check circle { stroke: #fff; }
+    .ap-tick { stroke: #fff; stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .is-in .ap-tick { animation: ap-tick 4s var(--ease-out) 1.6s infinite; }
+    @keyframes ap-tick { 0% { stroke-dashoffset: 1; } 20%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @media (hover: hover) { .ap-card:hover { transform: translateY(-6px); } .ap-card:hover .ap-art svg { transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { .ap-lens, .ap-scan { animation: none; } .ap-scan { transform: translateY(52px); } .ap-tick { stroke-dashoffset: 0 !important; animation: none !important; } }
+
+    /* technology: three steps on the navy, each drawing keeps a small loop going */
+    .tech-step { border-radius: var(--radius-card); background: rgb(255 255 255 / .04); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); padding: 14px 14px 30px; transition: transform .55s var(--ease-spring), background-color .4s ease; }   /* taste-skill-ignore: a hairline drawn inside the card */
+    .tech-step > :not(.tech-art) { padding-inline: 14px; }
+    .tech-art { display: grid; place-items: center; height: 190px; border-radius: calc(var(--radius-card) - 6px); background: rgb(255 255 255 / .035); color: rgb(var(--c-alt)); overflow: hidden; }
+    .tech-art svg { width: min(78%, 260px); height: auto; overflow: visible; transition: transform .7s var(--ease-spring); }
+    .tech-dots circle { fill: #fff; stroke: none; opacity: 0; }
+    .is-in .tech-dots circle { animation: tech-dot 3.2s ease-in-out infinite alternate; }
+    .tech-dots circle:nth-child(3n+1) { animation-delay: .3s; } .tech-dots circle:nth-child(3n+2) { animation-delay: .9s; } .tech-dots circle:nth-child(3n) { animation-delay: 1.5s; }
+    @keyframes tech-dot { 0%, 30% { opacity: 0; } 70%, 100% { opacity: .9; } }
+    .tech-laser { animation: ap-scan 3.2s ease-in-out infinite alternate; }
+    .tech-laser path { stroke: #fff; filter: drop-shadow(0 0 4px rgb(var(--c-alt))); }   /* taste-skill-ignore: the scanner light itself */
+    .tech-axis { stroke-dasharray: 3 5; opacity: .5; }
+    .tech-implant { stroke: #fff; animation: tech-place 4.4s var(--ease-out) infinite; }
+    @keyframes tech-place { 0% { transform: translateY(-22px); opacity: 0; } 18% { opacity: 1; } 45%, 88% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+    .tech-head { animation: tech-head 1.6s ease-in-out infinite alternate; }
+    @keyframes tech-head { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
+    .tech-layers path { stroke: #fff; opacity: 0; }
+    .is-in .tech-layers path { animation-duration: 6s; animation-iteration-count: infinite; animation-timing-function: steps(1); }
+    .tech-layers path:nth-child(1) { animation-name: tech-layer-1; }
+    @keyframes tech-layer-1 { 0%, 0.0% { opacity: 0; } 0.1%, 88% { opacity: .95; } 92%, 100% { opacity: 0; } }
+    .tech-layers path:nth-child(2) { animation-name: tech-layer-2; }
+    @keyframes tech-layer-2 { 0%, 10.0% { opacity: 0; } 10.1%, 88% { opacity: .95; } 92%, 100% { opacity: 0; } }
+    .tech-layers path:nth-child(3) { animation-name: tech-layer-3; }
+    @keyframes tech-layer-3 { 0%, 20.0% { opacity: 0; } 20.1%, 88% { opacity: .95; } 92%, 100% { opacity: 0; } }
+    .tech-layers path:nth-child(4) { animation-name: tech-layer-4; }
+    @keyframes tech-layer-4 { 0%, 30.0% { opacity: 0; } 30.1%, 88% { opacity: .95; } 92%, 100% { opacity: 0; } }
+    .tech-layers path:nth-child(5) { animation-name: tech-layer-5; }
+    @keyframes tech-layer-5 { 0%, 40.0% { opacity: 0; } 40.1%, 88% { opacity: .95; } 92%, 100% { opacity: 0; } }
+    .tech-layers path:nth-child(6) { animation-name: tech-layer-6; }
+    @keyframes tech-layer-6 { 0%, 50.0% { opacity: 0; } 50.1%, 88% { opacity: .95; } 92%, 100% { opacity: 0; } }
+    @media (hover: hover) { .tech-step:hover { transform: translateY(-6px); background: rgb(255 255 255 / .07); } .tech-step:hover .tech-art svg { transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { .tech-laser, .tech-implant, .tech-head { animation: none; } .tech-laser { transform: translateY(52px); } .tech-dots circle, .tech-layers path { animation: none !important; opacity: .9; } }
+
+    /* team: the clinical director on the navy, the team's areas beside him */
+    .team-lead { border-radius: var(--radius-card); background: rgb(var(--c-deep)); color: #fff; padding: 32px 28px; }
+    @media (min-width: 640px) { .team-lead { padding: 44px; } }
+    .team-mark { display: grid; place-items: center; flex: none; width: 76px; height: 76px; border-radius: 50%; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(var(--c-alt) / .35); }   /* taste-skill-ignore: a hairline ring like the logo's */
+    .team-mark img { width: 60px; height: 60px; }
+    .team-cred { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; color: rgb(255 255 255 / .88); }
+    .team-tick { flex: none; width: 20px; height: 20px; margin-top: 2px; color: rgb(var(--c-alt)); }
+    .team-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--ease-out) calc(var(--i, 0) * 90ms + 250ms); }
+    .is-in .team-tick path, .no-js .team-tick path { stroke-dashoffset: 0; }
+    .team-crew { border-radius: var(--radius-card); background: rgb(var(--c-surface)); padding: 32px 28px; }
+    @media (min-width: 640px) { .team-crew { padding: 44px; } }
+    .team-chip { border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: .95rem; background: rgb(var(--c-accent-soft)); color: rgb(var(--c-accent-deep)); opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .5s ease calc(var(--i) * 60ms + 200ms), transform .6s var(--ease-spring) calc(var(--i) * 60ms + 200ms), background-color .3s ease, color .3s ease; }
+    .team-chip.is-lab { background: var(--metal); color: rgb(var(--c-ink)); }   /* taste-skill-ignore: brushed metal, the brand's material */
+    .is-in .team-chip, .no-js .team-chip { opacity: 1; transform: none; }
+    @media (hover: hover) { .team-chip:not(.is-lab):hover { background: rgb(var(--c-accent)); color: #fff; } }
+    @media (prefers-reduced-motion: reduce) { .team-chip { opacity: 1; transform: none; transition: none; } }
+
+    /* clinics: map on top (with the shopfront where we have it), then the details */
+    .cl-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-card); background: rgb(var(--c-ground)); }
+    .cl-media { position: relative; aspect-ratio: 16 / 10; background: rgb(var(--c-surface-2)); }
+    .cl-map { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.55) contrast(1.02); }
+    .cl-photo { position: absolute; left: 14px; bottom: 14px; width: 38%; max-width: 210px; margin: 0; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 14px 30px -12px rgb(0 0 0 / .45); transform: rotate(-2deg); transition: transform .5s var(--ease-spring); }   /* taste-skill-ignore: a print laid on the map */
+    .cl-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .cl-photo figcaption { padding: 6px 10px 8px; font-size: .78rem; font-weight: 700; color: rgb(var(--c-ink)); }
+    @media (hover: hover) { .cl-photo:hover { transform: rotate(0deg) scale(1.04); } }
+    .cl-how { display: flex; gap: 10px; align-items: flex-start; line-height: 1.55; color: rgb(var(--c-ink-soft)); }
+    .cl-how svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: rgb(var(--c-accent)); }
+
+    /* review topics */
+    .topic-bar { transform-origin: left; transform: scaleX(var(--w, 0)); transition: transform 1.1s var(--ease-out); }
+    .js .topics:not(.is-in) .topic-bar { transform: scaleX(0); }
+
+    /* clinics: the live status dot */
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: rgb(var(--c-ink) / .3); }
+    .status-dot.is-open { background: #1F9D55; box-shadow: 0 0 0 4px rgb(31 157 85 / .18); }   /* taste-skill-ignore: the "open now" halo */
+
+    /* step line in "how it starts" */
+    .how-fill { transform-origin: left; transform: scaleX(var(--p, 0)); }
+    @media (max-width: 767px) { .how-fill { transform-origin: top; transform: scaleY(var(--p, 0)); } }
+
+    /* deconstruct: the scene sits on the tinted ground, its copy on the page's left edge */
+    #implantes { background: rgb(var(--c-surface-2)); }
+    @media (min-width: 768px) { #implantes > .sx-stage { padding-inline: max(32px, calc((100vw - 1280px) / 2 + 32px)); } }
+    #implantes .sx-dec-lead { font-size: 1.125rem; }
+
+    /* over the dark hero the header stays dark, even once the page has scrolled */
+    header.nav.over-dark { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }   /* taste-skill-ignore: this removes the shared bar's blur and shadow */
+    .nav.over-dark .logo-ink { display: none; }
+    .nav.over-dark .logo-white { display: block; }
+    .nav.over-dark .nav-link { color: rgb(255 255 255 / .78); }
+    .nav.over-dark .nav-link:hover { color: #fff; }
+    .nav.over-dark .btn-line { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .35); }   /* taste-skill-ignore: an outline drawn inside the element (button or panel edge), not a drop shadow */
+  </style>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+  <link rel="stylesheet" href="/templates/harbour-dental/assets/core.css" />
+  <link rel="stylesheet" href="/templates/harbour-dental/assets/sx/scenes.css" />
+  <link rel="stylesheet" href="/templates/harbour-dental/assets/site.css" />
+<style>
+    .hd-name { font: 600 1.15rem/1 Sora, sans-serif; }
+    .hd-hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh; padding: 112px 0 96px; overflow: hidden; }
+    .hd-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% 50%; }
+    .hd-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(14 24 37 / .94), rgb(14 24 37 / .6) 45%, rgb(14 24 37 / .15) 75%, rgb(14 24 37 / .6)); }
+    .hd-words { position: relative; z-index: 1; }
+    .hd-words h1 { max-width: 14ch; font-size: clamp(2.5rem, 6vw, 5.4rem); line-height: 1.03; text-wrap: balance; }
+    .hd-pause { position: absolute; z-index: 1; right: 20px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #111; }
+  </style>
+</head>
+
+<body class="pb-[84px] text-[1.0625rem] md:pb-0">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-accent focus:px-5 focus:py-3 focus:text-on-accent" data-en="Skip to content">Saltar para o conteúdo</a>
+
+  <header class="nav fixed inset-x-0 top-0 z-50 py-3.5" data-nav>
+    <span class="read-bar" aria-hidden="true" data-read></span>
+    <div class="mx-auto flex max-w-frame items-center justify-between gap-6 px-5 sm:px-8">
+      <a href="#top" class="hd-name shrink-0">Harbour Dental</a>
+      <nav aria-label="Principal" data-en-aria-label="Primary" class="hidden items-center gap-7 text-[0.98rem] font-bold text-ink-soft lg:flex">
+        <a class="nav-link hover:text-ink" href="#resultados" data-en="Results">Resultados</a>
+        <a class="nav-link hover:text-ink" href="#tratamentos" data-en="Treatments">Tratamentos</a>
+        <a class="nav-link hover:text-ink" href="#equipa" data-en="Team">Equipa</a>
+        <a class="nav-link hover:text-ink" href="#clinicas" data-en="Clinics">Clínicas</a>
+        <a class="nav-link hover:text-ink" href="#perguntas" data-en="Questions">Perguntas</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="?lang=en" class="btn btn-line px-3.5 py-2.5 text-[0.9rem]" hreflang="en" lang="en" data-lang-switch aria-label="English version" data-en-aria-label="Versão em português">EN</a>
+        <a href="#marcar" data-open="consult" class="btn btn-accent hidden px-5 py-3 text-[0.98rem] md:inline-flex" data-en="Book an assessment">Marcar avaliação</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section id="top" class="hd-hero bg-deep text-white" data-hero aria-labelledby="hero-title">
+      <video muted loop playsinline preload="metadata" aria-hidden="true" poster="/templates/harbour-dental/assets/hero.jpg" src="/templates/harbour-dental/assets/hero.mp4"></video>
+      <div class="hd-words mx-auto w-full max-w-frame px-5 sm:px-8">
+        <h1 id="hero-title" class="display" data-en="A new smile, planned to the millimetre.">Um sorriso novo, planeado ao milímetro.</h1>
+        <p class="mt-5 max-w-[34rem] text-[1.15rem] leading-relaxed text-white/90" data-en="Implants, crowns and full-mouth rehabilitation, planned from digital scans before we begin.">Implantes, coroas e reabilitação oral, planeados a partir de exames digitais.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#marcar" data-open="consult" class="btn btn-alt px-7 py-4 text-[1.05rem]" data-en="Book an assessment">Marcar avaliação</a>
+          <a href="#" data-wa-link data-wa-text="Olá, gostaria de marcar uma avaliação." data-en-data-wa-text="Hello, I would like to book an assessment." target="_blank" rel="noopener" class="btn btn-ghost px-6 py-4 text-[1.05rem]">WhatsApp</a>
+        </div>
+      </div>
+      <button type="button" class="hd-pause" aria-label="Pause or play the video">❚❚</button>
+    </section>
+    <script>
+      (function () {
+        var v = document.querySelector('.hd-hero video'), b = document.querySelector('.hd-pause');
+        function show() { b.textContent = v.paused ? '▶' : '❚❚'; }
+        v.addEventListener('play', show); v.addEventListener('pause', show);
+        b.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(show);
+        show();
+      })();
+    </script>
+
+    
+    <section id="resultados" class="py-20 sm:py-28" aria-labelledby="res-title">
+      <div class="mx-auto max-w-frame px-5 sm:px-8">
+        <div class="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+          <h2 id="res-title" class="display text-[clamp(2.2rem,4.6vw,3.9rem)] lg:col-span-7 [text-wrap:balance]" data-split data-en="Drag to compare.">Arraste para comparar.</h2>
+          <p class="max-w-[30rem] text-[1.1rem] leading-relaxed text-ink-soft lg:col-span-5 lg:justify-self-end" data-reveal data-en="Two sample cases, before treatment and after the final teeth were fitted.">Dois casos de exemplo, antes do tratamento e depois dos dentes finais.</p>
+        </div>
+        <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-8" data-cases></div>
+        <p class="mt-8 text-[0.92rem] text-ink-soft" data-en="Every mouth is different, and so is every result. At the assessment we tell you what is possible in yours.">Cada boca é diferente, e cada resultado também. Na avaliação dizemos-lhe o que é possível na sua.</p>
+      </div>
+    </section>
+
+    
+    <section id="abordagem" class="bg-surface py-20 sm:py-28" aria-labelledby="ap-title">
+      <div class="mx-auto max-w-frame px-5 sm:px-8">
+        <h2 id="ap-title" class="display max-w-[20ch] text-[clamp(2.2rem,4.6vw,3.9rem)] [text-wrap:balance]" data-split data-en="We look at the whole mouth, not just the tooth.">Olhamos para a boca toda, não só para o dente.</h2>
+        
+        <ul class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <li class="ap-card" data-reveal style="--i:0">
+            <div class="ap-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ap-draw" pathLength="1" d="M40 92C34 60 44 26 80 22c36 4 46 38 40 70"/>
+                <path class="ap-draw" pathLength="1" d="M52 90c-4-24 2-50 28-54 26 4 32 30 28 54"/>
+                <path class="ap-draw ap-faint" pathLength="1" d="M41 78l12-2M42 62l13 1M48 46l11 6M60 32l7 9M80 22v14M100 32l-7 9M112 46l-11 6M118 62l-13 1M119 78l-12-2"/>
+                <g class="ap-lens"><circle cx="80" cy="58" r="13"/><path d="M89 67l9 9"/></g>
+              </svg>
+            </div>
+            <h3 class="display mt-7 text-[1.4rem]" data-en="The whole picture">O quadro completo</h3>
+            <p class="mt-2 leading-relaxed text-ink-soft" data-en="We check the gums, the bite and the teeth around it, not only the one that hurts. Sometimes pain on one side starts on the other.">Vemos as gengivas, a mordida e os dentes à volta, não só o que dói. Às vezes a dor de um lado começa no outro.</p>
+          </li>
+          <li class="ap-card" data-reveal style="--i:1">
+            <div class="ap-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ap-draw" pathLength="1" d="M30 18h100a6 6 0 0 1 6 6v54a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z"/>
+                <path class="ap-draw" pathLength="1" d="M70 84l-5 12h30l-5-12M58 96h44"/>
+                <path class="ap-draw" pathLength="1" d="M68 32c5 0 7 3 12 3s7-3 12-3c6 0 8 6 7 13-1 8-5 10-6 17l-2 10h-4l-3-11h-8l-3 11h-4l-2-10c-1-7-5-9-6-17-1-7 1-13 7-13z"/>
+                <g class="ap-scan"><path d="M28 0h104" stroke-width="2"/></g>
+              </svg>
+            </div>
+            <h3 class="display mt-7 text-[1.4rem]" data-en="Seen on screen first">Primeiro, no ecrã</h3>
+            <p class="mt-2 leading-relaxed text-ink-soft" data-en="We scan your mouth in minutes, with no impression putty, and plan the treatment on the computer before we start.">Digitalizamos a boca em minutos, sem moldes de massa, e planeamos o tratamento no computador antes de começar.</p>
+          </li>
+          <li class="ap-card" data-reveal style="--i:2">
+            <div class="ap-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ap-draw" pathLength="1" d="M50 12h44l16 16v68a4 4 0 0 1-4 4H50a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/>
+                <path class="ap-draw" pathLength="1" d="M94 12v16h16"/>
+                <path class="ap-draw ap-faint" pathLength="1" d="M58 40h32M58 50h40M58 60h26"/>
+                <path class="ap-draw" pathLength="1" d="M58 76h20M88 76h12"/>
+                <g class="ap-check"><circle cx="112" cy="84" r="14"/><path class="ap-tick" pathLength="1" d="M105 84l5 5 9-10"/></g>
+              </svg>
+            </div>
+            <h3 class="display mt-7 text-[1.4rem]" data-en="Only what works">Só o que resulta</h3>
+            <p class="mt-2 leading-relaxed text-ink-soft" data-en="We only suggest what has been shown to work, explained in plain words. The price is in writing before we start.">Só propomos o que está provado que funciona, explicado sem palavras difíceis. O preço fica por escrito antes de começar.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    
+    <section id="tecnologia" class="bg-deep py-20 text-white sm:py-28" aria-labelledby="tech-title">
+      <div class="mx-auto max-w-frame px-5 sm:px-8">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 id="tech-title" class="display max-w-[15ch] text-[clamp(2.2rem,4.6vw,3.9rem)] [text-wrap:balance] lg:col-span-7" data-split data-en="The technology behind the millimetre.">A tecnologia por trás do milímetro.</h2>
+          <p class="max-w-[30rem] text-[1.1rem] leading-relaxed text-white/70 lg:col-span-5 lg:justify-self-end" data-reveal data-en="From the first scan to the finished tooth, everything is digital and made at the clinic. What we plan on screen is what you get.">Do primeiro exame ao dente final, tudo é digital e feito na clínica. O que planeamos no ecrã é o que recebe na boca.</p>
+        </div>
+        <ol class="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <li class="tech-step" data-reveal style="--i:0">
+            <div class="tech-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ap-draw" pathLength="1" d="M58 26c7 0 10 4 17 4s10-4 17-4c9 0 11 8 10 18-1 11-7 14-8 24l-3 14h-6l-4-15H67l-4 15h-6l-3-14c-1-10-7-13-8-24-1-10 1-18 10-18z"/>
+                <g class="tech-dots">
+                  <circle cx="62" cy="38" r="1.3"/><circle cx="75" cy="36" r="1.3"/><circle cx="88" cy="38" r="1.3"/><circle cx="98" cy="42" r="1.3"/>
+                  <circle cx="56" cy="48" r="1.3"/><circle cx="68" cy="47" r="1.3"/><circle cx="82" cy="46" r="1.3"/><circle cx="95" cy="52" r="1.3"/>
+                  <circle cx="62" cy="60" r="1.3"/><circle cx="75" cy="58" r="1.3"/><circle cx="88" cy="59" r="1.3"/><circle cx="66" cy="72" r="1.3"/><circle cx="86" cy="72" r="1.3"/>
+                </g>
+                <path class="ap-draw" pathLength="1" d="M118 14l26 14-6 10-26-14z"/>
+                <path class="ap-draw ap-faint" pathLength="1" d="M114 22L101 36M114 22L104 62"/>
+                <g class="tech-laser"><path d="M50 0h56" stroke-width="2"/></g>
+              </svg>
+            </div>
+            <h3 class="display mt-7 text-[1.4rem]" data-en="Laser scanning">Digitalização a laser</h3>
+            <p class="mt-2 leading-relaxed text-white/70" data-en="A scanner records your mouth in 3D in a few minutes, with no impression putty.">Um scanner regista a boca em 3D, em poucos minutos e sem moldes de massa.</p>
+          </li>
+          <li class="tech-step" data-reveal style="--i:1">
+            <div class="tech-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ap-draw" pathLength="1" d="M28 100V66c0-14 24-22 52-22s52 8 52 22v34"/>
+                <path class="ap-draw ap-faint" pathLength="1" d="M28 66c16-9 88-9 104 0"/>
+                <path class="tech-axis" d="M80 8v96"/>
+                <g class="tech-implant">
+                  <path d="M73 34h14l-1.5 5h-11z"/><path d="M74.5 39h11v28a5.5 5.5 0 0 1-11 0z"/><path d="M74.5 46l11-2.5M74.5 53l11-2.5M74.5 60l11-2.5"/>
+                </g>
+                <path class="ap-draw ap-faint" pathLength="1" d="M104 39v33M100 39h8M100 72h8"/>
+                <path class="ap-draw ap-faint" pathLength="1" d="M56 39v33M52 39h8M52 72h8"/>
+              </svg>
+            </div>
+            <h3 class="display mt-7 text-[1.4rem]" data-en="Digital planning">Planeamento digital</h3>
+            <p class="mt-2 leading-relaxed text-white/70" data-en="Each implant and each tooth is placed on the computer first, to the millimetre, before we begin.">Cada implante e cada dente são posicionados primeiro no computador, ao milímetro, antes de começar.</p>
+          </li>
+          <li class="tech-step" data-reveal style="--i:2">
+            <div class="tech-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ap-draw" pathLength="1" d="M30 100V14h100v86"/>
+                <path class="ap-draw ap-faint" pathLength="1" d="M30 26h100M44 96h72"/>
+                <g class="tech-head"><path d="M71 26h18l-3 9H74z"/><path d="M80 35v5"/></g>
+                <g class="tech-layers" stroke-width="4.5">
+                  <path d="M64 91h32"/><path d="M62 85h36"/><path d="M61 79h38"/><path d="M61 73h38"/><path d="M62 67h36"/><path d="M64 61h12M84 61h12"/>
+                </g>
+              </svg>
+            </div>
+            <h3 class="display mt-7 text-[1.4rem]" data-en="Made at the clinic in 3D">Fabrico 3D na clínica</h3>
+            <p class="mt-2 leading-relaxed text-white/70" data-en="Crowns, bridges and dentures are made in our own prosthesis lab, straight from the digital plan.">Coroas, pontes e próteses são feitas no nosso laboratório de prótese, a partir do plano digital.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    
+    <section id="implantes" class="sx sx-dec" data-sx="deconstruct" data-kind="denture" aria-labelledby="parts-title">
+      <div class="sx-stage">
+        <div class="sx-dec-copy">
+          <h2 id="parts-title" class="display text-[clamp(2.3rem,4.8vw,4.1rem)]" data-en="What holds your new teeth.">O que segura os seus dentes novos.</h2>
+          <p class="sx-dec-lead" data-en="Five parts, each planned on screen. Scroll to see them one by one, or drag to turn them.">Cinco peças, todas planeadas no computador. Faça scroll para as ver uma a uma, ou arraste para rodar.</p>
+          <ol class="sx-dec-parts">
+            <li data-part="bone"><h3 class="display" data-en="Your jaw">O seu osso</h3><p data-en="Planning starts with scans of the bone, so each implant goes where there is most of it.">O plano começa por exames ao osso, para cada implante ficar onde há mais.</p></li>
+            <li data-part="implants"><h3 class="display" data-en="Four implants">Quatro implantes</h3><p data-en="Titanium posts the bone grows onto. The back two are tilted to reach firmer bone, which often avoids a bone graft.">Peças de titânio a que o osso se une. Os de trás ficam inclinados para chegar a osso mais firme, o que muitas vezes evita enxertos.</p></li>
+            <li data-part="abutments"><h3 class="display" data-en="Abutments">Pilares</h3><p data-en="Small connectors that bring every implant to the same height and angle.">Pequenas peças que põem todos os implantes à mesma altura e no mesmo ângulo.</p></li>
+            <li data-part="bar"><h3 class="display" data-en="The titanium bar">A barra de titânio</h3><p data-en="Milled in one piece to join the implants, so they share the force of every bite.">Fresada numa só peça para unir os implantes, que assim dividem a força de cada dentada.</p></li>
+            <li data-part="bridge"><h3 class="display" data-en="Your new teeth">Os dentes novos</h3><p data-en="A fixed bridge screwed to the bar. It stays in at night, and only your dentist can take it out.">Uma ponte fixa aparafusada à barra. Não sai à noite, e só o seu médico dentista a pode retirar.</p></li>
+          </ol>
+        </div>
+        <div class="sx-dec-view"><canvas aria-label="Modelo 3D de uma ponte fixa sobre quatro implantes, desmontada peça a peça" data-en-aria-label="A 3D model of a fixed bridge on four implants, taken apart"></canvas><div class="sx-dec-labels" aria-hidden="true"></div></div>
+      </div>
+    </section>
+
+    
+    <section id="tratamentos" class="py-20 sm:py-28" aria-labelledby="tr-title">
+      <div class="mx-auto max-w-frame px-5 sm:px-8">
+        <div class="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+          <h2 id="tr-title" class="display text-[clamp(2.2rem,4.6vw,3.9rem)] lg:col-span-7 [text-wrap:balance]" data-split data-en="From one tooth to a whole new smile.">De um dente a um sorriso inteiro.</h2>
+          <p class="max-w-[30rem] text-[1.1rem] leading-relaxed text-ink-soft lg:col-span-5 lg:justify-self-end" data-reveal data-en="Every treatment starts with an assessment: we examine, explain the options and give you a written plan and price.">Todos os tratamentos começam por uma avaliação: observamos, explicamos as opções e entregamos um plano e um orçamento por escrito.</p>
+        </div>
+        <ul class="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" data-treatments></ul>
+      </div>
+    </section>
+
+    
+    <section id="como" class="bg-deep py-20 text-white sm:py-28" aria-labelledby="how-title">
+      <div class="mx-auto max-w-frame px-5 sm:px-8">
+        <h2 id="how-title" class="display max-w-[20ch] text-[clamp(2.2rem,4.6vw,3.9rem)] [text-wrap:balance]" data-split data-en="Four steps, and you always know the next one.">Quatro passos, e sabe sempre qual é o seguinte.</h2>
+        
+        <div class="relative mt-14" data-how>
+          <span class="absolute left-[15px] top-2 h-[calc(100%-1rem)] w-[2px] bg-white/15 md:left-0 md:top-[15px] md:h-[2px] md:w-full" aria-hidden="true"></span>
+          <span class="how-fill absolute left-[15px] top-2 h-[calc(100%-1rem)] w-[2px] bg-alt md:left-0 md:top-[15px] md:h-[2px] md:w-full" aria-hidden="true" data-how-fill></span>
+          <ol class="relative grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-8">
+            <li class="pl-12 md:pl-0"><span class="absolute left-0 grid h-8 w-8 place-items-center rounded-full bg-alt text-[0.9rem] font-bold text-ink md:static" aria-hidden="true">1</span><h3 class="display text-[1.35rem] md:mt-6" data-en="Assessment">Avaliação</h3><p class="mt-2 leading-relaxed text-white/70" data-en="We listen, examine your mouth and, where needed, take a digital scan and X-rays.">Ouvimos o que procura, observamos a boca e, se for preciso, fazemos a digitalização e radiografias.</p></li>
+            <li class="relative pl-12 md:pl-0"><span class="absolute left-0 grid h-8 w-8 place-items-center rounded-full bg-alt text-[0.9rem] font-bold text-ink md:static" aria-hidden="true">2</span><h3 class="display text-[1.35rem] md:mt-6" data-en="Your plan, on screen">O plano, no ecrã</h3><p class="mt-2 leading-relaxed text-white/70" data-en="We show you the options and what each one involves, with the price in writing.">Mostramos as opções e o que cada uma implica, com o preço por escrito.</p></li>
+            <li class="relative pl-12 md:pl-0"><span class="absolute left-0 grid h-8 w-8 place-items-center rounded-full bg-alt text-[0.9rem] font-bold text-ink md:static" aria-hidden="true">3</span><h3 class="display text-[1.35rem] md:mt-6" data-en="Treatment">Tratamento</h3><p class="mt-2 leading-relaxed text-white/70" data-en="Done to the plan you approved, with local anaesthetic and at your pace.">Feito segundo o plano que aprovou, com anestesia local e ao seu ritmo.</p></li>
+            <li class="relative pl-12 md:pl-0"><span class="absolute left-0 grid h-8 w-8 place-items-center rounded-full bg-alt text-[0.9rem] font-bold text-ink md:static" aria-hidden="true">4</span><h3 class="display text-[1.35rem] md:mt-6" data-en="Looking after it">Acompanhamento</h3><p class="mt-2 leading-relaxed text-white/70" data-en="Check-ups and hygiene so the result lasts. We are a call or a message away.">Consultas de controlo e higiene para o resultado durar. Estamos à distância de uma chamada ou mensagem.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    
+    
+
+
+    
+    <section id="equipa" class="py-20 sm:py-28" aria-labelledby="team-title">
+      <div class="mx-auto max-w-frame px-5 sm:px-8">
+        <h2 id="team-title" class="display text-[clamp(2.2rem,4.6vw,3.9rem)]" data-en="Who looks after you.">Quem cuida de si.</h2>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-3">
+          <li class="rounded-[var(--radius-card)] bg-surface p-6"><h3 class="display text-[1.5rem]">Dr Conor Walsh</h3><p class="mt-2 text-ink-soft" data-en="Principal dentist">Diretor clínico</p></li>
+          <li class="rounded-[var(--radius-card)] bg-surface p-6"><h3 class="display text-[1.5rem]">Dr Aoife Byrne</h3><p class="mt-2 text-ink-soft" data-en="Implant dentist">Implantologista</p></li>
+          <li class="rounded-[var(--radius-card)] bg-surface p-6"><h3 class="display text-[1.5rem]">Niamh Kelly</h3><p class="mt-2 text-ink-soft" data-en="Dental hygienist">Higienista oral</p></li>
+        </ul>
+      </div>
+    </section>
+
+    
+    <section id="clinicas" class="bg-surface py-20 sm:py-28" aria-labelledby="cl-title">
+      <div class="mx-auto max-w-frame px-5 sm:px-8">
+        <h2 id="cl-title" class="display max-w-[18ch] text-[clamp(2.2rem,4.6vw,3.9rem)] [text-wrap:balance]" data-split data-en="Find us.">Onde estamos.</h2>
+        <div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-2" data-clinics></div>
+      </div>
+    </section>
+
+    
+    <section id="perguntas" class="py-20 sm:py-28" aria-labelledby="faq-title">
+      <div class="mx-auto grid max-w-frame grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-5">
+          <h2 id="faq-title" class="display text-[clamp(2.2rem,4.6vw,3.9rem)] [text-wrap:balance]" data-split data-en="Questions we are asked.">As perguntas que nos fazem.</h2>
+          <p class="mt-6 max-w-[26rem] text-[1.08rem] leading-relaxed text-ink-soft" data-en="Anything else? Send us a message on WhatsApp and we will answer.">Tem outra dúvida? Envie uma mensagem pelo WhatsApp e respondemos.</p>
+          <a href="#" data-wa-link data-wa-text="Olá, tenho uma pergunta." data-en-data-wa-text="Hello, I have a question." target="_blank" rel="noopener" class="btn btn-line mt-6 px-6 py-3.5" data-en="Ask on WhatsApp">Perguntar no WhatsApp</a>
+        </div>
+        
+        <div class="space-y-3 lg:col-span-7">
+          <details class="faq rounded-[var(--radius-field)] bg-surface px-6 py-5" data-reveal><summary class="flex items-center justify-between gap-6 text-[1.1rem] font-bold"><span data-en="What happens at the assessment?">O que acontece na avaliação?</span><span class="plus text-[1.6rem] font-normal" aria-hidden="true">+</span></summary><div class="faq-body"><div><p class="pt-3 leading-relaxed text-ink-soft" data-en="We talk about what is bothering you and what you would like, examine your mouth and, where needed, take a scan or X-rays. You leave with a plan and a written quote, with no obligation.">Falamos do que o incomoda e do que gostava de mudar, observamos a boca e, se for preciso, fazemos digitalização ou radiografias. Sai com um plano e um orçamento por escrito, sem compromisso.</p></div></div></details>
+          <details class="faq rounded-[var(--radius-field)] bg-surface px-6 py-5" data-reveal><summary class="flex items-center justify-between gap-6 text-[1.1rem] font-bold"><span data-en="Does getting an implant hurt?">Colocar um implante dói?</span><span class="plus text-[1.6rem] font-normal" aria-hidden="true">+</span></summary><div class="faq-body"><div><p class="pt-3 leading-relaxed text-ink-soft" data-en="It is done under local anaesthetic: most people feel pressure, not pain. There can be some swelling for a few days, eased with ordinary painkillers.">É feito com anestesia local: a maioria das pessoas sente pressão, não dor. Pode haver algum inchaço durante uns dias, aliviado com analgésicos comuns.</p></div></div></details>
+          <details class="faq rounded-[var(--radius-field)] bg-surface px-6 py-5" data-reveal><summary class="flex items-center justify-between gap-6 text-[1.1rem] font-bold"><span data-en="I am in pain. Can you see me today?">Estou com dor. Podem ver-me hoje?</span><span class="plus text-[1.6rem] font-normal" aria-hidden="true">+</span></summary><div class="faq-body"><div><p class="pt-3 leading-relaxed text-ink-soft" data-en="Call us. We keep room for urgent cases and will try to see you the same day.">Ligue para a clínica mais perto de si. Guardamos espaço para urgências e tentamos vê-lo no próprio dia.</p></div></div></details>
+          <details class="faq rounded-[var(--radius-field)] bg-surface px-6 py-5" data-reveal><summary class="flex items-center justify-between gap-6 text-[1.1rem] font-bold"><span data-en="Do you speak English?">Falam inglês?</span><span class="plus text-[1.6rem] font-normal" aria-hidden="true">+</span></summary><div class="faq-body"><div><p class="pt-3 leading-relaxed text-ink-soft" data-en="Yes, you can book and write to us in English.">Sim. Muitos dos nossos pacientes no Algarve são estrangeiros, e pode marcar e escrever-nos em inglês.</p></div></div></details>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="bg-deep py-20 text-white sm:py-24" aria-labelledby="end-title">
+      <div class="mx-auto flex max-w-frame flex-col items-start gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+        <h2 id="end-title" class="display max-w-[16ch] text-[clamp(2.3rem,5vw,4.3rem)] [text-wrap:balance]" data-split data-en="Start with an assessment.">Comece por uma avaliação.</h2>
+        <div class="flex flex-wrap gap-3"><a href="#marcar" data-open="consult" class="btn btn-alt px-7 py-4 text-[1.05rem]" data-en="Book an assessment">Marcar avaliação</a><a href="#" data-wa-link data-wa-text="Olá, gostaria de marcar uma avaliação." data-en-data-wa-text="Hello, I would like to book an assessment." target="_blank" rel="noopener" class="btn btn-ghost px-6 py-4 text-[1.05rem]">WhatsApp</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-deep py-12 text-white">
+    <div class="mx-auto max-w-frame px-5 sm:px-8">
+      <p class="display text-[1.4rem]">Harbour Dental</p>
+      <p class="mt-3 text-white/70">12 Harbour Road, Howth, Dublin 13 · <a href="tel:+35312345678">01 234 5678</a></p>
+      <p class="mt-6 text-[0.85rem] text-white/50"><span data-en="A demo by">Uma demonstração da</span> <a href="https://ax07.dev" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;pointer-events:auto">ax07.dev</a>. <span data-en="The clinic, people and details are made up, and nothing you enter is sent.">A clínica, as pessoas e os dados são inventados e nada do que escrever é enviado.</span></p>
+    </div>
+  </footer>
+
+  <nav data-ui class="mab fixed inset-x-3 bottom-3 z-40 flex items-center gap-2 rounded-[18px] bg-ink p-2 shadow-[0_18px_40px_-16px_rgb(0_0_0/.6)] md:hidden" aria-label="Ações rápidas" data-en-aria-label="Quick actions" data-mab>
+    <a href="#" data-wa-link target="_blank" rel="noopener" class="btn btn-ghost h-12 flex-1 text-[1rem]">WhatsApp</a>
+    <a href="#marcar" data-open="consult" class="btn btn-alt h-12 flex-[1.6] text-[1rem]" data-en="Book an assessment">Marcar avaliação</a>
+  </nav>
+
+  
+  <dialog class="sheet" aria-labelledby="c-title" data-dialog="consult">
+    <div class="sheet-scrim absolute inset-0" data-sheet-scrim></div>
+    <div class="sheet-panel flex flex-col overflow-hidden bg-ground text-ink" data-sheet-panel>
+      <div class="grab shrink-0 px-6 pt-3 sm:px-9 sm:pt-8" data-sheet-grab>
+        <div class="mx-auto mb-4 h-1.5 w-11 rounded-full bg-ink/15 sm:hidden" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-4">
+          <p id="c-title" class="display text-[1.6rem]" data-en="Book an assessment">Marcar avaliação</p>
+          <button type="button" class="btn grid h-11 w-11 place-items-center bg-surface-2 p-0" data-sheet-close aria-label="Fechar" data-en-aria-label="Close"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 3.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="mt-5 flex items-center gap-4"><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/10"><div class="progress-fill h-full rounded-full bg-accent" style="transform:scaleX(.25)" data-progress></div></div><p class="text-[0.9rem] text-ink-soft tnum" data-count>1 de 4</p></div>
+      </div>
+      <form class="flex min-h-0 flex-1 flex-col" novalidate>
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-4 pt-7 sm:px-9" data-lenis-prevent>
+          <div class="steps" data-steps>
+            <fieldset class="step is-active" data-step>
+              <legend class="display text-[1.8rem]" data-en="Which clinic?">Em que clínica?</legend>
+              <div class="mt-6 grid gap-2"><label class="opt cursor-pointer px-5 py-4"><input class="sr-only" type="radio" name="clinic" value="Howth" /><span class="block font-bold">Howth</span><span class="block text-[0.95rem] text-ink-soft">12 Harbour Road, Dublin 13</span></label>
+              </div>
+              <p class="error mt-3 hidden" data-error="clinic" data-en="Choose a clinic.">Escolha uma clínica.</p>
+            </fieldset>
+            <fieldset class="step is-future" data-step>
+              <legend class="display text-[1.8rem]" data-en="What are you looking for?">O que procura?</legend>
+              <div class="mt-6 grid gap-2">
+                <label class="opt cursor-pointer px-5 py-4"><input class="sr-only" type="radio" name="reason" value="Implantes" /><span data-en="Implants">Implantes</span></label>
+                <label class="opt cursor-pointer px-5 py-4"><input class="sr-only" type="radio" name="reason" value="Coroas / reabilitação" /><span data-en="Crowns or a whole new smile">Coroas ou um sorriso novo</span></label>
+                <label class="opt cursor-pointer px-5 py-4"><input class="sr-only" type="radio" name="reason" value="Urgência" /><span data-en="I am in pain (urgent)">Estou com dor (urgência)</span></label>
+                <label class="opt cursor-pointer px-5 py-4"><input class="sr-only" type="radio" name="reason" value="Consulta / higiene" /><span data-en="A check-up or cleaning">Consulta ou limpeza</span></label>
+                <label class="opt cursor-pointer px-5 py-4"><input class="sr-only" type="radio" name="reason" value="Outro" /><span data-en="Something else">Outro assunto</span></label>
+              </div>
+              <p class="mt-4 hidden rounded-[var(--radius-field)] bg-accent-soft px-5 py-4 font-bold" data-urgent><span data-en="In pain? Calling is quicker:">Com dor? Ligar é mais rápido:</span> <a class="tnum underline underline-offset-4" href="#" data-urgent-call></a></p>
+              <p class="error mt-3 hidden" data-error="reason" data-en="Choose the closest one.">Escolha a opção mais próxima.</p>
+            </fieldset>
+            <fieldset class="step is-future" data-step>
+              <legend class="display text-[1.8rem]" data-en="How can we reach you?">Como o podemos contactar?</legend>
+              <div class="mt-6 grid gap-4">
+                <div><label for="c-name" class="font-bold" data-en="Name">Nome</label><input id="c-name" name="name" autocomplete="name" class="field mt-2 w-full px-4 py-4" /><p class="error mt-1 hidden" data-error="name" data-en="Please add your name.">Indique o seu nome.</p></div>
+                <div><label for="c-phone" class="font-bold" data-en="Mobile">Telemóvel</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="912 345 678" class="field mt-2 w-full px-4 py-4 tnum" /><p class="error mt-1 hidden" data-error="phone" data-en="That number looks short.">Esse número parece curto.</p></div>
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+                <label class="flex cursor-pointer items-start gap-3 text-ink-soft"><input type="checkbox" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-[rgb(var(--c-accent))]" /><span data-en="I agree to be contacted to book the assessment. Your details are only used for this and are never shared.">Autorizo o contacto para marcar a avaliação. Os dados servem só para isso e nunca são partilhados.</span></label>
+                <p class="error -mt-2 hidden" data-error="consent" data-en="We need your OK to contact you.">Precisamos da sua autorização para o contactar.</p>
+              </div>
+            </fieldset>
+            <div class="step is-future" data-step role="group" aria-labelledby="c-done">
+              <h2 id="c-done" class="display text-[1.8rem]" data-done-title data-en="Request sent.">Pedido enviado.</h2>
+              <p class="mt-2 text-ink-soft" data-done-text data-en="We will contact you to arrange a day and time.">Entraremos em contacto consigo para combinar o dia e a hora.</p>
+              <p class="mt-2 hidden font-bold text-[#C62828]" data-send-failed data-en="It could not be sent from here. Send it on WhatsApp instead, it is ready to go:">Não foi possível enviar daqui. Envie pelo WhatsApp, a mensagem já está pronta:</p>
+              <pre class="mt-5 whitespace-pre-wrap rounded-[var(--radius-field)] bg-surface px-5 py-4 font-sans text-[1rem] leading-relaxed" data-summary></pre>
+              <p class="mt-6 font-bold" data-en="Rather talk now?">Prefere falar já?</p>
+              <div class="mt-3 grid gap-2 sm:grid-cols-2"><a href="#" target="_blank" rel="noopener" class="btn btn-line px-5 py-4" data-send="whatsapp">WhatsApp</a><a href="#" class="btn btn-line px-5 py-4 tnum" data-send="call"></a></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex shrink-0 items-center justify-between gap-3 px-6 pb-6 pt-3 sm:px-9 sm:pb-8">
+          <button type="button" class="btn px-4 py-3 text-ink-soft" data-back data-en="Back">Voltar</button>
+          <button type="submit" class="btn btn-ink px-7 py-4" data-next><span data-next-label data-review-label="Enviar pedido" data-en-data-review-label="Send request">Continuar</span></button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+  /* English: swap every data-en (text or simple markup) and data-en-<attribute>, before the shared scripts read the page */
+  (() => {
+    const html = document.documentElement, en = html.lang === 'en';
+    const sw = document.querySelector('[data-lang-switch]');
+    if (sw) { sw.textContent = en ? 'PT' : 'EN'; sw.href = en ? '?lang=pt' : '?lang=en'; sw.hreflang = sw.lang = en ? 'pt' : 'en'; }
+    if (!en) return;
+    document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.dataset.en; });
+    document.querySelectorAll('*').forEach(el => {
+      for (const a of [...el.attributes]) if (a.name.startsWith('data-en-')) el.setAttribute(a.name.slice(8), a.value);
+    });
+    const og = document.querySelector('meta[property="og:locale"]'); if (og) og.content = 'en_GB';
+  })();
+  </script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script src="/templates/harbour-dental/assets/core.js"></script>
+  <script src="/templates/harbour-dental/assets/sx/scenes.bundle.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const { $, $$, esc, CONFIG, waLink, reduce } = window.Clinic;
+    const C = CONFIG.raw, EN = document.documentElement.lang === 'en';
+    const t = v => (v && typeof v === 'object' && !Array.isArray(v) ? (EN ? v.en : v.pt) ?? v.pt : v);
+    const W = EN ? { open: 'Open now', closes: 'closes at', closed: 'Closed', opens: 'opens', today: 'today', tomorrow: 'tomorrow', call: 'Call', directions: 'Directions', mapOf: 'Map of the clinic in', lookFor: 'Look for this sign', ask: 'Call or message to book', hoursTbc: 'Opening hours on request', noReviews: 'New clinic: no Google reviews yet', reviews: 'Google reviews', days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], short: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], drag: 'Drag to compare before and after', before: 'Before', after: 'After' }
+                 : { open: 'Aberto agora', closes: 'fecha às', closed: 'Fechado', opens: 'abre', today: 'hoje', tomorrow: 'amanhã', call: 'Ligar', directions: 'Como chegar', mapOf: 'Mapa da clínica de', lookFor: 'Procure esta fachada', ask: 'Ligue ou envie mensagem para marcar', hoursTbc: 'Horário por marcação', noReviews: 'Clínica nova: ainda sem avaliações no Google', reviews: 'avaliações no Google', days: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'], short: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], drag: 'Arraste para comparar antes e depois', before: 'Antes', after: 'Depois' };
+    const hh = h => { const H = Math.floor(h), m = Math.round((h - H) * 60); return EN ? `${H}:${String(m).padStart(2, '0')}` : (m ? `${H}h${String(m).padStart(2, '0')}` : `${H}h`); };
+    // content built here arrives after the shared script started watching [data-reveal], so it gets its own watcher
+    const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    const reveal = root => $$('[data-reveal]:not(.is-in)', root).forEach(el => revealIO.observe(el));
+
+    /* ---------- results: one before/after slider per case ---------- */
+    const small = p => p.replace(/(\.\w+)$/, '-640$1');   // the 640 px copy beside each photograph
+    $('[data-cases]').innerHTML = (C.cases || []).map(c => `
+      <figure data-reveal>
+        <div class="ba" style="--x:50%">
+          <img src="${esc(c.before)}" srcset="${esc(small(c.before))} 640w, ${esc(c.before)} 1280w" sizes="(max-width: 1023px) 100vw, 620px" width="1280" height="480" loading="lazy" decoding="async" alt="${esc(W.before)}: ${esc(t(c.alt))}" />
+          <img class="ba-after" src="${esc(c.after)}" srcset="${esc(small(c.after))} 640w, ${esc(c.after)} 1280w" sizes="(max-width: 1023px) 100vw, 620px" width="1280" height="480" loading="lazy" decoding="async" alt="${esc(W.after)}: ${esc(t(c.alt))}" />
+          <span class="tag left-3 bg-ink/80 text-white">${esc(W.before)}</span><span class="tag right-3 bg-alt text-ink">${esc(W.after)}</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <span class="ba-knob" aria-hidden="true"><svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="${esc(W.drag)}" />
+        </div>
+        <figcaption class="mt-4 flex items-baseline justify-between gap-4"><span class="text-[1.1rem] font-bold">${esc(t(c.title))}</span><span class="shrink-0 text-[0.9rem] text-ink-soft">${EN ? 'Sample case' : 'Caso de exemplo'}</span></figcaption>
+      </figure>`).join('');
+    reveal($('[data-cases]'));
+    $$('.ba').forEach(ba => {
+      const input = $('input', ba);
+      const set = v => { ba.style.setProperty('--x', v + '%'); input.setAttribute('aria-valuetext', `${W.after} ${100 - v}%`); };
+      input.addEventListener('input', () => { ba.dataset.touched = '1'; set(+input.value); });
+      ba.__set = v => { if (ba.dataset.touched) return; input.value = v; set(v); };
+    });
+
+    /* ---------- treatments ---------- */
+    // one line drawing per treatment (24 × 24, drawn with the stroke as the card arrives)
+    const ICONS = {
+      implantes: '<path d="M8 3h8l-1 3H9z"/><path d="M9.5 6h5v10.5a2.5 2.5 0 0 1-5 0z"/><path d="M9.5 9.5l5-1.5M9.5 12.5l5-1.5M9.5 15.5l5-1.5"/>',
+      reabilitacao: '<path d="M3 9c3-3.5 15-3.5 18 0"/><path d="M4.5 9.5v3.5M8 8v4.5M12 7.5v5M16 8v4.5M19.5 9.5v3.5"/><path d="M6.5 13v7M17.5 13v7"/>',
+      coroas: '<path d="M6 4c2 0 3 1.5 6 1.5S16 4 18 4c2 0 3 2.5 2.5 5.5-.6 3.4-2 4.5-2.6 7.5L17 21h-2l-1-4.5h-4L9 21H7l-.9-4c-.6-3-2-4.1-2.6-7.5C3 6.5 4 4 6 4z"/>',
+      restauracoes: '<path d="M6 4c2 0 3 1.5 6 1.5S16 4 18 4c2 0 3 2.5 2.5 5.5-.6 3.4-2 4.5-2.6 7.5L17 21h-2l-1-4.5h-4L9 21H7l-.9-4c-.6-3-2-4.1-2.6-7.5C3 6.5 4 4 6 4z"/><path d="M9.5 8.5h5v3.5h-5z"/>',
+      urgencias: '<path d="M6 4c2 0 3 1.5 6 1.5S16 4 18 4c2 0 3 2.5 2.5 5.5-.6 3.4-2 4.5-2.6 7.5L17 21h-2l-1-4.5h-4L9 21H7l-.9-4c-.6-3-2-4.1-2.6-7.5C3 6.5 4 4 6 4z"/><path d="M13 7.5l-2.5 3.5h3L11 14.5"/>',
+      geral: '<path d="M4 20l9-9"/><path d="M13 11l2-2 4 4-2 2z"/><path d="M15 6.5l1.5-1.5M18 9.5l1.5-1.5M17 4.5l.5-1"/>',
+    };
+    // the booking form opens with the matching reason already chosen
+    const REASON = { implantes: 'Implantes', reabilitacao: 'Coroas / reabilitação', coroas: 'Coroas / reabilitação', urgencias: 'Urgência', geral: 'Consulta / higiene', restauracoes: 'Consulta / higiene' };
+    $('[data-treatments]').innerHTML = (C.treatments || []).map((tr, i) => { const [n, d] = EN ? tr.en : tr.pt; return `<li data-reveal style="--i:${i % 3}">
+      <a href="#marcar" class="tcard" data-open="consult" data-reason="${esc(REASON[tr.id] || 'Outro')}">
+        <span class="tcard-fill" aria-hidden="true"></span>
+        <svg class="tcard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(ICONS[tr.id] || ICONS.coroas).replace(/<path /g, '<path pathLength="1" ')}</svg>
+        <h3 class="display mt-8 text-[1.3rem]">${esc(n)}</h3>
+        <p class="mt-2 leading-relaxed">${esc(d)}</p>
+        <span class="tcard-go">${EN ? 'Book an assessment' : 'Marcar avaliação'}<svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></li>`; }).join('');
+    // a soft highlight follows the pointer across each card, like light on brushed metal
+    $$('.tcard').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`); }));
+    reveal($('[data-treatments]'));
+
+    /* ---------- reviews: Google's own topic counts and a quoted review ---------- */
+    const topics = C.reviewTopics || [], top = Math.max(1, ...topics.map(x => x.n));
+    if ($('[data-topics]')) $('[data-topics]').innerHTML = topics.map(x => `<li><div class="flex items-baseline justify-between gap-4"><span class="font-bold">${esc(t(x))}</span><span class="text-ink-soft tnum">${x.n} ${EN ? (x.n === 1 ? 'review' : 'reviews') : (x.n === 1 ? 'avaliação' : 'avaliações')}</span></div><div class="mt-2 h-2 overflow-hidden rounded-full bg-ink/10"><div class="topic-bar h-full rounded-full bg-accent" style="--w:${(x.n / top).toFixed(3)}"></div></div></li>`).join('');
+    const q = (C.reviews && C.reviews.items || [])[0];
+    if (!$('[data-quote]')) {} else if (q) { $('[data-quote]').textContent = `“${q.quote}”`; $('[data-quote-by]').innerHTML = `<span class="font-bold text-ink">${esc(q.name)}</span> · ${esc(q.detail)}`; } else $('[data-quote]').closest('figure').hidden = true;
+
+    /* ---------- the two clinics, each with a live status (opening hours with a lunch break) ---------- */
+    function now() {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: C.timeZone || 'Europe/Dublin', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+      return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), hour: +p.hour + +p.minute / 60 };
+    }
+    function status(hours) {
+      if (!hours) return null;
+      const { day, hour } = now();
+      const open = (hours[day] || []).find(([a, b]) => hour >= a && hour < b);
+      if (open) return { open: true, text: `${W.open} · ${W.closes} ${hh(open[1])}` };
+      for (let i = 0; i < 8; i++) {
+        const d = (day + i) % 7, next = (hours[d] || []).find(([a]) => i > 0 || a > hour);
+        if (next) return { open: false, text: `${W.closed} · ${W.opens} ${i === 0 ? W.today : i === 1 ? W.tomorrow : W.days[d]} ${EN ? 'at' : 'às'} ${hh(next[0])}` };
+      }
+      return { open: false, text: W.closed };
+    }
+    function hoursRows(hours) {
+      const groups = [];
+      [1, 2, 3, 4, 5, 6, 0].forEach(d => { const k = JSON.stringify(hours[d] || null), g = groups[groups.length - 1]; if (g && g.k === k) g.days.push(d); else groups.push({ k, days: [d], h: hours[d] }); });
+      return groups.map(g => `<div class="flex justify-between gap-4 py-2"><dt class="text-ink-soft">${g.days.length > 1 ? `${W.short[g.days[0]]}–${W.short[g.days[g.days.length - 1]]}` : W.short[g.days[0]]}</dt><dd class="text-right font-bold tnum">${g.h ? g.h.map(([a, b]) => `${hh(a)}–${hh(b)}`).join(' · ') : W.closed}</dd></div>`).join('');
+    }
+    const clinicsEl = $('[data-clinics]');
+    const statusHtml = c => { const st = status(c.hours); return `<span class="status-dot ${st && st.open ? 'is-open' : ''}" aria-hidden="true"></span>${esc(st ? st.text : W.ask)}`; };
+    clinicsEl.innerHTML = (C.clinics || []).map(c => {
+      const [lat, lng] = c.geo;
+      return `<article class="cl-card">
+        <div class="cl-media">
+          <iframe class="cl-map" src="https://www.google.com/maps?q=${lat},${lng}&z=16&hl=${EN ? 'en' : 'pt-PT'}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${esc(W.mapOf)} ${esc(c.city)}"></iframe>
+          ${c.photo ? `<figure class="cl-photo"><img src="${esc(c.photo)}" width="720" height="540" loading="lazy" decoding="async" alt="${esc(t(c.photoAlt))}" /><figcaption>${esc(W.lookFor)}</figcaption></figure>` : ''}
+        </div>
+        <div class="flex flex-1 flex-col p-7 sm:p-9">
+          <p class="eyebrow text-accent" data-ui>${esc(t(c.area))}</p>   
+          <h3 class="display mt-3 text-[clamp(2rem,3.6vw,2.9rem)]">${esc(c.city)}</h3>
+          <p class="mt-4 text-[1.05rem] leading-relaxed">${c.lines.map(esc).join('<br />')}</p>
+          ${c.how ? `<p class="cl-how mt-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${esc(t(c.how))}</span></p>` : ''}
+          <p class="mt-5 flex items-center gap-2.5 font-bold" data-status="${esc(c.id)}">${statusHtml(c)}</p>
+          ${c.hours ? `<dl data-ui class="mt-5 divide-y divide-ink/10 border-y border-ink/10">${hoursRows(c.hours)}</dl>` : `<p class="mt-5 border-y border-ink/10 py-3 text-ink-soft">${esc(W.hoursTbc)}</p>`}
+          ${c.access ? `<p class="mt-2 text-ink-soft">${esc(t(c.access))}</p>` : ''}
+          <div class="mt-auto flex flex-wrap gap-2 pt-7">
+            <a class="btn btn-accent px-6 py-3.5" href="tel:${esc(c.phone)}">${esc(W.call)} <span class="tnum">${esc(c.phoneLabel)}</span></a>
+            <a class="btn btn-line px-6 py-3.5" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" target="_blank" rel="noopener">${esc(W.directions)}</a>
+            ${c.whatsapp ? `<a class="btn btn-line px-6 py-3.5" href="${esc(waLink(EN ? `Hello, I would like to book at the ${c.city} clinic.` : `Olá, gostaria de marcar na clínica de ${c.city}.`))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+    // the open/closed line follows the clock; the rest of the card (and its map) stays put
+    setInterval(() => (C.clinics || []).forEach(c => { const el = clinicsEl.querySelector(`[data-status="${c.id}"]`); if (el) el.innerHTML = statusHtml(c); }), 60000);
+
+    /* ---------- "how it starts": the line fills as the section passes ---------- */
+    const how = $('[data-how]'), howFill = $('[data-how-fill]');
+    const howUpdate = () => { const r = how.getBoundingClientRect(); howFill.style.setProperty('--p', reduce.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height + innerHeight * 0.25)))); };
+    // the header keeps its dark look while a dark section (the hero, "how it starts", the last call, the footer) is under it
+    const nav = $('[data-nav]'), darks = $$('.bg-deep');
+    const navUpdate = () => { const y = nav.offsetHeight / 2; nav.classList.toggle('over-dark', darks.some(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; })); };
+    let ht = false; addEventListener('scroll', () => { if (!ht) { ht = true; requestAnimationFrame(() => { howUpdate(); navUpdate(); ht = false; }); } }, { passive: true }); howUpdate(); navUpdate();
+
+    /* ============================================================
+       Booking: clinic → reason → contact, sent to the clinic's Google Form.
+       ============================================================ */
+    const dlgEl = $('[data-dialog="consult"]'), B = C.booking || {}, F = B.fields || {};
+    const clinicOf = name => (C.clinics || []).find(c => c.city === name) || (C.clinics || [])[0];
+    let sent = false;
+    async function send(f) {
+      const clinic = f.get('clinic'), reason = f.get('reason'), name = String(f.get('name')).trim(), phone = window.Clinic.normalisePhone(String(f.get('phone')));
+      const body = new URLSearchParams();
+      // the clinic's form has only Nome and Telefone: unless it gains fields for them, clinic and reason ride with the name
+      body.set(F.name, F.clinic ? name : `${name} · ${clinic} · ${reason}${EN ? ' · EN' : ''}`);
+      body.set(F.phone, phone);
+      if (F.clinic) body.set(F.clinic, clinic);
+      if (F.reason) body.set(F.reason, reason);
+      // Google Forms answers without CORS headers: the request goes through, but the reply cannot be read
+      if (B.form) await fetch(B.form, { method: 'POST', mode: 'no-cors', body });
+      // and into the clinic's CMS (portal) inbox, when it is set up: the Google Form above keeps working either way
+      if (B.portal) fetch(B.portal, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ name, phone, reason, location: clinicOf(clinic)?.id || '', message: EN ? 'Booked in English' : '', website: String(f.get('website') || '') }) }).catch(() => {});
+      return { clinic, reason, name, phone };
+    }
+    const stepper = window.Clinic.stepper(dlgEl, {
+      validate(step, { fail, data }) {
+        if (step === 0 && !data.get('clinic')) return fail('clinic');
+        if (step === 1 && !data.get('reason')) return fail('reason');
+        if (step === 2) return window.Clinic.checkContact(dlgEl, fail);
+      },
+      onEnter(step) {
+        const f = new FormData(dlgEl.querySelector('form')), c = clinicOf(f.get('clinic'));
+        const urgent = $('[data-urgent]', dlgEl);
+        if (step === 1) { const call = $('[data-urgent-call]', dlgEl); call.href = 'tel:' + c.phone; call.textContent = c.phoneLabel; urgent.classList.toggle('hidden', f.get('reason') !== 'Urgência'); }
+        if (step !== 3 || sent) return;
+        sent = true;
+        const lines = [EN ? `Assessment request · ${c.city}` : `Pedido de avaliação · ${c.city}`, `${EN ? 'Reason' : 'Motivo'}: ${f.get('reason')}`, `${EN ? 'Name' : 'Nome'}: ${String(f.get('name')).trim()}`, `${EN ? 'Mobile' : 'Telemóvel'}: ${window.Clinic.normalisePhone(String(f.get('phone')))}`];
+        $('[data-summary]', dlgEl).textContent = lines.join('\n');
+        $('[data-send=whatsapp]', dlgEl).href = waLink(lines.join('\n'));
+        const call = $('[data-send=call]', dlgEl); call.href = 'tel:' + c.phone; call.textContent = `${W.call} ${c.phoneLabel}`;
+        const failed = $('[data-send-failed]', dlgEl), title = $('[data-done-title]', dlgEl), text = $('[data-done-text]', dlgEl);
+        failed.classList.add('hidden'); title.hidden = text.hidden = false;
+        send(f).catch(() => { failed.classList.remove('hidden'); title.hidden = text.hidden = true; });
+      },
+    });
+    let preset = '';   // a treatment card opens the form with its reason already chosen
+    const dialog = window.Clinic.dialog(dlgEl, { onOpen: (_, trigger) => {
+      if (sent) { dlgEl.querySelector('form').reset(); sent = false; }
+      preset = (trigger && trigger.dataset && trigger.dataset.reason) || '';
+      const r = preset && dlgEl.querySelector(`input[name=reason][value="${preset}"]`); if (r) r.checked = true;
+      stepper.clear(); stepper.go(0, { focus: false });
+    } });
+    dlgEl.querySelector('form').addEventListener('change', e => {
+      if (e.target.name === 'clinic' && stepper.step === 0) setTimeout(() => stepper.go(preset && preset !== 'Urgência' ? 2 : 1), 220);
+      if (e.target.name === 'reason') { const urgent = e.target.value === 'Urgência'; $('[data-urgent]', dlgEl).classList.toggle('hidden', !urgent); if (!urgent && stepper.step === 1) setTimeout(() => stepper.go(2), 220); }
+    });
+    document.addEventListener('click', e => { const tr = e.target.closest('[data-open="consult"]'); if (!tr) return; e.preventDefault(); dialog.open(tr); });
+    window.Clinic.formatPhoneInput($('#c-phone'));
+
+    /* ============================================================
+       Page-wide motion (GSAP arrives with defer, so this waits for it)
+       ============================================================ */
+    addEventListener('DOMContentLoaded', () => {
+      if (!window.gsap || !window.ScrollTrigger || reduce.matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const ph = matchMedia('(max-width: 767px)').matches;
+      // the dark sections, the 3D stage and the clinics open from an inset card to the full width as they arrive
+      $$('#tecnologia, #como, #implantes, #clinicas, main > section.bg-deep:last-of-type').forEach(sec => {
+        gsap.fromTo(sec, { clipPath: `inset(0% ${ph ? 3 : 4}% 0% ${ph ? 3 : 4}% round ${ph ? 22 : 34}px)` },
+          { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 30%', scrub: true } });
+      });
+      // the section words under each heading drift a little slower than the page, so the page has depth
+      $$('main > section:not(.sx) .max-w-frame > .grid > p, main > section:not(.sx) h2 + p').forEach(p =>
+        gsap.fromTo(p, { y: 28 }, { y: -12, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } }));
+      // the before/after sliders are drawn across by the scroll, until someone takes hold of one
+      $$('.ba').forEach(ba => ScrollTrigger.create({ trigger: ba, start: 'top 92%', end: 'bottom 45%', scrub: true,
+        onUpdate: s => ba.__set && ba.__set(Math.round(88 - s.progress * 50)) }));
+      // reading progress along the bottom edge of the header
+      const bar = $('[data-read]');
+      if (bar) ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => bar.style.transform = `scaleX(${s.progress.toFixed(4)})` });
+    });
+  })();
+  </script>
+</body>
+</html>

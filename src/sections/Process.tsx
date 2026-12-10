@@ -78,10 +78,10 @@ export function Process() {
   const ref = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={section} id="process" className="relative h-[340vh] max-lg:h-[400vh]">
+    <section ref={section} id="process" className="relative h-[240vh] max-lg:h-[280vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center-safe overflow-hidden gutter pb-4 pt-20">
       <div className="relative isolate mx-auto w-full max-w-6xl">
-        <Eyebrow index="04" className="mb-3 sm:mb-5">
+        <Eyebrow index="05" className="mb-3 sm:mb-5">
           Your free preview
         </Eyebrow>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
@@ -168,7 +168,7 @@ function PreviewActions({ className = '' }: { className?: string }) {
   return (
     <div className={`flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 lg:flex-col lg:items-start lg:gap-3 xl:flex-row xl:items-center xl:gap-5 ${className}`}>
       <a onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-        Get your free 48h preview
+        Show me my site
       </a>
       <a
         href={EXAMPLE.url}

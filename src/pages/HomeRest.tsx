@@ -10,9 +10,9 @@ export default function HomeRest() {
   return (
     <>
       <Work />
+      <Pricing />
       <Process />
       <Proof />
-      <Pricing />
       <Faq />
       <FinalCta />
     </>

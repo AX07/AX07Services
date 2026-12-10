@@ -11,7 +11,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 const links = [
   { id: 'showcase', label: 'See it work' },
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Work', path: '/work' },
   { id: 'process', label: 'Free preview' },
   { id: 'features', label: 'Features' },
   { id: 'pricing', label: 'Pricing' },
@@ -81,7 +81,7 @@ export function Nav() {
       }`}
     >
       <nav
-        className={`flex w-full ${WIDE.bar} items-center justify-between gap-4 rounded-full border px-2 py-2 pl-4 transition-[background-color,border-color,box-shadow] duration-500 ${
+        className={`nav-bar flex w-full ${WIDE.bar} items-center justify-between gap-4 rounded-full border px-2 py-2 pl-4 transition-[background-color,border-color,box-shadow] duration-500 ${
           scrolled || open ? 'glass' : 'border-transparent bg-transparent'
         }`}
         aria-label="Main"
@@ -94,13 +94,18 @@ export function Nav() {
         <ul className={`hidden items-center gap-1 whitespace-nowrap ${WIDE.list}`}>
           {links.map((l) => (
             <li key={l.id} className="relative">
-              {active === l.id && (
+              {(l.path ? path === l.path : active === l.id) && (
                 <motion.span
                   layoutId="nav-active"
                   transition={SPRING}
                   className="absolute inset-0 rounded-full bg-fg/[0.07]"
                 />
               )}
+              {l.path ? (
+                <a {...linkProps(l.path)} className={`relative rounded-full px-3.5 py-2 text-sm transition-colors duration-200 hover:text-fg ${path === l.path ? 'text-fg' : 'text-muted'}`}>
+                  {l.label}
+                </a>
+              ) : (
               <button
                 type="button"
                 onClick={() => goToSection(l.id)}
@@ -110,6 +115,7 @@ export function Nav() {
               >
                 {l.label}
               </button>
+              )}
             </li>
           ))}
           {pages.map((pg) => (
@@ -129,7 +135,7 @@ export function Nav() {
           <LangToggle />
           <ThemeToggle />
           <a onClick={openQuiz} href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className={`btn btn-primary !min-h-[40px] whitespace-nowrap !px-5 text-sm ${WIDE.button}`}>
-            Free preview
+            Show me my site
           </a>
           <button
             type="button"
@@ -192,7 +198,7 @@ export function Nav() {
             }}
             className="btn btn-primary mt-2 w-full"
           >
-            Get your free preview
+            Show me my site
           </a>
         </motion.div>
       )}

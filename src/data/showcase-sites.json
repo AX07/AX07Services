@@ -1,0 +1,134 @@
+[
+  {
+    "id": "cipla",
+    "name": "Cipla",
+    "kind": {
+      "en": "Concept · Pharmaceutical",
+      "es": "Concepto · Farmacéutica",
+      "pt": "Conceito · Farmacêutica"
+    },
+    "line": {
+      "en": "A concept for a pharmaceutical company’s website.",
+      "es": "Un concepto de web para una farmacéutica.",
+      "pt": "Um conceito de website para uma farmacêutica."
+    }
+  },
+  {
+    "id": "vice-city",
+    "name": "Vice City",
+    "kind": {
+      "en": "In-house concept",
+      "es": "Concepto propio",
+      "pt": "Conceito próprio"
+    },
+    "line": {
+      "en": "Our own neon concept site, built to show what a scroll can do.",
+      "es": "Nuestro propio concepto de neón, para mostrar lo que puede hacer el desplazamiento.",
+      "pt": "O nosso conceito de néon, para mostrar o que o deslizar pode fazer."
+    }
+  },
+  {
+    "id": "el-fuerte",
+    "name": "El Fuerte Marbella",
+    "url": "/elfuerte",
+    "kind": {
+      "en": "Hotel",
+      "es": "Hotel",
+      "pt": "Hotel"
+    },
+    "line": {
+      "en": "A day at the hotel, from first light to dinner, told as you scroll.",
+      "es": "Un día en el hotel, del amanecer a la cena, contado al desplazarse.",
+      "pt": "Um dia no hotel, do amanhecer ao jantar, contado ao deslizar."
+    }
+  },
+  {
+    "id": "algarve-magic-games",
+    "name": "Algarve Magic Games",
+    "url": "https://algarve-magic-games.vercel.app/",
+    "kind": {
+      "en": "Games shop",
+      "es": "Tienda de juegos",
+      "pt": "Loja de jogos"
+    },
+    "line": {
+      "en": "A card and games shop, set out like a card table.",
+      "es": "Una tienda de cartas y juegos, dispuesta como una mesa de partida.",
+      "pt": "Uma loja de cartas e jogos, disposta como uma mesa de jogo."
+    }
+  },
+  {
+    "id": "tneo",
+    "name": "TNEO San Pablo",
+    "url": "https://tneo-showcase.vercel.app/",
+    "kind": {
+      "en": "Music artist",
+      "es": "Artista musical",
+      "pt": "Artista musical"
+    },
+    "line": {
+      "en": "A rapper’s showcase: music, story and look on one page.",
+      "es": "El escaparate de un rapero: música, historia e imagen en una página.",
+      "pt": "A montra de um rapper: música, história e imagem numa página."
+    }
+  },
+  {
+    "id": "glowideo-ai",
+    "name": "Glowideo.ai",
+    "kind": {
+      "en": "AI video studio",
+      "es": "Estudio de vídeo con IA",
+      "pt": "Estúdio de vídeo com IA"
+    },
+    "line": {
+      "en": "An AI video studio, with its films playing as you scroll.",
+      "es": "Un estudio de vídeo con IA, con sus piezas en marcha al desplazarse.",
+      "pt": "Um estúdio de vídeo com IA, com os filmes a passar ao deslizar."
+    }
+  },
+  {
+    "id": "homepilot",
+    "name": "HomePilot",
+    "url": "https://homepilot-concept.vercel.app/",
+    "kind": {
+      "en": "Property app",
+      "es": "Aplicación inmobiliaria",
+      "pt": "Aplicação imobiliária"
+    },
+    "line": {
+      "en": "A glass-style page for an app that shows what a home really costs.",
+      "es": "Una página de estilo cristal para una app que muestra el coste real de una casa.",
+      "pt": "Uma página em estilo vidro para uma app que mostra o custo real de uma casa."
+    }
+  },
+  {
+    "id": "coheresencia",
+    "name": "Coheresencia",
+    "url": "https://coheresencia.vercel.app/",
+    "kind": {
+      "en": "Movement and breathwork",
+      "es": "Movimiento y respiración",
+      "pt": "Movimento e respiração"
+    },
+    "line": {
+      "en": "Courses in movement, breath and inner work, written in Spanish.",
+      "es": "Cursos de movimiento, respiración y trabajo interno.",
+      "pt": "Cursos de movimento, respiração e trabalho interior, em espanhol."
+    }
+  },
+  {
+    "id": "dublin-renovation",
+    "name": "Dublin Renovation Experts",
+    "url": "https://dublin-renovation-experts.vercel.app/",
+    "kind": {
+      "en": "Builder",
+      "es": "Constructora",
+      "pt": "Construção"
+    },
+    "line": {
+      "en": "Renovations and extensions in Dublin, priced line by line.",
+      "es": "Reformas y ampliaciones en Dublín, presupuestadas partida a partida.",
+      "pt": "Remodelações e ampliações em Dublin, orçamentadas linha a linha."
+    }
+  }
+]

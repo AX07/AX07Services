@@ -48,7 +48,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="btn btn-primary mt-6 !min-h-[44px] text-[14px]"
             >
-              Get your free 48h preview
+              Show me my site
             </a>
           </div>
 

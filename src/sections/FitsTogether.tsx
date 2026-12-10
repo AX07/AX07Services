@@ -2,8 +2,6 @@ import { useRef, useState, type ReactNode } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, type MotionValue } from 'motion/react';
 import { useRange } from '../lib/motion';
 import { Eyebrow, Headline, Reveal } from '../components/Reveal';
-import { TECH } from '../data/tech';
-import { LogoStrip } from '../components/LogoStrip';
 import { StepBar } from '../components/StepBar';
 
 /**
@@ -56,7 +54,7 @@ export function FitsTogether() {
   const allOn = step === STEPS - 1;
 
   return (
-    <section ref={ref} id="features" className="relative h-[500vh]">
+    <section ref={ref} id="features" className="relative h-[300vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center-safe overflow-hidden gutter pb-3 pt-20">
       <div className="mx-auto w-full max-w-6xl">
         <Eyebrow index="01" className="mb-5 lg:[@media(max-height:900px)]:mb-3">
@@ -171,8 +169,8 @@ export function FitsTogether() {
         {/* Where the pinned section is */}
         {!reduce && <StepBar steps={STEPS} active={step} className="mt-4 sm:mt-6" />}
 
-        {/* What we build with */}
-        <LogoStrip label="Built with" items={TECH} className="mt-5 sm:mt-8" />
+        
+        
       </div>
       </div>
     </section>

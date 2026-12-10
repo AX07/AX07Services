@@ -150,8 +150,8 @@ const PROJECTS: readonly {
     title: 'Albania Fácil',
     place: 'Tirana & Riviera',
     kind: 'Tour operator',
-    stat: '€4.2K',
-    statLabel: 'in sales in the first 14 days',
+    stat: '3D',
+    statLabel: 'route previews with WhatsApp booking',
     quote: 'The 3D route previews gave our brand instant authority.',
     author: 'Kreshnik B., founder',
     url: 'https://albania-facil.vercel.app/',
@@ -266,7 +266,7 @@ export const plans = [
     price: '€740',
     was: '€1,270',
     cadence: 'one-time build',
-    extra: 'First year of hosting, sign-in, database and certificates included. Then €47/month, or take the code and host it yourself.',
+    extra: 'First year of hosting, sign-in, database and certificates included. Then €47/month to stay on our hosting, or host it yourself.',
     pitch: 'For businesses that want the code in their hands from day one.',
     features: [
       'Custom design and build, from a blank page',
@@ -286,7 +286,7 @@ export const plans = [
     price: '€67',
     was: '€174',
     cadence: 'a month',
-    extra: '€0 upfront. After a year, €47/month, or take the code and host it yourself. Cancel any time.',
+    extra: '€0 upfront. Cancel any time and the site comes down. After 12 months the code is yours: €47/month on our hosting, or host it yourself.',
     pitch: 'Everything included, nothing to pay before launch. We host it, run it and keep improving it.',
     features: [
       'Everything in the one-time build',
@@ -294,7 +294,7 @@ export const plans = [
       'Quarterly speed and conversion reviews',
       'Priority line to the developer who built it',
       'Hosting, security and global CDN included',
-      'Own the code after 12 months (cancel earlier and we keep hosting it)',
+      'Own the code after 12 months (cancel earlier and the site comes down)',
     ],
     cta: 'Start with €0 upfront',
     message: "Hi Alex, I'd like to start the €67/month partnership with €0 upfront.",
@@ -320,11 +320,11 @@ export const faqs: readonly Faq[] = [
     parts: [
       {
         lead: 'One-time build (€740):',
-        text: 'You pay €740 once and own full rights to the site code immediately. Your first year of hosting, sign-in, database and certificates is included. After that, keep our €47/mo management plan, or take the full source code and host it on your own servers. No hidden transfer fees or penalties.',
+        text: 'You pay €740 once and own full rights to the site code immediately. Your first year of hosting, sign-in, database and certificates is included. After that, keep our €47/mo management plan, or take the full source code and host it on your own servers. No hidden transfer fees or penalties. If you stop paying for hosting and don’t move it, the site goes offline.',
       },
       {
         lead: 'Monthly Partnership (€67/mo):',
-        text: 'Zero upfront and all-inclusive: the full cost is spread into manageable monthly payments over 12 months. During that time we fully host, update and manage the site for you. Once your 12-month partnership is fulfilled, full code ownership transfers to you, and you can move to our light maintenance plan (€47/mo) or export your site files to host them yourself.',
+        text: 'Zero upfront and all-inclusive: the full cost is spread into manageable monthly payments over 12 months. During that time we fully host, update and manage the site for you. Once your 12-month partnership is fulfilled, full code ownership transfers to you, and you can move to our light maintenance plan (€47/mo) or export your site files to host them yourself. If you cancel before then, the site comes down. After the 12 months, if you stop paying and don’t host it yourself, it goes offline.',
       },
     ],
   },

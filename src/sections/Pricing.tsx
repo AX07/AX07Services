@@ -1,13 +1,14 @@
+import { localePath } from '../i18n';
 import { Eyebrow, Headline, Reveal, RevealGroup, RevealItem } from '../components/Reveal';
 import { plans, whatsappLink } from '../lib/content';
-import { WaveBackdrop } from '../components/WaveBackdrop';
+import { useAx } from '../lib/ax';
 
 export function Pricing() {
+  const ref = useAx<HTMLElement>();
   return (
-    <section id="pricing" className="relative isolate gutter section-y">
-      <WaveBackdrop fade="both" className="inset-y-0 opacity-60" />
+    <section ref={ref} id="pricing" className="gutter section-y [--ax-accent:#047857] [--ax-accent-2:#10b981] [--ax-font:var(--font-sans)]">
       <div className="mx-auto max-w-6xl">
-        <Eyebrow index="06" className="mb-5">
+        <Eyebrow index="04" className="mb-5">
           Pricing
         </Eyebrow>
         <Headline
@@ -17,6 +18,9 @@ export function Pricing() {
         <Reveal className="mt-6 max-w-xl text-body text-muted">
           The 48-hour preview is free either way. You only choose a plan once you’ve seen your site working on your own phone.
         </Reveal>
+        <Reveal className="mt-3 max-w-xl text-body text-fg">
+          A custom-built site from a studio typically costs €2,500 to €8,000 or more.
+        </Reveal>
 
         <RevealGroup stagger={0.08} className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {plans.map((plan) => (
@@ -25,14 +29,8 @@ export function Pricing() {
               // The field closes the page's argument by outlining the plan we recommend, in green
               data-scene-target={plan.featured ? 'pricing' : undefined}
               data-scene-tint={plan.featured ? '1' : undefined}
-              className={`card relative flex flex-col p-8 sm:p-10 ${plan.featured ? '!border-accent/40' : ''}`}
+              className={`flex flex-col p-8 sm:p-10 ${plan.featured ? 'ax-card text-fg' : 'ax-glass [--ax-ink:var(--color-fg)] [--ax-tint:var(--glass-bg)] [--ax-edge:var(--color-line-strong)]'}`}
             >
-              {plan.featured && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(80%_60%_at_100%_0%,rgba(16,185,129,0.10),transparent)]"
-                />
-              )}
               <div className="relative flex items-center justify-between gap-4">
                 <h3 className="font-display text-title">{plan.name}</h3>
                 {plan.featured && (
@@ -66,13 +64,16 @@ export function Pricing() {
                 href={whatsappLink(plan.message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`btn relative mt-10 w-full ${plan.featured ? 'btn-primary' : 'btn-quiet'}`}
+                className="btn btn-primary relative mt-10 w-full"
               >
                 {plan.cta}
               </a>
             </RevealItem>
           ))}
         </RevealGroup>
+        <p className="mt-8 text-center text-[15px]">
+          <a href={localePath('/website-cost')} className="text-muted underline underline-offset-4 hover:text-fg">Compare website prices</a>
+        </p>
       </div>
     </section>
   );

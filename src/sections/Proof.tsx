@@ -75,11 +75,11 @@ export function Proof() {
   };
 
   return (
-    <section ref={ref} id="proof" className={`relative isolate ${pinned ? 'h-[360vh]' : 'gutter section-y'}`}>
+    <section ref={ref} id="proof" className={`relative isolate ${pinned ? 'h-[240vh]' : 'gutter section-y'}`}>
       <div className={pinned ? 'sticky top-0 flex h-[100svh] flex-col justify-center-safe overflow-hidden gutter pt-20' : ''}>
       <div className="mx-auto w-full max-w-6xl">
-        <Eyebrow index="05" className="mb-5">
-          Proof, not promises
+        <Eyebrow index="06" className="mb-5">
+          Speed check
         </Eyebrow>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
           <Headline
@@ -87,7 +87,7 @@ export function Proof() {
             className="display max-w-3xl text-display-2"
           />
           <Reveal delay={0.1} className="max-w-xl text-body text-muted">
-            Customers searching on their phone don’t wait for a slow page. They go back to Google and ring the next result. Run
+            Run
             your own site against ours.
           </Reveal>
         </div>

@@ -5,6 +5,7 @@ import { EASE_OUT } from '../components/Reveal';
 import { linkProps } from '../lib/router';
 import { SPRING } from '../lib/tokens';
 import { ensureAbsoluteUrl, getClientBySlug } from '../lib/clients';
+import { TEMPLATE_DEMOS } from '../data/template-demos';
 import { projects, whatsappLink, workReturnPath } from '../lib/content';
 
 /**
@@ -68,10 +69,12 @@ export function DemoPage({ slug }: { slug: string }) {
     };
   }, [hideSoon, collapse]);
 
+  const template = TEMPLATE_DEMOS[slug];
   const project = useMemo(() => {
+    if (template) return { title: template.title, url: template.url };
     if (new URLSearchParams(window.location.search).get('view') !== 'work') return undefined;
     return projects.find((p) => p.id === slug);
-  }, [slug]);
+  }, [slug, template]);
 
   const client = useMemo(() => {
     if (project) return { name: project.title, url: project.url, phone: '' };
@@ -92,7 +95,8 @@ export function DemoPage({ slug }: { slug: string }) {
         t('Hi Alex, I’ve reviewed the preview for {name} at ax07.dev/demo/{slug} and I’d like to talk about launching it.', { name: client.name, slug }),
       )}`;
   // Portfolio visitors came from our own pages: back returns them to where they were
-  const back = project ? linkProps(workReturnPath()) : linkProps('/');
+  // a template demo goes back to its business page, a static file, so a plain link
+  const back = template ? { href: template.back } : project ? linkProps(workReturnPath()) : linkProps('/');
 
   return (
     <div className="fixed inset-0 bg-night">

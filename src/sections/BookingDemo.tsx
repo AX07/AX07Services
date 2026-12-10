@@ -162,7 +162,7 @@ export function BookingDemo() {
 
   const cta = (
     <a href={whatsappLink(CTA_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full sm:w-auto">
-      Get this for your business
+      Show me my site
     </a>
   );
 
@@ -173,7 +173,7 @@ export function BookingDemo() {
   );
 
   return (
-    <section ref={ref} id="showcase" className="relative h-[330vh] sm:h-[300vh]">
+    <section ref={ref} id="showcase" className="relative h-[240vh]">
       <div className="sticky top-0 flex h-[100svh] items-center-safe overflow-hidden">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-3 px-5 pb-3 pt-[5.5rem] sm:gap-5 sm:px-6 sm:pt-24 lg:grid-cols-[0.82fr_1.3fr] lg:gap-10 lg:pt-24">
           {/* Copy */}
@@ -417,7 +417,7 @@ function Ax07Site({ m, p, cardRef }: { m: boolean; p: MotionValue<number>; cardR
             <span>See it work</span>
             <span>Pricing</span>
             <span>About</span>
-            <span className="rounded-full bg-fg px-5 py-2.5 font-medium text-on-fg">Free preview</span>
+            <span className="rounded-full bg-fg px-5 py-2.5 font-medium text-on-fg">Show me my site</span>
           </div>
         )}
       </div>
@@ -429,14 +429,14 @@ function Ax07Site({ m, p, cardRef }: { m: boolean; p: MotionValue<number>; cardR
           Independent web studio · Ireland & the Algarve
         </p>
         <h3 className={`display mx-auto mt-4 max-w-[60rem] text-balance ${m ? 'text-[38px] leading-[1.05]' : 'text-[54px] leading-[1.03]'}`}>
-          We build custom web experiences <span className="accent-serif text-accent">that convert.</span>
+          Websites your customers <span className="accent-serif text-accent">can book from.</span>
         </h3>
         <p className={`mx-auto mt-5 max-w-[36rem] text-pretty text-muted ${m ? 'text-[16px]' : 'text-[19px]'}`}>
           Websites with a booking system built in. One tap opens WhatsApp, a real person answers, and every booking lands in your
           dashboard.
         </p>
         <div className={`mt-8 flex justify-center gap-3 ${m ? 'flex-col' : ''}`}>
-          <span className="btn btn-primary">Get your free 48h preview</span>
+          <span className="btn btn-primary">Show me my site</span>
           <span className="btn btn-quiet">See plans</span>
         </div>
       </div>

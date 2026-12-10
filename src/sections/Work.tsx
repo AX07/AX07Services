@@ -69,7 +69,7 @@ export function Work() {
           Selected work
         </Eyebrow>
         <div className="flex items-end justify-between gap-6">
-          <Headline text={[{ text: 'Work that pays' }, { text: 'for itself.' }]} className="display text-display-2" />
+          <Headline text={[{ text: 'Sites we’ve built,' }, { text: 'and what they did.' }]} className="display text-display-2" />
           <a {...linkProps('/work')} className="btn btn-quiet !min-h-[40px] shrink-0 !px-4 text-[14px]">
             All work →
           </a>

@@ -32,7 +32,7 @@ const PHONE_LAYOUT: Record<string, [number, keyof typeof TIER]> = {
   'vision-publicidade': [8, 'big'],
   'studio-gabriele-alves': [8, 'big'],
   templates: [8, 'big'],
-  realestate: [9, 'big'],
+  showcase: [9, 'big'],
   'vice-city': [10, 'big'],
   cipla: [11, 'big'],
 };
@@ -86,13 +86,12 @@ export function WorkPage() {
         <Headline
           as="h1"
           trigger="mount"
-          text={[{ text: 'Built for speed.' }, { text: 'Built for bookings.', className: 'text-muted' }]}
+          text={[{ text: 'Built for speed.' }, { text: 'Built for bookings.', className: 'text-accent' }]}
           className="display max-w-3xl text-display-1"
         />
         <Reveal delay={0.2}>
           <p className="mt-6 max-w-xl text-body text-muted">
-            Every site here started from a blank page, was previewed by the owner within 48 hours, and sends customers straight to
-            the business instead of a booking platform.
+            Client sites, website previews and our own concepts, each designed from a blank page.
           </p>
         </Reveal>
 
@@ -106,9 +105,9 @@ export function WorkPage() {
               className="relative cursor-pointer rounded-full px-4 py-2 text-[14px] transition-colors"
             >
               {filter === f.id && (
-                <motion.span layoutId="work-filter" transition={SPRING} className="absolute inset-0 rounded-full bg-fg" />
+                <motion.span layoutId="work-filter" transition={SPRING} className="absolute inset-0 rounded-full bg-accent" />
               )}
-              <span className={`relative ${filter === f.id ? 'text-on-fg' : 'text-muted hover:text-fg'}`}>{f.label}</span>
+              <span className={`relative ${filter === f.id ? 'font-semibold text-on-accent' : 'text-muted hover:text-fg'}`}>{f.label}</span>
             </button>
           ))}
         </Reveal>
@@ -127,23 +126,23 @@ export function WorkPage() {
                 {/* A static page in public/templates (scripts/add-showcase.mjs), so a plain link */}
                 <WorkTile
                   href={localePath('/templates')}
-                  kind={t('Concept templates · Thirteen businesses')}
+                  kind={t('Concept templates · Fifteen businesses')}
                   title={t('Website showcase')}
-                  stat={t('Thirteen sites that move as you scroll')}
+                  stat={t('Fifteen sites that move as you scroll')}
                   art={<ReelVideo id="templates" title={t('Website showcase')} className="absolute inset-0" />}
                   className="h-full"
                 />
               </motion.div>
             )}
             {(filter === 'all' || filter === 'in-house') && (
-              <motion.div key="realestate" layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.5, ease: EASE_OUT }} {...placed('realestate', 'md:col-span-full md:row-span-2')}>
-                {/* A static page in public/realestate, so a plain link, not the in-app router */}
+              <motion.div key="showcase" layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.5, ease: EASE_OUT }} {...placed('showcase', 'md:col-span-full md:row-span-2')}>
+                {/* A static page in public/showcase (scripts/make-showcase-page.mjs), so a plain link */}
                 <WorkTile
-                  href="/realestate"
-                  kind={t('Concept templates · Real estate')}
-                  title={t('Real estate showcase portfolio')}
-                  stat={t('Three openings and moving listing videos')}
-                  art={<ReelVideo id="realestate" title={t('Real estate showcase portfolio')} className="absolute inset-0" />}
+                  href={localePath('/showcase')}
+                  kind={t('Built by ax07 · Websites')}
+                  title={t('Showcase')}
+                  stat={t('More websites we have designed and built')}
+                  art={<ReelVideo id="showcase" title={t('Showcase')} className="absolute inset-0" />}
                   className="h-full"
                 />
               </motion.div>
