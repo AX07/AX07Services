@@ -54,8 +54,8 @@ window.FX = {
     const draw = blindScene(s, a, p => ({ tilt: 1 - seg(p, .52, .76), lift: 1 - seg(p, .24, .62), push: 1 - seg(p, .05, .6), dusk: seg(p, 0, .3) * .8 }));
     const end = s.el('div', 'end', `<a class="btn solid" href="${BOOK}">Book your stay</a>
       <p><a href="tel:+34951562004">+34 951 562 004</a><a href="https://api.whatsapp.com/send?phone=34676409755">WhatsApp</a><a href="https://www.instagram.com/elfuertemarbella/">Instagram</a></p>
-      <small>Showcase concept by AX07.DEV. Not the official website. Photography and film belong to El Fuerte Marbella, Soleo and Kena.</small>
-      <img class="maker" src="/elfuerte/shared/ax07-mark.png" alt="AX07.DEV" width="30" height="28">`);
+      <small>Showcase concept by <a href="https://ax07.dev" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;pointer-events:auto">AX07.DEV</a>. Not the official website. Photography and film belong to El Fuerte Marbella, Soleo and Kena.</small>
+      <a href="https://ax07.dev" target="_blank" rel="noopener" style="pointer-events:auto"><img class="maker" src="/elfuerte/shared/ax07-mark.png" alt="AX07.DEV" width="30" height="28"></a>`);
     s.copy.append(end);
     return { rest: 1, play: draw.play, update(p) {
       draw.update(p);
