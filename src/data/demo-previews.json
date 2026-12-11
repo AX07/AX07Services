@@ -6,5 +6,13 @@
     "name": "Clínica Veterinaria La Pantera Rosa",
     "title": "Clínica Veterinaria La Pantera Rosa | Website preview",
     "description": "Vets for your dog and your cat, in Estepona. A preview of the new website, prepared by ax07.dev."
+  },
+  {
+    "slug": "invictus",
+    "site": "https://invictus-barber-concept.vercel.app/",
+    "locale": "pt_PT",
+    "name": "Invictus Barbearia",
+    "title": "Invictus Barbearia | Proposta de site",
+    "description": "Barbearia em Tavira: escolhe o teu barbeiro e marca online. Proposta de site preparada pela ax07.dev."
   }
 ]

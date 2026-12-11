@@ -52,5 +52,14 @@
     "whatsappNumber": "+353894419127",
     "marketTier": "Algarve (€500)",
     "createdAt": "2026-09-20T14:00:00.000Z"
+  },
+  {
+    "slug": "invictus",
+    "name": "Invictus Barbearia",
+    "stagingUrl": "https://invictus-barber-concept.vercel.app",
+    "bookingUrl": "https://invictus-barber-concept.vercel.app/#marcar",
+    "whatsappNumber": "+353894419127",
+    "marketTier": "Algarve",
+    "createdAt": "2026-12-11T18:00:00.000Z"
   }
 ]
