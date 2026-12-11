@@ -39,8 +39,9 @@ export function Hero() {
           style={{ opacity: introOpacity, y: introY }}
           className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 pt-[9svh] text-center sm:pt-[10svh]"
         >
+          {/* The slot gives up height on short screens so the review below stays on screen */}
           {/* The one big moment: the particle logo assembles large in this slot, above a single line and a single button */}
-          <div id="hero-logo-slot" aria-hidden="true" className="h-[20svh] w-full sm:h-[32svh] lg:h-[36svh]" />
+          <div id="hero-logo-slot" aria-hidden="true" className="h-[clamp(80px,calc(100svh-530px),20svh)] w-full sm:h-[clamp(100px,calc(100svh-530px),32svh)] lg:h-[clamp(100px,calc(100svh-530px),36svh)]" />
 
           {/* Intro copy rises in with CSS, so it plays from first paint even while scripts are still busy */}
           <Headline
@@ -75,7 +76,7 @@ export function Hero() {
 
         {/* Beat 2: the logo becomes a dashboard in the left half (above on phones) while the problem lands beside it */}
         <div className="pointer-events-none absolute inset-0 z-10 mx-auto grid max-w-6xl grid-rows-[auto_1fr] gutter pt-[12svh] lg:grid-cols-2 lg:grid-rows-1 lg:items-center lg:gap-12 lg:pt-0">
-          <div id="hero-beat-slot" className="flex h-[40svh] items-center justify-center [@media(max-height:760px)]:max-lg:h-[33svh] lg:h-[56svh]">
+          <div id="hero-beat-slot" className="flex min-h-[40svh] items-center justify-center [@media(max-height:760px)]:max-lg:min-h-[33svh] lg:h-[56svh]">
             <motion.div style={{ opacity: cardOpacity, visibility: cardVisibility }} className="flex w-full justify-center">
               <DashboardCard id="hero-dash" lang={LANG} theme={theme} />
             </motion.div>

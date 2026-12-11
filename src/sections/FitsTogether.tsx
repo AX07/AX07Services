@@ -57,7 +57,7 @@ export function FitsTogether() {
     <section ref={ref} id="features" className="relative h-[300vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center-safe overflow-hidden gutter pb-3 pt-20">
       <div className="mx-auto w-full max-w-6xl">
-        <Eyebrow index="01" className="mb-5 lg:[@media(max-height:900px)]:mb-3">
+        <Eyebrow index="01" className="mb-5 [@media(max-height:760px)]:max-lg:mb-2 lg:[@media(max-height:900px)]:mb-3">
           How it fits together
         </Eyebrow>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
@@ -73,7 +73,7 @@ export function FitsTogether() {
           </Reveal>
         </div>
 
-        <div ref={diagram} className="relative mx-auto mt-6 w-full max-w-5xl sm:mt-10 lg:mt-10 lg:[@media(max-height:900px)]:mt-5">
+        <div ref={diagram} className="relative mx-auto mt-6 w-full max-w-5xl [@media(max-height:760px)]:max-lg:mt-3 sm:mt-10 lg:mt-10 lg:[@media(max-height:900px)]:mt-5">
         <Reveal delay={0.15}>
           {/* The four pieces */}
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-8">
@@ -85,7 +85,7 @@ export function FitsTogether() {
                   // The particles draw this card (see updateScene in lib/smooth-scroll.ts)
                   id={`fit-card-${i}`}
                   data-dot="box"
-                  className={`card relative flex min-h-[9.5rem] max-sm:min-h-[7.5rem] lg:[@media(max-height:900px)]:min-h-[7rem] flex-col justify-between overflow-hidden p-4 transition-shadow duration-500 ease-out sm:p-5 ${
+                  className={`card relative flex min-h-[9.5rem] max-sm:min-h-[7.5rem] [@media(max-height:760px)]:max-lg:min-h-[6rem] [@media(max-height:760px)]:max-lg:p-3 lg:[@media(max-height:900px)]:min-h-[7rem] flex-col justify-between overflow-hidden p-4 transition-shadow duration-500 ease-out sm:p-5 ${
                     active ? 'shadow-[0_0_0_1px_var(--color-accent-bright),0_18px_40px_-18px_var(--color-accent-bright)]' : ''
                   }`}
                 >
@@ -111,7 +111,7 @@ export function FitsTogether() {
                       </svg>
                     </span>
                   </div>
-                  <div className="mt-6 lg:[@media(max-height:900px)]:mt-3">
+                  <div className="mt-6 [@media(max-height:760px)]:max-lg:mt-2 lg:[@media(max-height:900px)]:mt-3">
                     <h3 data-dot="text" className="display w-fit text-[17px] leading-tight sm:text-[19px]">{p.title}</h3>
                     <p data-dot="text" className="mt-1 text-[13px] leading-snug text-muted">{p.body}</p>
                   </div>
@@ -143,7 +143,7 @@ export function FitsTogether() {
             ))}
             <rect x={491} y={101} width={18} height={18} rx={5} className="fill-surface" stroke={allOn ? 'var(--color-accent-bright)' : 'var(--color-line-strong)'} strokeWidth={1.5} />
           </svg>
-          <div aria-hidden="true" className="mx-auto h-10 w-px bg-line-strong lg:hidden" />
+          <div aria-hidden="true" className="mx-auto h-10 [@media(max-height:760px)]:max-lg:h-4 w-px bg-line-strong lg:hidden" />
           </Formed>
 
           {/* Your business */}
@@ -167,7 +167,7 @@ export function FitsTogether() {
         </div>
 
         {/* Where the pinned section is */}
-        {!reduce && <StepBar steps={STEPS} active={step} className="mt-4 sm:mt-6" />}
+        {!reduce && <StepBar steps={STEPS} active={step} className="mt-4 [@media(max-height:760px)]:max-lg:mt-2 sm:mt-6" />}
 
         
         
