@@ -67,7 +67,7 @@ export function Hero() {
           <p className="mt-3 text-[13px] text-muted">Free. No deposit. If you don’t approve it, you owe nothing.</p>
 
           {/* A real Google review, in the client's words */}
-          <a href="https://share.google/1em5V7FtwTtUx9awY" target="_blank" rel="noopener noreferrer" className="mt-4 block max-w-md text-[13px] text-muted hover:text-fg">
+          <a href="https://www.google.com/maps/place/Ax07.dev/@53.610463,-6.1782585,17z/data=!4m8!3m7!1s0x486723d9ac8ab287:0xf678bf2be86c6c7f!8m2!3d53.610463!4d-6.1782585!9m1!1b1!16s%2Fg%2F11zz3_6_gw" target="_blank" rel="noopener noreferrer" className="mt-4 block max-w-md text-[13px] text-muted hover:text-fg">
             <span aria-label="5 out of 5 stars" role="img" className="text-accent">★★★★★</span>
             <span className="mt-1 block text-pretty text-fg">“Fast and professional service, and very attentive to your preferences.”</span>
             <span className="mt-1 block">Alejandro Mena Gómez, Google review</span>

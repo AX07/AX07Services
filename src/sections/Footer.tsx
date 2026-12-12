@@ -9,7 +9,7 @@ const EMAIL = 'info@ax07.dev';
 const socials = [
   { name: 'Instagram', href: 'https://www.instagram.com/ax07.dev/', icon: <InstagramIcon /> },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/ax07dev/', icon: <LinkedInIcon /> },
-  { name: 'Google reviews', href: 'https://share.google/1em5V7FtwTtUx9awY', icon: <GoogleIcon /> },
+  { name: 'Google reviews', href: 'https://www.google.com/maps/place/Ax07.dev/@53.610463,-6.1782585,17z/data=!4m8!3m7!1s0x486723d9ac8ab287:0xf678bf2be86c6c7f!8m2!3d53.610463!4d-6.1782585!9m1!1b1!16s%2Fg%2F11zz3_6_gw', icon: <GoogleIcon /> },
   { name: 'GitHub', href: 'https://github.com/AX07', icon: <GitHubIcon /> },
 ];
 
