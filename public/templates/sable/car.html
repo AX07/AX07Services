@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sable | The car</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap">
+<style>
+:root{--wall:#cbd2de;--night:#0a0b0c;--bone:#eeece6;--ice:#a9d8ff;--mute:oklch(0.93 0.006 90 / .68);--line:oklch(0.93 0.006 90 / .24);--glass:oklch(0.16 0.004 250 / .72);--gutter:clamp(16px,4vw,56px);--wide:"Archivo","Helvetica Neue",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--night);color:var(--bone);font:400 1rem/1.55 var(--wide)}
+a{color:inherit}
+h1,h2{font-weight:800;font-stretch:122%;line-height:1;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+header{position:fixed;left:50%;top:16px;translate:-50% 0;z-index:9;display:flex;gap:24px;align-items:center;padding:4px 4px 4px 24px;border-radius:99px;background:var(--glass);white-space:nowrap}
+header a{display:grid;align-items:center;min-height:44px;text-decoration:none;font-size:.875rem}
+.wordmark{font-weight:800;font-stretch:125%;text-transform:uppercase}
+.btn{display:inline-grid;place-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--bone);color:var(--night);font-weight:600;font-size:.875rem;text-decoration:none}
+.btn:hover{background:var(--ice)}
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--wall)}
+.motion .track{height:620svh}
+.motion .stage{position:sticky;top:0;min-height:0}
+.fit{position:absolute;left:50%;top:50%;width:max(100%,177.78svh);aspect-ratio:16/9;translate:-50% -50%;transform-origin:var(--x,50%) var(--y,60%);scale:var(--z,1)}
+.fit>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#still{opacity:var(--still,0)}
+#head{clip-path:inset(0 0 0 var(--head,0%))}
+#tail{clip-path:inset(0 0 0 var(--tail,100%))}
+.motion #still{transition:none}
+.shade{position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(transparent,var(--night));pointer-events:none}
+.dim{position:absolute;inset:0;background:var(--night);opacity:var(--dim,0);pointer-events:none}
+.beam{position:absolute;top:0;bottom:0;left:calc(var(--w,0) * 100%);width:14vw;translate:-50% 0;background:linear-gradient(90deg,transparent,var(--ice),transparent);opacity:var(--beam,0);pointer-events:none}
+.beat{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);bottom:32px}
+.motion .beat{opacity:0;pointer-events:none}
+.motion .beat.on{opacity:1;pointer-events:auto}
+html:not(.motion) .beat{position:static;padding:32px var(--gutter)}
+html:not(.motion) .stage{background:var(--wall)}
+h1{font-size:clamp(2.6rem,6.4vw,6.6rem)}
+h2{font-size:clamp(1.35rem,2.4vw,2.4rem)}
+.beat p{color:var(--mute);margin-top:8px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+dt{font-size:.875rem;color:var(--mute)}
+dd{font:800 clamp(1.35rem,2.4vw,2.4rem)/1.1 var(--wide);font-stretch:115%;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
+footer{padding:40px var(--gutter);font-size:.875rem;color:var(--mute)}
+@media (max-width:860px){
+  .fit{width:165vw;top:40%}
+  .fit>*{mask-image:linear-gradient(transparent,black 20%,black 82%,transparent)}
+  .stage{background:linear-gradient(var(--wall) 30%,#16181a 60%,var(--night))}
+  dl{gap:12px}
+}
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<header><a class="wordmark" href="/templates/sable" data-s="brand">Sable</a><a href="/templates/sable#fleet">All cars</a><a class="btn price" href="/templates/sable#book">Get a price</a></header>
+<main>
+  <section class="track" id="tour">
+    <div class="stage">
+      <div class="fit"><canvas id="film" width="1600" height="900" role="img"></canvas><img id="still" alt=""><img id="head" alt="" hidden><img id="tail" alt="" hidden></div>
+      <i class="beam"></i>
+      <div class="shade"></div>
+      <div class="dim"></div>
+      <div id="beats"></div>
+    </div>
+  </section>
+</main>
+<footer>Sample business, sample figures and sample prices, for demonstration. The car pictures are AI made.</footer>
+<script src="/templates/sable/site.config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@12/dist/motion.js"></script>
+<script>
+(() => {
+  // film: frame prefix. tail: the film has 80 more frames, from the side round to the back. focus: two points of the side picture the camera closes in on, in percent.
+  const CARS = {
+    roadster: { name: 'The Roadster', kind: 'Open two seater', film: 'orbit', still: 'side', price: '€890', deposit: '€5,000', focus: [[27, 66], [55, 52]], beats: [
+      ['Quick off the line', 'Roof down, coast road, no waiting.', [['0 to 100 km/h', '3.6 s'], ['Roof down', '14 s'], ['Seats', '2']]],
+      ['Wheels and brakes', 'Checked and photographed with you at handover.', [['Gearbox', '7 speed'], ['Power', '610 hp'], ['Drive', 'All wheel']]],
+      ['Low in the seat', 'Two seats and the sky.', [['Boot', '110 L'], ['Fuel', 'Petrol'], ['Minimum age', '28']]]] },
+    gt: { name: 'The Gran Turismo', kind: 'Long distance coupé', film: 'gt', still: 'gt', ends: ['gt-front', 'gt-rear'], price: '€720', deposit: '€4,000', focus: [[27, 65], [55, 45]], beats: [
+      ['Made for distance', 'Marbella to Seville and still fresh.', [['0 to 100 km/h', '3.9 s'], ['Seats', '4'], ['Boot', '430 L']]],
+      ['Quiet on the road', 'Big wheels, soft ride.', [['Power', '575 hp'], ['Gearbox', '8 speed'], ['Drive', 'Rear wheel']]],
+      ['A cabin to stay in', 'Room for four and their weekend bags.', [['Fuel', 'Petrol'], ['Range', '600 km'], ['Minimum age', '28']]]] },
+    suv: { name: 'The Terrain', kind: 'Off-roader for the whole villa', film: 'suv', tail: true, still: 'suv-side', focus: [[26, 71], [48, 34]], price: '€540', deposit: '€3,000',
+      beats: [
+      ['Sits up high', 'See over the traffic on the coast road.', [['Seats', '5'], ['Boot', '640 L'], ['Drive', 'All wheel']]],
+      ['Built for the villa track', 'Gravel, hills and a full load.', [['Power', '450 hp'], ['Ground clearance', '24 cm'], ['Towing', '3,500 kg']]],
+      ['Room for everything', 'Golf bags, beach kit, the dog.', [['Fuel', 'Diesel'], ['Range', '750 km'], ['Minimum age', '28']]]] },
+  };
+  const key = new URLSearchParams(location.search).get('car');
+  const car = CARS[key] || CARS.gt, id = CARS[key] ? key : 'gt';
+  const $ = (s) => document.querySelector(s);
+  document.title = `Sable | ${car.name}`;
+  $('.price').href = `/templates/sable?car=${id}#book`;
+
+  const list = (rows) => `<dl>${rows.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  $('#beats').innerHTML = `<div class="beat"><h1>${car.name.replace('The ', '')}</h1><p>${car.kind}. Scroll to walk round it.</p></div>`
+    + car.beats.map(([h, p, rows]) => `<div class="beat"><h2>${h}</h2><p>${p}</p>${list(rows)}</div>`).join('')
+    + `<div class="beat"><h2>${car.name}, ${car.price} a day</h2><p>Delivered to your villa, hotel or Málaga airport. Refundable deposit ${car.deposit}.</p><div class="actions"><a class="btn" href="/templates/sable?car=${id}#book">Price ${car.name.replace('The', 'the')}</a>${Object.entries(CARS).filter(([k]) => k !== id).map(([k, c]) => `<a href="/templates/sable/car?car=${k}">See ${c.name.replace('The', 'the')}</a>`).join('')}</div></div>`;
+
+  const still = $('#still'), canvas = $('#film'), x = canvas.getContext('2d');
+  still.src = `/templates/sable/assets/${car.still}.webp`;
+  if (car.ends) ['head', 'tail'].forEach((n, i) => { const im = $(`#${n}`); im.src = `/templates/sable/assets/${car.ends[i]}.webp`; im.alt = `${car.name} from the ${i ? 'back' : 'front'}`; im.hidden = false; });
+  canvas.setAttribute('aria-label', `${car.name} as the camera moves round it`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  still.alt = calm ? car.name : '';
+  if (calm) { still.style.opacity = 1; $('#head').hidden = $('#tail').hidden = true; }
+  if (calm) return;
+
+  // Still frames, coarse first; the canvas shows the nearest one that has loaded.
+  const N = car.tail ? 161 : 81, dir = matchMedia('(max-width:860px)').matches ? 'fr' : 'frd', imgs = new Array(N);
+  let want = 0, last = -1;
+  const ok = (k) => imgs[k]?.complete && imgs[k].naturalWidth;
+  const show = () => {
+    let k = -1; for (let d = 0; d < N && k < 0; d++) k = ok(want - d) ? want - d : ok(want + d) ? want + d : -1;
+    if (k >= 0 && k !== last) { x.drawImage(imgs[k], 0, 0, canvas.width, canvas.height); last = k; }
+  };
+  for (const step of [16, 8, 4, 2, 1]) for (let k = 0; k < N; k += step) if (!imgs[k]) { imgs[k] = new Image(); imgs[k].onload = show; imgs[k].src = `/templates/sable/assets/${dir}/${car.film}-${String(k + 1).padStart(2, '0')}.webp`; }
+
+  // Scroll: title, walk round (three beats), close in on two details under a band of light, pull back to the price.
+  const beats = [...document.querySelectorAll('.beat')], starts = [0, .08, .3, .52, .86];
+  let on = -1;
+  window.STORY = {
+    tour(p, el, { seg, ease, mix }) {
+      want = Math.round(seg(p, car.ends ? .14 : .06, .5) * 80) + (car.tail ? Math.round(seg(p, .82, .94) * 80) : 0); show();
+      el.style.setProperty('--head', `${ease(seg(p, .08, .14)) * 100}%`); // front first, wiped away
+      el.style.setProperty('--tail', `${(1 - ease(seg(p, .82, .87))) * 100}%`); // then the back
+      const near = ease(seg(p, .52, .62)) * (1 - ease(seg(p, .74, .82))), over = ease(seg(p, .62, .72));
+      const [a, b] = car.focus || [[50, 50], [50, 50]];
+      el.style.setProperty('--still', seg(p, .5, .53) * (car.tail ? 1 - seg(p, .79, .82) : 1));
+      el.style.setProperty('--z', 1 + near * .9);
+      el.style.setProperty('--x', `${mix(a[0], b[0], over)}%`);
+      el.style.setProperty('--y', `${mix(a[1], b[1], over)}%`);
+      el.style.setProperty('--w', seg(p, .54, .84));
+      el.style.setProperty('--beam', near * .22);
+      el.style.setProperty('--dim', ease(seg(p, .9, 1)) * .2);
+      const now = starts.findLastIndex((s) => p >= s);
+      if (now !== on) {
+        beats.forEach((bt, i) => { bt.classList.toggle('on', i === now); bt.inert = i !== now; });
+        window.Motion?.animate(beats[now].children, { opacity: [0, 1], y: [28, 0] }, { delay: Motion.stagger(.07), duration: .5 });
+        on = now;
+      }
+    },
+  };
+})();
+</script>
+<script src="/templates/sable/assets/story.js"></script>
+</body>
+</html>

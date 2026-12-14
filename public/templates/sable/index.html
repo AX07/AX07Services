@@ -61,19 +61,25 @@ nav a:hover{text-decoration:underline}
 .motion #open .spec{opacity:var(--s,0);translate:0 calc((1 - var(--s,0)) * 40px)}
 html:not(.motion) #open .spec{display:none}
 
-/* 2. lights down, one band of light */
-#light{--len:300svh}
-#light .lit{position:absolute;inset:0;filter:brightness(1.04) contrast(1.06)}
-#light .base{position:absolute;inset:0;filter:brightness(.42) saturate(.8) contrast(1.1)}
-.motion #light .lit{clip-path:inset(0 calc((1 - var(--w,0)) * 100%) 0 0)}
-.beam{position:absolute;top:0;bottom:0;left:calc(var(--w,0) * 100%);width:9vw;translate:-50% 0;background:linear-gradient(90deg,var(--color-clear),var(--color-ice),var(--color-clear));mix-blend-mode:screen;opacity:.45;pointer-events:none}
-.beam::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--color-ice);opacity:.9}
-html:not(.motion) .beam{display:none}
-#light h2{position:absolute;z-index:2;left:var(--gutter);top:var(--space-3xl);max-width:12ch;text-shadow:0 2px 30px var(--color-night)}
-.checks{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);bottom:var(--space-2xl);list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xl)}
-.checks li{border-top:2px solid var(--color-ice);padding-top:var(--space-md);text-shadow:0 1px 14px var(--color-night)}
-.checks b{display:block;font:800 var(--text-title)/1.15 var(--font-wide);font-stretch:115%;margin-bottom:var(--space-2xs)}
-.motion .checks li{opacity:var(--c,0);translate:0 calc((1 - var(--c,0)) * 30px)}
+/* 2. personalise */
+#yours{padding:var(--space-3xl) var(--gutter);display:grid;gap:var(--space-lg);max-width:1400px;margin:0 auto}
+.yhead{display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;align-items:end}
+.show{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--color-wall)}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.show img[hidden]{display:none}
+.show .cabin{opacity:0;transition:opacity .35s var(--ease-out)}
+.inside .show .cabin{opacity:1}
+.views{position:absolute;left:var(--space-md);bottom:var(--space-md);display:flex;gap:var(--space-2xs);padding:var(--space-2xs);border-radius:99px;background:var(--color-glass)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xl)}
+.opts fieldset{border:0;border-top:1px solid var(--color-line);min-width:0}
+.opts legend{padding-right:var(--space-sm);font-size:var(--text-small);color:var(--color-mute)}
+.opts fieldset>div,.cars{display:flex;flex-wrap:wrap;gap:var(--space-xs);padding-top:var(--space-sm)}
+#yours button{display:inline-flex;align-items:center;gap:var(--space-xs);min-height:44px;padding:0 var(--space-md);border:1px solid var(--color-line);border-radius:99px;background:transparent;color:var(--color-bone);font:600 var(--text-small) var(--font-wide);cursor:pointer}
+#yours button[aria-pressed="true"]{background:var(--color-bone);color:var(--color-night)}
+#yours button i{width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid var(--color-line)}
+#yours button.dot{width:44px;padding:0;background:var(--c);border:2px solid var(--color-line)}
+#yours button.dot[aria-pressed="true"]{border-color:var(--color-ice);box-shadow:0 0 0 2px var(--color-night),0 0 0 4px var(--color-ice)}
+.sum{max-width:none;display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;align-items:center;border-top:1px solid var(--color-line);padding-top:var(--space-lg)}
 
 /* 3. the showroom */
 #fleet{--len:480svh;background:var(--color-wall);color:var(--color-night)}
@@ -84,7 +90,8 @@ html:not(.motion) .beam{display:none}
 .motion .car .fit img{translate:calc(var(--d,0) * 4%) 0}
 .motion .car:not(:first-child)::after{content:"";position:absolute;top:0;bottom:0;left:calc((1 - var(--o,0)) * 100%);width:2px;background:var(--color-ice);opacity:calc(var(--o,0) * (1 - var(--o,0)) * 4)}
 .car .spec{color:var(--color-bone)}
-.car .btn{justify-self:end}
+.car .spec>.btn{justify-self:end}
+.car .go{justify-self:end;display:flex;gap:var(--space-xs);flex-wrap:wrap;justify-content:flex-end}
 .car .word{font-size:var(--size,15vw);top:19%}
 .picker{position:absolute;z-index:4;left:50%;top:84px;translate:-50% 0;display:flex;gap:var(--space-2xs);padding:var(--space-2xs);border-radius:99px;background:var(--color-glass)}
 .picker button{min-height:40px;padding:0 var(--space-md);border:0;border-radius:99px;background:transparent;color:var(--color-bone);font:600 var(--text-small) var(--font-wide);cursor:pointer;white-space:nowrap}
@@ -122,7 +129,7 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
   #open .word,.car .word{position:absolute}
   #open .word{top:19%}
   #open .fit{width:165vw;top:46%}
-  #open .fit>.cover,.car .fit img,#light .fit img{mask-image:linear-gradient(transparent,black 16%,black 82%,transparent)}
+  #open .fit>.cover,.car .fit img{mask-image:linear-gradient(transparent,black 16%,black 82%,transparent)}
   #open .stage{background:linear-gradient(var(--color-wall) 34%,var(--color-char) 66%,var(--color-night))}
   .car{background:linear-gradient(var(--color-wall) 40%,var(--color-char) 62%,var(--color-night))}
   #road .stage{grid-template-rows:1fr auto auto;padding-top:0;gap:var(--space-md)}
@@ -136,12 +143,16 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
   .lead{left:var(--gutter);justify-items:start;text-align:left;bottom:var(--space-lg)}
   .spec{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm);bottom:var(--space-md);padding-top:var(--space-md)}
   .spec>div:first-child{grid-column:1/-1}
+  .car .go{justify-self:stretch;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .car .go:has(.btn:only-child){grid-template-columns:1fr}
   .car .btn{justify-self:stretch;grid-column:1/-1}
+  .car .go .btn{grid-column:auto;padding:0 var(--space-xs)}
   .picker{top:76px;width:calc(100% - var(--gutter) * 2);justify-content:space-between}
   .picker button{padding:0 var(--space-xs);font-size:.75rem}
-  #light .fit{width:132vw;top:46%}
-  #light h2{top:84px}
-  .checks{grid-template-columns:minmax(0,1fr);gap:var(--space-sm);bottom:var(--space-md)}
+  #yours{padding-block:var(--space-2xl)}
+  .views{bottom:auto;top:var(--space-xs);left:var(--space-xs)}
+  #yours .views button{min-height:34px}
+  .opts{grid-template-columns:minmax(0,1fr);gap:var(--space-md)}
   #book{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
   #form{grid-template-columns:minmax(0,1fr)}
   .total{position:static;order:2}
@@ -172,7 +183,7 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
 <body>
 <header>
   <a class="wordmark" href="#open" data-s="brand">Sable</a>
-  <nav aria-label="Main"><a href="#fleet">Cars</a><a href="#road">Delivery</a><a class="btn" href="#book">Get a price</a></nav>
+  <nav aria-label="Main"><a href="#fleet">Cars</a><a href="#yours">Personalise</a><a href="#road">Delivery</a><a class="btn" href="#book">Get a price</a></nav>
 </header>
 
 <main>
@@ -180,7 +191,7 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
   <div class="stage">
     <div class="fit">
       <img class="cover" src="/templates/sable/assets/front.webp" alt="A black convertible under a soft studio wall of light" fetchpriority="high">
-      <video id="orbit" class="cover" muted playsinline preload="auto" poster="/templates/sable/assets/orbit-poster.webp" aria-hidden="true" style="opacity:0"><source src="/templates/sable/assets/orbit.mp4" type="video/mp4"></video>
+      <video id="orbit" class="cover" muted playsinline preload="none" poster="/templates/sable/assets/orbit-poster.webp" aria-hidden="true" style="opacity:0"><source src="/templates/sable/assets/orbit.mp4" type="video/mp4"></video>
       <p class="word" aria-hidden="true">Sable</p>
     </div>
     <div class="shade"></div>
@@ -197,20 +208,18 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
   </div>
 </section>
 
-<section class="track" id="light">
-  <div class="stage">
-    <div class="fit">
-      <img class="base" src="/templates/sable/assets/side.webp" alt="">
-      <img class="lit" src="/templates/sable/assets/side.webp" alt="The black convertible seen from the side as a band of light passes over its paint">
-      <i class="beam"></i>
-    </div>
-    <h2>Checked before you get the key.</h2>
-    <ol class="checks">
-      <li><b>Paint and wheels</b>Photographed with you at handover, so nobody argues about a scratch later.</li>
-      <li><b>Tyres and fluids</b>Measured the morning of your hire and written on your sheet.</li>
-      <li><b>Full and cool</b>Fuelled, cleaned and parked in the shade where you asked for it.</li>
-    </ol>
+<section id="yours">
+  <div class="yhead"><h2>Make it yours.</h2><div class="cars" role="group" aria-label="Car"></div></div>
+  <div class="show">
+    <img class="body" alt="" loading="lazy"><img class="rim" alt="" hidden><img class="rim" alt="" hidden><img class="cabin" alt="" loading="lazy">
+    <div class="views" role="group" aria-label="View"><button type="button" data-view="out" aria-pressed="true">Outside</button><button type="button" data-view="in" aria-pressed="false">Inside</button></div>
   </div>
+  <div class="opts">
+    <fieldset><legend>Paint</legend><div id="paints"></div></fieldset>
+    <fieldset><legend>Wheels</legend><div id="rims"></div></fieldset>
+    <fieldset><legend>Interior</legend><div id="interiors"></div></fieldset>
+  </div>
+  <p class="sum"><span id="chosen" aria-live="polite"></span><a class="btn" href="#book">Ask about this one</a></p>
 </section>
 
 <section class="track" id="fleet" aria-label="Our cars">
@@ -218,17 +227,17 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
     <article class="car" style="--size:12.4vw">
       <div class="fit"><img src="/templates/sable/assets/side.webp" alt="Black two seat convertible, side view" loading="lazy"><p class="word" aria-hidden="true">Roadster</p></div>
       <div class="shade"></div>
-      <div class="spec"><div><h3>The Roadster</h3><span>Open two seater</span></div><div><b>2</b><span>Seats</span></div><div><b>3.6 s</b><span>0 to 100 km/h</span></div><div><b>€890</b><span>A day, from</span></div><a class="btn" href="#book" data-car="roadster">Price the Roadster</a></div>
+      <div class="spec"><div><h3>The Roadster</h3><span>Open two seater</span></div><div><b>2</b><span>Seats</span></div><div><b>3.6 s</b><span>0 to 100 km/h</span></div><div><b>€890</b><span>A day, from</span></div><div class="go"><a class="btn" href="/templates/sable/car?car=roadster">See the Roadster</a><a class="btn" href="#book" data-car="roadster">Price the Roadster</a></div></div>
     </article>
     <article class="car" style="--size:9vw">
       <div class="fit"><img src="/templates/sable/assets/gt.webp" alt="Midnight blue grand touring coupe, side view" loading="lazy"><p class="word" aria-hidden="true">Gran Turismo</p></div>
       <div class="shade"></div>
-      <div class="spec"><div><h3>The Gran Turismo</h3><span>Long distance coupé</span></div><div><b>4</b><span>Seats</span></div><div><b>3.9 s</b><span>0 to 100 km/h</span></div><div><b>€720</b><span>A day, from</span></div><a class="btn" href="#book" data-car="gt">Price the Gran Turismo</a></div>
+      <div class="spec"><div><h3>The Gran Turismo</h3><span>Long distance coupé</span></div><div><b>4</b><span>Seats</span></div><div><b>3.9 s</b><span>0 to 100 km/h</span></div><div><b>€720</b><span>A day, from</span></div><div class="go"><a class="btn" href="/templates/sable/car?car=gt">See the Gran Turismo</a><a class="btn" href="#book" data-car="gt">Price the Gran Turismo</a></div></div>
     </article>
     <article class="car" style="--size:13vw">
       <div class="fit"><img src="/templates/sable/assets/suv.webp" alt="Forest green square off-roader, side view" loading="lazy"><p class="word" aria-hidden="true">Terrain</p></div>
       <div class="shade"></div>
-      <div class="spec"><div><h3>The Terrain</h3><span>Off-roader for the whole villa</span></div><div><b>5</b><span>Seats</span></div><div><b>640 L</b><span>Boot</span></div><div><b>€540</b><span>A day, from</span></div><a class="btn" href="#book" data-car="suv">Price the Terrain</a></div>
+      <div class="spec"><div><h3>The Terrain</h3><span>Off-roader for the whole villa</span></div><div><b>5</b><span>Seats</span></div><div><b>640 L</b><span>Boot</span></div><div><b>€540</b><span>A day, from</span></div><div class="go"><a class="btn" href="/templates/sable/car?car=suv">See the Terrain</a><a class="btn" href="#book" data-car="suv">Price the Terrain</a></div></div>
     </article>
     <article class="car" style="--size:12.4vw">
       <div class="fit"><img src="/templates/sable/assets/ev.webp" alt="Pearl white electric saloon, side view" loading="lazy"><p class="word" aria-hidden="true">Electric</p></div>
@@ -243,7 +252,7 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
 
 <section class="track" id="road">
   <div class="stage">
-  <video id="drive" class="cover" muted playsinline preload="metadata" poster="/templates/sable/assets/drive-poster.webp" aria-label="The convertible on a coast road above the sea at dusk"><source src="/templates/sable/assets/drive.mp4" type="video/mp4"></video>
+  <video id="drive" class="cover" muted playsinline preload="auto" poster="/templates/sable/assets/drive-poster.webp" aria-label="The convertible on a coast road above the sea at dusk"><source src="/templates/sable/assets/drive.mp4" type="video/mp4"></video>
     <h2>Where shall we leave it?</h2>
     <dl>
       <div><dt>Marbella and Puerto Banús</dt><dd>No charge</dd></div>
@@ -272,6 +281,7 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
       <option data-fee="160">Gibraltar border</option>
     </select></label>
     <label class="wide">Your name<input name="name" autocomplete="name" required></label>
+    <label class="wide">Your specification<input name="build" id="build" readonly></label>
     <button class="btn wide">Email this request</button>
     <p class="small wide">Opens your email app with the details filled in. Nothing is booked until we confirm in writing.</p>
   </form>
@@ -304,25 +314,24 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
   [car, from, to, place].forEach((el) => el.addEventListener('input', price));
   document.querySelectorAll('[data-car]').forEach((a) => a.addEventListener('click', () => { car.value = a.dataset.car; price(); }));
 
+  const asked = new URLSearchParams(location.search).get('car'); // back from a car page
+  if ([...car.options].some((o) => o.value === asked)) { car.value = asked; price(); }
+
   const picker = [...document.querySelectorAll('.picker button')], fleet = $('#fleet');
   picker.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: fleet.offsetTop + (fleet.offsetHeight - innerHeight) * (.04 + i * .3) })));
 
-  const scrub = (v, t) => { if (v.duration && !v.seeking) { const at = t * (v.duration - .05); if (Math.abs(v.currentTime - at) > .02) v.currentTime = at; } };
+  const scrub = (v, t) => { if (v.show) return v.show(t); if (v.duration && !v.seeking) { const at = t * (v.duration - .05); if (Math.abs(v.currentTime - at) > .02) v.currentTime = at; } };
   window.STORY = {
     open(p, el, { seg, ease }) {
       const v = el.querySelector('#orbit');
-      v.style.opacity = v.readyState >= 2 ? seg(p, .01, .06) : 0;
+      v.style.opacity = (v.show ? v.ready : v.readyState >= 2) ? seg(p, .01, .06) : 0;
       scrub(v, seg(p, .04, .7));
       el.style.setProperty('--g', seg(p, .04, .2));
       el.style.setProperty('--s', ease(innerWidth < 861 ? seg(p, .18, .32) : seg(p, .36, .52)));
-      el.querySelector('.word').style.translate = `0 ${p * -4}vw`;
+      const w = el.querySelector('.word'), wk = 1 - seg(p, .005, .05); w.style.opacity = wk; w.style.visibility = wk < .01 ? 'hidden' : 'visible'; // the blended word is gone before the film shows, so the film is never blended
       el.querySelector('.dim').style.opacity = ease(seg(p, .86, 1));
     },
     road(p, el, { seg }) { scrub(el.querySelector('#drive'), seg(p, 0, .96)); },
-    light(p, el, { seg, ease }) {
-      el.style.setProperty('--w', ease(seg(p, .08, .78)) * 1.1);
-      el.querySelectorAll('.checks li').forEach((li, i) => li.style.setProperty('--c', ease(seg(p, .22 + i * .2, .36 + i * .2))));
-    },
     fleet(p, el, { seg, ease }) {
       const cars = [...el.querySelectorAll('.car')], at = Math.round(seg(p, .04, .96) * (cars.length - 1));
       cars.forEach((c, i) => { c.classList.toggle('in', i <= at); c.classList.toggle('on', i === at); c.inert = i !== at; });
@@ -331,6 +340,39 @@ footer{border-top:1px solid var(--color-line);padding:var(--space-xl) var(--gutt
   };
 })();
 </script>
+<script>
+// The hero film is drawn from pre-cut still frames, not by seeking a video: seeking on every scroll tick jumps when you
+// scroll fast. Frames load coarse first (every 8th, then every 4th ...) and the canvas always shows the nearest loaded
+// one, so a fast scroll never lands on a gap. Phones also use frames for the road film; desktop keeps that video.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const N = 81, phone = matchMedia('(max-width:860px)').matches, dir = phone ? 'fr' : 'frd', W = phone ? 720 : 1280, H = phone ? 405 : 720;
+  const order = [], seen = new Set();
+  for (const step of [16, 8, 4, 2, 1]) for (let k = 0; k < N; k += step) if (!seen.has(k)) { seen.add(k); order.push(k); }
+  const make = (v, name) => {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), imgs = new Array(N);
+    c.id = name; c.className = 'cover'; c.width = W; c.height = H; c.setAttribute('aria-label', v.getAttribute('aria-label') || '');
+    if (v.getAttribute('aria-hidden')) c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = v.getAttribute('style') || '';
+    if (name === 'drive') c.style.background = 'center/cover url(/templates/sable/assets/drive-poster.webp)';
+    let last = -1, want = 0; c.frames = imgs; c.ready = false;
+    const ok = (k) => imgs[k] && imgs[k].complete && imgs[k].naturalWidth;
+    c.show = (t) => {
+      want = Math.min(N - 1, Math.max(0, Math.round(t * (N - 1))));
+      let k = -1; for (let d = 0; d < N && k < 0; d++) k = ok(want - d) ? want - d : ok(want + d) ? want + d : -1;
+      if (ok(k) && k !== last) { x.drawImage(imgs[k], 0, 0, W, H); last = k; }
+    };
+    c.load = () => new Promise((done) => {
+      let n = 0; const fin = () => { c.show(want / (N - 1)); if (++n === N) done(); };
+      order.forEach((k) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (k === 0) c.ready = true; fin(); }; im.onerror = fin; im.src = `/templates/sable/assets/${dir}/${name}-${String(k + 1).padStart(2, '0')}.webp`; imgs[k] = im; });
+    });
+    v.replaceWith(c); return c;
+  };
+  if (phone) { const dv = document.querySelector('#drive'); dv.querySelectorAll('source').forEach((el) => el.remove()); dv.removeAttribute('src'); dv.load(); } // no 3 MB film on a phone
+  const orbit = make(document.querySelector('#orbit'), 'orbit');
+  orbit.load().then(() => { if (phone) make(document.querySelector('#drive'), 'drive').load(); });
+}
+</script>
+<script src="/templates/sable/assets/configure.js"></script>
 <script src="/templates/sable/assets/story.js"></script>
 </body>
 </html>

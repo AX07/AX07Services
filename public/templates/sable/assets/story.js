@@ -1,4 +1,4 @@
-/* Scroll-story runtime for the showcase templates (copied into each template's /templates/sable/assets/; edit the copy in _core/media).
+/* Scroll-story runtime for the showcase templates (copied into each template's assets/; edit the copy in _core/media).
    Markup it drives:
      .track#id              a tall scene; its progress 0..1 is set as --p and passed to window.STORY[id](p, el, tools)
      #hero                  video#loop (alive at rest) + video#walk (scrubbed), .line[data-at="in0,in1,out0,out1"]
@@ -66,7 +66,7 @@
   const visit = $('.visit'), places = $$('.place'), header = $('header');
   let last = performance.now(), size = '';
   requestAnimationFrame(function frame(now) {
-    const k = 1 - Math.exp(-(now - last) / 110); last = now;
+    const k = 1 - Math.exp(-(now - last) / (matchMedia('(pointer:coarse)').matches ? 1 : 70)); last = now; // touch: the finger already scrolls smoothly, so no trailing ease
     const resized = size !== (size = `${innerWidth}x${innerHeight}`);
     for (const s of tracks) {
       const r = s.el.getBoundingClientRect(), on = r.bottom > 0 && r.top < innerHeight;
